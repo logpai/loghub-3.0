@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: onyx
+  version: 0.3.63
+spec:
+  source: https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-xr9w-3ggr-hr6j
+  finalUrl: https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-xr9w-3ggr-hr6j
+  contentType: text/html; charset=utf-8
+  sha256: sha256:ca5008738c190fe6acbaef97906e3ad2362a8a62d6d9f60ff8e888cb5c75b0dc
+  size: 194368
+  acquiredAt: '2026-08-18T13:33:13Z'
+  file: third_party/components/onyx/evidence/0.3.63/upstream-evidence.snapshot

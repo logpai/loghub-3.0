@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: prometheus
+  version: 3.11.2
+spec:
+  source: https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+  finalUrl: https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+  contentType: text/html; charset=utf-8
+  sha256: sha256:36a5792b3edd4882c700b7e535af4cf9afebfc8827237386018f10bd0eefacf7
+  size: 202081
+  acquiredAt: '2026-08-18T13:54:43Z'
+  file: third_party/components/prometheus/evidence/3.11.2/upstream-evidence.snapshot

@@ -1,0 +1,84 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: librechat-oidc-cookie-tokens
+  labels:
+    purpose: product-defect
+spec:
+  component: librechat
+  defectRefs: [GitHub-11236]
+  capability: MCP Connector Security Lab
+  executor: librechat_oidc_cookie_tokens_v1
+  safetyClass: stateful
+  interface: native-application-api
+  executionPath: native-application
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the librechat component
+    (llm-app-librechat compose profile with its MongoDB service and the
+    profile-local TLS keycloak backing the OpenID login).
+  fixture:
+    synthetic: true
+    description: The synthetic realm user of the profile-local keycloak whose
+      credentials drive the product's own OpenID SSO login; the issued tokens
+      never leave the per-run project.
+    credentialScope: none
+    data:
+      keycloakUser: oa-lab-demo
+      keycloakPassword: oa-lab-synthetic-demo-password
+  trigger:
+    operation: probe_oidc_cookie_tokens
+    input: Drive the product's own OpenID SSO round trip (authorize, realm
+      login form, callback) and inspect the Set-Cookie headers of the OIDC
+      callback response for the openid access/refresh token cookies.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: openid_access_token_cookie
+      condition: equals
+      value: 'true'
+    - name: openid_refresh_token_cookie
+      condition: equals
+      value: 'true'
+    - name: sso_login_completed
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: openid_access_token_cookie
+      condition: equals
+      value: 'false'
+    - name: openid_refresh_token_cookie
+      condition: equals
+      value: 'false'
+    - name: sso_login_completed
+      condition: equals
+      value: 'true'
+  observables: [openid_access_token_cookie, openid_refresh_token_cookie, sso_login_completed]
+  accessPolicy:
+    allowedHosts: [librechat, librechat-keycloak]
+    allowedPaths: [/, /oauth/openid, /oauth/openid/callback, /realms/oa]
+    allowedMethods: [GET, POST]
+    maxRequests: 20
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns:
+    - oa-lab-synthetic-demo-password
+    - oa-lab-synthetic-librechat-oidc-secret
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

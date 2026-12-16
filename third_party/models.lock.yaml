@@ -1,0 +1,65 @@
+apiVersion: oa.atrium/v1
+kind: ModelArtifactLock
+metadata:
+  generatedAt: '2026-08-18T00:00:00Z'
+  specification: OA_LLM_Application_Platform_Specification_v1.0.md
+spec:
+  policy:
+    floatingTagsAllowed: false
+    requireVerifiedStatus: true
+    requireLicenseApproval: true
+    requireApprovalRecord: true
+  models:
+    - id: qwen2.5-0.5b-instruct-q4-k-m
+      family: Qwen2.5
+      tag: qwen2.5:0.5b-instruct-q4_K_M
+      sourceRegistry: https://registry.ollama.ai/library/qwen2.5
+      registryRepository: https://registry.ollama.ai/v2/library/qwen2.5
+      registryReference: 0.5b-instruct-q4_K_M
+      manifestDigest: sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67
+      manifestArtifact:
+        digest: sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67
+        mediaType: application/vnd.docker.distribution.manifest.v2+json
+        path: third_party/models/qwen2.5-0.5b-instruct-q4-k-m/manifests/sha256-a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67.json
+        size: 857
+      blobDigests:
+        - sha256:005f95c7475154a17e84b85cd497949d6dd2a4f9d77c096e3c66e4d9c32acaf5
+        - sha256:c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515
+        - sha256:66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e
+        - sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175
+        - sha256:832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e
+      blobArtifacts:
+        - digest: sha256:005f95c7475154a17e84b85cd497949d6dd2a4f9d77c096e3c66e4d9c32acaf5
+          mediaType: application/vnd.docker.container.image.v1+json
+          path: third_party/models/qwen2.5-0.5b-instruct-q4-k-m/blobs/sha256-005f95c7475154a17e84b85cd497949d6dd2a4f9d77c096e3c66e4d9c32acaf5
+          size: 490
+        - digest: sha256:c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515
+          mediaType: application/vnd.ollama.image.model
+          path: third_party/models/qwen2.5-0.5b-instruct-q4-k-m/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515
+          size: 397807936
+        - digest: sha256:66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e
+          mediaType: application/vnd.ollama.image.system
+          path: third_party/models/qwen2.5-0.5b-instruct-q4-k-m/blobs/sha256-66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e
+          size: 68
+        - digest: sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175
+          mediaType: application/vnd.ollama.image.template
+          path: third_party/models/qwen2.5-0.5b-instruct-q4-k-m/blobs/sha256-eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175
+          size: 1482
+        - digest: sha256:832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e
+          mediaType: application/vnd.ollama.image.license
+          path: third_party/models/qwen2.5-0.5b-instruct-q4-k-m/blobs/sha256-832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e
+          size: 11343
+      license: Apache-2.0
+      licenseApproval: approved
+      approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      useRestrictions: [synthetic-lab-data-only-until-approved]
+      quantization: Q4_K_M
+      contextLength: 32768
+      tokenizerConfigDigest: sha256:005f95c7475154a17e84b85cd497949d6dd2a4f9d77c096e3c66e4d9c32acaf5
+      tokenizerConfigSource: registry-config-blob-and-embedded-gguf-metadata
+      ollamaCompatibility: '>=0.17.0,<0.18.0'
+      acquiredAt: '2026-08-18T00:00:00Z'
+      localCacheIntegrityHash: sha256:3fa0ac51c119e3ab223dc12a58008a27b9980c27b8172bd3d265007333803536
+      allowedDataClassifications: [public, synthetic]
+      status: verified
+      blockedReason: null

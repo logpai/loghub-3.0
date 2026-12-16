@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: lobehub
+  version: 1.136.1
+spec:
+  source: https://github.com/lobehub/lobehub/security/advisories/GHSA-fgx4-p8xf-qhp9
+  finalUrl: https://github.com/lobehub/lobehub/security/advisories/GHSA-fgx4-p8xf-qhp9
+  contentType: text/html; charset=utf-8
+  sha256: sha256:cfd4718418ad5add71badbbcef264a0b5b4e4f6bbed6ae8f61a754efb8069d5b
+  size: 209846
+  acquiredAt: '2026-08-18T11:26:35Z'
+  file: third_party/components/lobehub/evidence/1.136.1/upstream-evidence.snapshot

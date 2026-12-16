@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: ollama
+  version: 0.17.1
+spec:
+  source: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+  finalUrl: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+  contentType: text/html; charset=utf-8
+  sha256: sha256:37dff48fdc5f6bc4a43df623a20e9ab35b26382c1d3468fed3cf2ee70e80c0a6
+  size: 187044
+  acquiredAt: '2026-08-18T13:33:18Z'
+  file: third_party/components/ollama/evidence/0.17.1/upstream-evidence.snapshot

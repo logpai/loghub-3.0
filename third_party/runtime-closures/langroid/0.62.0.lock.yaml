@@ -1,0 +1,19 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: langroid
+  version: 0.62.0
+spec:
+  status: verified
+  artifacts:
+  - id: release-artifact
+    type: release-artifact
+    reference: https://files.pythonhosted.org/packages/26/77/59e8f48a0429f2050c24de458360f448a6912a31252381b1d8949235cb61/langroid-0.62.0-py3-none-any.whl
+    digest: sha256:5f2702bec4b1a5a4befaec66243307b781ffb014c903c92899307b2c69021e72
+    status: verified
+  - id: primary-runtime
+    type: oci-image
+    reference: localhost:5001/oa/langroid:0.62.0
+    digest: sha256:4dc8bf00a2b353445d8e183b262f8ccbeec62babbb5b259e3e0e32e9ce101f67
+    status: verified
+  dynamicInstallAllowed: false

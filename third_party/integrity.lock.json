@@ -1,0 +1,1110 @@
+{
+  "components": {
+    "anythingllm": {
+      "checkout": "third_party/components/anythingllm/checkouts/1.12.1",
+      "materializationType": "git",
+      "recordedAt": "2026-11-05T14:28:25Z",
+      "sourceCommit": "f144692903305b0dfa24efe30e5192b3eea81fed",
+      "sourceRef": "v1.12.1",
+      "treeSha256": "sha256:f5e26970a4e67ff26cd16a88882e9bdbe3bfcc872c5580ecf0f6aebe388a46e1",
+      "version": "1.12.1"
+    },
+    "apache-apisix": {
+      "checkout": "third_party/components/apache-apisix/checkouts/3.9.0",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:21:44Z",
+      "sourceCommit": "9bcabaf12769bb3ce4fcfa73e51bafb9d40c3bd9",
+      "sourceRef": "3.9.0",
+      "treeSha256": "sha256:c799fb8edda0ca808fefe5051b54a6f8af6643f482fe408ff532e53f90a485dd",
+      "version": "3.9.0"
+    },
+    "autogen-studio": {
+      "artifact": "https://files.pythonhosted.org/packages/f0/00/3f514458f798e99b92a940a678b119d09abf22ce22d172152fc273e45c34/autogenstudio-0.4.2.1-py3-none-any.whl",
+      "artifactDigest": "sha256:9eb381c8bad87c724e9bd0e68c8502ead21923973be9e4f5096dc008ab5f0fb6",
+      "artifactFile": "third_party/components/autogen-studio/artifacts/0.4.2.1/autogenstudio-0.4.2.1-py3-none-any.whl",
+      "checkout": "third_party/components/autogen-studio/checkouts/0.4.2.1",
+      "materializationType": "source-archive",
+      "recordedAt": "2026-11-04T06:54:39Z",
+      "sourceArchive": "https://files.pythonhosted.org/packages/51/ca/0fe94d4869625835c87e64d3af4b7b449c1710d03c067d4611e6ce14aaad/autogenstudio-0.4.2.1.tar.gz",
+      "sourceArchiveChecksum": "sha256:a209a34ad842d508a99c0d13e50ad5422ffdb85b8890b5aca58d8b156686601c",
+      "sourceArchiveFile": "third_party/components/autogen-studio/artifacts/0.4.2.1/autogenstudio-0.4.2.1.tar.gz",
+      "sourceCommit": null,
+      "sourceRef": "autogenstudio-0.4.2.1",
+      "treeSha256": "sha256:74131e1623f411591fcffee2a9031be9a5563e5390a921b7cdfcdc4c2c217524",
+      "version": "0.4.2.1"
+    },
+    "dify": {
+      "checkout": "third_party/components/dify/checkouts/1.10.1-fix.1",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:39:00Z",
+      "sourceCommit": "57dc7e0b2cdee6a4caad4266639ac2c76ed3848c",
+      "sourceRef": "1.10.1-fix.1",
+      "treeSha256": "sha256:b9aee6d8a4231ef707fb48e26c540df4daf73eb6327dd7226d9beda8bf8963a5",
+      "version": "1.10.1-fix.1"
+    },
+    "erpnext": {
+      "checkout": "third_party/components/erpnext/checkouts/v15.75.0",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:29:00Z",
+      "sourceCommit": "ed50c3d8962690513720a76d4ec38e2a565956cd",
+      "sourceRef": "v15.75.0",
+      "treeSha256": "sha256:9c911b988c529c19e0016e760c813e6e5b3991d9cedd153e92f425748502424f",
+      "version": "v15.75.0"
+    },
+    "etcd": {
+      "checkout": "third_party/components/etcd/checkouts/3.4.9",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:21:58Z",
+      "sourceCommit": "54ba9589114fc3fa5cc36c313550b3c0c0938c91",
+      "sourceRef": "v3.4.9",
+      "treeSha256": "sha256:e884313a74a0c807a376becd3f557159b53dacdaf8e188c0d8960a5331a5de66",
+      "version": "3.4.9"
+    },
+    "frappe": {
+      "checkout": "third_party/components/frappe/checkouts/v15.77.0",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:25:52Z",
+      "sourceCommit": "01b495d3784f4ed9d8fac3573e8d6ac4df092fcd",
+      "sourceRef": "v15.77.0",
+      "treeSha256": "sha256:ce820ff634a6a411486d532ee5ab7e7c542ec90d52ddb9305dedca7fde35d5f3",
+      "version": "v15.77.0"
+    },
+    "grafana": {
+      "checkout": "third_party/components/grafana/checkouts/11.6.14",
+      "materializationType": "git",
+      "recordedAt": "2026-11-17T12:12:44Z",
+      "sourceCommit": "4da40799451631e6c8591c841282447cdf55be3d",
+      "sourceRef": "v11.6.14",
+      "treeSha256": "sha256:7a3ceb91dc30b9351985435ea1089a7fdc3c2b1f7e00ec0650342264b0b0abe6",
+      "version": "11.6.14"
+    },
+    "keycloak": {
+      "checkout": "third_party/components/keycloak/checkouts/26.5.3",
+      "materializationType": "git",
+      "recordedAt": "2026-11-17T01:37:38Z",
+      "sourceCommit": "a09588d41f2c94baf4729db5ef60521430c51cf8",
+      "sourceRef": "26.5.3",
+      "treeSha256": "sha256:15bf96357cfcb76ca52bac5c2e398850a65fb9f6c8396d852a64965e8fd3bc4d",
+      "version": "26.5.3"
+    },
+    "langflow": {
+      "checkout": "third_party/components/langflow/checkouts/1.9.1",
+      "materializationType": "git",
+      "recordedAt": "2026-11-17T10:41:27Z",
+      "sourceCommit": "dc26d19c1ed5b2779a3a759f78a747f47089c534",
+      "sourceRef": "v1.9.1",
+      "treeSha256": "sha256:e6519c48de25a9f76839d69fe4c9ba0d59108367d280029434a03537b3929155",
+      "version": "1.9.1"
+    },
+    "langgraph": {
+      "artifact": "https://files.pythonhosted.org/packages/4c/dd/64686797b0927fb18b290044be12ae9d4df01670dce6bb2498d5ab65cb24/langgraph_checkpoint-2.1.1-py3-none-any.whl",
+      "artifactDigest": "sha256:5a779134fd28134a9a83d078be4450bbf0e0c79fdf5e992549658899e6fc5ea7",
+      "artifactFile": "third_party/components/langgraph/artifacts/2.1.1/langgraph_checkpoint-2.1.1-py3-none-any.whl",
+      "checkout": "third_party/components/langgraph/checkouts/2.1.1",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:51:05Z",
+      "sourceCommit": "71dc92b3499b380d6009333e4553d89de6db9bfe",
+      "sourceRef": "checkpoint==2.1.1",
+      "treeSha256": "sha256:586d5c2b932d6ad56f395f82e1be72a95f9690891c63f5d885a9c50be1eef174",
+      "version": "2.1.1"
+    },
+    "langroid": {
+      "checkout": "third_party/components/langroid/checkouts/0.64.0",
+      "materializationType": "git",
+      "recordedAt": "2026-11-17T12:41:09Z",
+      "sourceCommit": "84d2aff0af173d75417fc37fc629be97177098f3",
+      "sourceRef": "0.64.0",
+      "treeSha256": "sha256:f7838d9d73be5aa7a79d8a20f29aafe733ce4ccdbe8ed93f0b9f7a94232bdaae",
+      "version": "0.64.0"
+    },
+    "librechat": {
+      "checkout": "third_party/components/librechat/checkouts/0.8.2-rc1",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:47:05Z",
+      "sourceCommit": "da108155663f8aaab4e9d83e8a45aba273f0f7aa",
+      "sourceRef": "v0.8.2-rc1",
+      "treeSha256": "sha256:9c20b74fb4e0e6a9093a30d25ccdb6b5ee9d6cabffd1dda73d33bdf041f46845",
+      "version": "0.8.2-rc1"
+    },
+    "lobehub": {
+      "checkout": "third_party/components/lobehub/checkouts/1.136.1",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:49:48Z",
+      "sourceCommit": "ac75d30e0d675de7c8fd1539a67b907ff23d3119",
+      "sourceRef": "v1.136.1",
+      "treeSha256": "sha256:4fbe04a39c262dc5db1c736ac4641a94602fdf4bbf0944d9bdc4491a80ec8834",
+      "version": "1.136.1"
+    },
+    "mariadb": {
+      "checkout": "third_party/components/mariadb/checkouts/10.11.6",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:31:10Z",
+      "sourceCommit": "fecd78b83785d5ae96f2c6ff340375be803cd299",
+      "sourceRef": "mariadb-10.11.6",
+      "treeSha256": "sha256:5fd8106ba8e139a77d7211689fe4d9200eede4de5baca60625297b730cb97bad",
+      "version": "10.11.6"
+    },
+    "n8n": {
+      "checkout": "third_party/components/n8n/checkouts/2.37.7",
+      "materializationType": "git",
+      "recordedAt": "2026-11-17T10:59:14Z",
+      "sourceCommit": "2a4ca7868dc75edca4c575d6507021e1e6b0ec90",
+      "sourceRef": "n8n@2.37.7",
+      "treeSha256": "sha256:8258808aa718de0609d509aac53a234a2c8b08ff10e0f9a9a9ee929ffcbb8ee2",
+      "version": "2.37.7"
+    },
+    "nextcloud-server": {
+      "checkout": "third_party/components/nextcloud-server/checkouts/31.0.0",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:36:58Z",
+      "sourceCommit": "051e46a7a272300cf7c90b3e330fd1501fd6a996",
+      "sourceRef": "v31.0.0",
+      "treeSha256": "sha256:7b0864c6a2b794862e3e41db6e8feb7edee0282526d46986a6703212e621c0bb",
+      "version": "31.0.0"
+    },
+    "ollama": {
+      "checkout": "third_party/components/ollama/checkouts/0.17.0",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:38:34Z",
+      "sourceCommit": "06edabdde1174bd31c1d93f3d9e5efc2d9504806",
+      "sourceRef": "v0.17.0",
+      "treeSha256": "sha256:58beb85de09490c0b4ef7053e86c3b42755807370cbd129728fd24820c936b6c",
+      "version": "0.17.0"
+    },
+    "onyx": {
+      "checkout": "third_party/components/onyx/checkouts/0.3.62",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:48:58Z",
+      "sourceCommit": "1b41ec2b5025975fd38ee7f5143dda5e763dc694",
+      "sourceRef": "v0.3.62",
+      "treeSha256": "sha256:59ce44c7c85ed6c0c2f1f921aea44cdc9c3c5a7aa69b5cb177a7b4078be9afc6",
+      "version": "0.3.62"
+    },
+    "open-webui": {
+      "checkout": "third_party/components/open-webui/checkouts/0.11.0",
+      "materializationType": "git",
+      "recordedAt": "2026-11-17T02:22:42Z",
+      "sourceCommit": "f9590b8017199e56d5e953657e6498e3cef1d246",
+      "sourceRef": "v0.11.0",
+      "treeSha256": "sha256:940e410e3159eef96ae6072ef333bb4b895af64ee791a62cff99c58f8ad4b5c0",
+      "version": "0.11.0"
+    },
+    "opensearch": {
+      "checkout": "third_party/components/opensearch/checkouts/2.1.0",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:33:31Z",
+      "sourceCommit": "388c80ad94529b1d9aad0a735c4740dce2932a32",
+      "sourceRef": "2.1.0",
+      "treeSha256": "sha256:8a3b9021b50d7c931e55251aee0bc0a212da84322f4bf9ed26589625e5d0f916",
+      "version": "2.1.0"
+    },
+    "opentelemetry-collector-contrib": {
+      "checkout": "third_party/components/opentelemetry-collector-contrib/checkouts/0.157.0",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:37:34Z",
+      "sourceCommit": "89e43555904cd97c2d36605347c5d5237b1bdc8c",
+      "sourceRef": "v0.157.0",
+      "treeSha256": "sha256:bef322930d22811e3aa8360d24acae8f05ca6e6d5c3fe82a2ffeae8848726d45",
+      "version": "0.157.0"
+    },
+    "praisonai": {
+      "artifact": "https://files.pythonhosted.org/packages/97/8e/187dd3b6e00207ea5eea6b90c58bb0ef7ab1208258dd9b30ed0b7c2f91e0/praisonai-4.6.33-py3-none-any.whl",
+      "artifactDigest": "sha256:01e48b8b6b8868c19d3f92165b070db0a099af6c194ea4a4119cfb148489948d",
+      "artifactFile": "third_party/components/praisonai/artifacts/v4.6.33/praisonai-4.6.33-py3-none-any.whl",
+      "checkout": "third_party/components/praisonai/checkouts/v4.6.33",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:52:11Z",
+      "sourceCommit": "dfbb8d78ec7e8dc7118bc722ab1b2524bc98ddab",
+      "sourceRef": "v4.6.33",
+      "treeSha256": "sha256:5ba9474d3df88786dbb3210999eb2365c1631c8fc0976dee9fecf432e946cc2d",
+      "version": "v4.6.33"
+    },
+    "prometheus": {
+      "checkout": "third_party/components/prometheus/checkouts/3.11.1",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:37:45Z",
+      "sourceCommit": "1bd2f3a9fdedf52e6f613449cc4c50e86ca24676",
+      "sourceRef": "v3.11.1",
+      "treeSha256": "sha256:e4eb662aa8d79cfbf57b29a953d35dbe01de97be9ef0c6009832be710b642844",
+      "version": "3.11.1"
+    },
+    "rabbitmq": {
+      "checkout": "third_party/components/rabbitmq/checkouts/4.2.8",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:32:01Z",
+      "sourceCommit": "8b611c9f4bd2d1615ef855cdf1459da3196d4d3c",
+      "sourceRef": "v4.2.8",
+      "treeSha256": "sha256:ed868af8ebac22ef6cf57079a2f3039d41daada093c2edb8cb94a735c1ca6962",
+      "version": "4.2.8"
+    },
+    "ragflow": {
+      "checkout": "third_party/components/ragflow/checkouts/0.13.0",
+      "materializationType": "git",
+      "recordedAt": "2026-11-04T06:48:44Z",
+      "sourceCommit": "1d0a5606b2cb39962ca4ec0e38fcd59faeafee37",
+      "sourceRef": "v0.13.0",
+      "treeSha256": "sha256:842708d83fa69c6716250c18b613958339f92ede880e9ab15d0337b1a4e30447",
+      "version": "0.13.0"
+    },
+    "redis": {
+      "checkout": "third_party/components/redis/checkouts/6.2.5",
+      "materializationType": "git",
+      "recordedAt": "2026-11-16T18:24:59Z",
+      "sourceCommit": "db09f6eb2e70ae0661a0cd9ad9b58b9b566311a9",
+      "sourceRef": "6.2.5",
+      "treeSha256": "sha256:348a5e287af9c65c18316581a36fdba5f56933c60872ba8ed3f41bc77790a84e",
+      "version": "6.2.5"
+    }
+  },
+  "generatedAt": "2026-11-17T12:41:09Z",
+  "generatedBy": "componentctl/0.2.0",
+  "materializations": {
+    "anythingllm": {
+      "1.11.1": {
+        "checkout": "third_party/components/anythingllm/checkouts/1.11.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:46:33Z",
+        "sourceCommit": "e145c391e986bfdde82da098450f09da56ba7bf5",
+        "sourceRef": "v1.11.1",
+        "treeSha256": "sha256:ec48f816eedb827fb4df47a6fa548abe483c6effeda4473eeadf3cfe218d47f6",
+        "version": "1.11.1"
+      },
+      "1.11.2": {
+        "checkout": "third_party/components/anythingllm/checkouts/1.11.2",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:39:35Z",
+        "sourceCommit": "93d191f162d23d9c54112f73eb18c3ed0f659dde",
+        "sourceRef": "v1.11.2",
+        "treeSha256": "sha256:f0fb7e0830e35fc0a49432f8fe218eb526508a003a5eed724ba8b3e953cd4861",
+        "version": "1.11.2"
+      },
+      "1.12.0": {
+        "checkout": "third_party/components/anythingllm/checkouts/1.12.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-05T14:27:25Z",
+        "sourceCommit": "f6f1c80042ed9fca2d43b0872baa4eaef812537f",
+        "sourceRef": "v1.12.0",
+        "treeSha256": "sha256:6eaa8a1b26122cd4012dbd12dd8c8382588b5edf98eebaf7265b90a230e9c7eb",
+        "version": "1.12.0"
+      },
+      "1.12.1": {
+        "checkout": "third_party/components/anythingllm/checkouts/1.12.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-05T14:28:25Z",
+        "sourceCommit": "f144692903305b0dfa24efe30e5192b3eea81fed",
+        "sourceRef": "v1.12.1",
+        "treeSha256": "sha256:f5e26970a4e67ff26cd16a88882e9bdbe3bfcc872c5580ecf0f6aebe388a46e1",
+        "version": "1.12.1"
+      }
+    },
+    "apache-apisix": {
+      "2.12.0": {
+        "checkout": "third_party/components/apache-apisix/checkouts/2.12.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-05T15:03:43Z",
+        "sourceCommit": "6193a307d1842b25456aa3e42a33674a724fb427",
+        "sourceRef": "2.12.0",
+        "treeSha256": "sha256:5b6ec08e32cb85753315af36e566189ae5412756c7165a9c82ac83893a3f63c4",
+        "version": "2.12.0"
+      },
+      "2.12.1": {
+        "checkout": "third_party/components/apache-apisix/checkouts/2.12.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-05T15:07:28Z",
+        "sourceCommit": "f118f5ea7a5d96023a7bd546545f7c1ad6486495",
+        "sourceRef": "2.12.1",
+        "treeSha256": "sha256:7c07fa914ffe97662eeb9c9301df78316565e3ebe7846c6cbe0bea838563cfab",
+        "version": "2.12.1"
+      },
+      "3.9.0": {
+        "checkout": "third_party/components/apache-apisix/checkouts/3.9.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:21:44Z",
+        "sourceCommit": "9bcabaf12769bb3ce4fcfa73e51bafb9d40c3bd9",
+        "sourceRef": "3.9.0",
+        "treeSha256": "sha256:c799fb8edda0ca808fefe5051b54a6f8af6643f482fe408ff532e53f90a485dd",
+        "version": "3.9.0"
+      },
+      "3.9.1": {
+        "checkout": "third_party/components/apache-apisix/checkouts/3.9.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:20:10Z",
+        "sourceCommit": "135b4e2768957d6f8d036662d64ecadc5c3f5121",
+        "sourceRef": "3.9.1",
+        "treeSha256": "sha256:268a431f1ed4ec38c02865c519e83f0a80755ca3f31737436b4cd6392559b466",
+        "version": "3.9.1"
+      }
+    },
+    "autogen-studio": {
+      "0.4.2.1": {
+        "artifact": "https://files.pythonhosted.org/packages/f0/00/3f514458f798e99b92a940a678b119d09abf22ce22d172152fc273e45c34/autogenstudio-0.4.2.1-py3-none-any.whl",
+        "artifactDigest": "sha256:9eb381c8bad87c724e9bd0e68c8502ead21923973be9e4f5096dc008ab5f0fb6",
+        "artifactFile": "third_party/components/autogen-studio/artifacts/0.4.2.1/autogenstudio-0.4.2.1-py3-none-any.whl",
+        "checkout": "third_party/components/autogen-studio/checkouts/0.4.2.1",
+        "materializationType": "source-archive",
+        "recordedAt": "2026-11-04T06:54:39Z",
+        "sourceArchive": "https://files.pythonhosted.org/packages/51/ca/0fe94d4869625835c87e64d3af4b7b449c1710d03c067d4611e6ce14aaad/autogenstudio-0.4.2.1.tar.gz",
+        "sourceArchiveChecksum": "sha256:a209a34ad842d508a99c0d13e50ad5422ffdb85b8890b5aca58d8b156686601c",
+        "sourceArchiveFile": "third_party/components/autogen-studio/artifacts/0.4.2.1/autogenstudio-0.4.2.1.tar.gz",
+        "sourceCommit": null,
+        "sourceRef": "autogenstudio-0.4.2.1",
+        "treeSha256": "sha256:74131e1623f411591fcffee2a9031be9a5563e5390a921b7cdfcdc4c2c217524",
+        "version": "0.4.2.1"
+      },
+      "0.4.2.2": {
+        "artifact": "https://files.pythonhosted.org/packages/02/89/cc6c3661664074f494cc41f27e985fe8fa4af1bad0090ec069daaf50f8dc/autogenstudio-0.4.2.2-py3-none-any.whl",
+        "artifactDigest": "sha256:2d8393a2afac5a54107160a6186447f68ff0a2b9af26b94ed7efe18940574cdf",
+        "artifactFile": "third_party/components/autogen-studio/artifacts/0.4.2.2/autogenstudio-0.4.2.2-py3-none-any.whl",
+        "checkout": "third_party/components/autogen-studio/checkouts/0.4.2.2",
+        "materializationType": "source-archive",
+        "recordedAt": "2026-11-04T07:48:25Z",
+        "sourceArchive": "https://files.pythonhosted.org/packages/14/0c/b73703ff023f4e8c6f4c7b0c2bd21bc54b590e71bc227d7776add3444acc/autogenstudio-0.4.2.2.tar.gz",
+        "sourceArchiveChecksum": "sha256:1cab6a4148ae7436c91090d5e229d3b02c9add6c8ab449b800b7fcc9204b2675",
+        "sourceArchiveFile": "third_party/components/autogen-studio/artifacts/0.4.2.2/autogenstudio-0.4.2.2.tar.gz",
+        "sourceCommit": null,
+        "sourceRef": "autogenstudio-0.4.2.2",
+        "treeSha256": "sha256:367a56b15a381463b48b51468daf78336cfa5b3ac70b2897724d8db6bbfb91e7",
+        "version": "0.4.2.2"
+      }
+    },
+    "dify": {
+      "1.10.1-fix.1": {
+        "checkout": "third_party/components/dify/checkouts/1.10.1-fix.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:39:00Z",
+        "sourceCommit": "57dc7e0b2cdee6a4caad4266639ac2c76ed3848c",
+        "sourceRef": "1.10.1-fix.1",
+        "treeSha256": "sha256:b9aee6d8a4231ef707fb48e26c540df4daf73eb6327dd7226d9beda8bf8963a5",
+        "version": "1.10.1-fix.1"
+      },
+      "1.11.0": {
+        "checkout": "third_party/components/dify/checkouts/1.11.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:33:17Z",
+        "sourceCommit": "063b39ada56e0ad1a89559d3466fa82fd372cc6c",
+        "sourceRef": "1.11.0",
+        "treeSha256": "sha256:4c8d638dde514b6acf8bbe5536376752f9adc3483323a5691dde326a143b5a45",
+        "version": "1.11.0"
+      }
+    },
+    "erpnext": {
+      "v15.104.3": {
+        "checkout": "third_party/components/erpnext/checkouts/v15.104.3",
+        "recordedAt": "2026-08-08T22:44:22Z",
+        "sourceCommit": "fc3ceff42f648d21c99118dbe0f76f5e6ecdbd0f",
+        "sourceRef": "v15.104.3",
+        "treeSha256": "sha256:c00d948ffb4ec26ee75c0bfb6bc840f45c251d390365259fee4bc204684ca942",
+        "version": "v15.104.3"
+      },
+      "v15.106.0": {
+        "checkout": "third_party/components/erpnext/checkouts/v15.106.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:25:40Z",
+        "sourceCommit": "4dd9f0b25545a034ae3cc2012dc5a1049449c5b7",
+        "sourceRef": "v15.106.0",
+        "treeSha256": "sha256:48fc76e774794b05285cbdcebaea4fec6d0ee1dc3b4fd2cfed02c830cbc84ebb",
+        "version": "v15.106.0"
+      },
+      "v15.75.0": {
+        "checkout": "third_party/components/erpnext/checkouts/v15.75.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:29:00Z",
+        "sourceCommit": "ed50c3d8962690513720a76d4ec38e2a565956cd",
+        "sourceRef": "v15.75.0",
+        "treeSha256": "sha256:9c911b988c529c19e0016e760c813e6e5b3991d9cedd153e92f425748502424f",
+        "version": "v15.75.0"
+      },
+      "v15.76.0": {
+        "checkout": "third_party/components/erpnext/checkouts/v15.76.0",
+        "materializationType": "git",
+        "recordedAt": "2026-08-18T11:41:43Z",
+        "sourceCommit": "36bc8fe3f0651a8cd83814739f576107b31678d7",
+        "sourceRef": "v15.76.0",
+        "treeSha256": "sha256:1eef2ffdbbf08cb7f0ed4e48451e029a172a6797899920f9ef0112a7f1782bad",
+        "version": "v15.76.0"
+      }
+    },
+    "etcd": {
+      "3.4.10": {
+        "checkout": "third_party/components/etcd/checkouts/3.4.10",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:20:30Z",
+        "sourceCommit": "18dfb9cca345bb2b2fbe73d5fc31028c2477bef1",
+        "sourceRef": "v3.4.10",
+        "treeSha256": "sha256:4bee3ce58378b5f7bcebab04c5578320488db8c9c6feb65b13248a8fe2de95bf",
+        "version": "3.4.10"
+      },
+      "3.4.9": {
+        "checkout": "third_party/components/etcd/checkouts/3.4.9",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:21:58Z",
+        "sourceCommit": "54ba9589114fc3fa5cc36c313550b3c0c0938c91",
+        "sourceRef": "v3.4.9",
+        "treeSha256": "sha256:e884313a74a0c807a376becd3f557159b53dacdaf8e188c0d8960a5331a5de66",
+        "version": "3.4.9"
+      }
+    },
+    "frappe": {
+      "v15.106.0": {
+        "checkout": "third_party/components/frappe/checkouts/v15.106.0",
+        "recordedAt": "2026-08-08T22:45:57Z",
+        "sourceCommit": "0f5a3c549e7327ee412abf12b307771c70ef1505",
+        "sourceRef": "v15.106.0",
+        "treeSha256": "sha256:34cd2144707116a3aa45c7ca35f9570ae7730833a8dd9402b1e2b5d14f115dee",
+        "version": "v15.106.0"
+      },
+      "v15.107.0": {
+        "checkout": "third_party/components/frappe/checkouts/v15.107.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:25:19Z",
+        "sourceCommit": "0fe914732ed2e4bbb247ca4695540479a09d2b2d",
+        "sourceRef": "v15.107.0",
+        "treeSha256": "sha256:0f70c68d6439fbc3e22eab2cc108073eefdadf6f8b43f0ce33851c8256d93206",
+        "version": "v15.107.0"
+      },
+      "v15.73.0": {
+        "checkout": "third_party/components/frappe/checkouts/v15.73.0",
+        "recordedAt": "2026-08-18T11:36:26Z",
+        "sourceCommit": "cb4955a0b959126b32e53293816cf5846e8553b3",
+        "sourceRef": "v15.73.0",
+        "treeSha256": "sha256:ca964ce2492af48c76745512af735bb98eed24aad4203ceada09fa349d5d8c74",
+        "version": "v15.73.0"
+      },
+      "v15.74.2": {
+        "checkout": "third_party/components/frappe/checkouts/v15.74.2",
+        "recordedAt": "2026-08-18T11:36:46Z",
+        "sourceCommit": "b22b1a85e08f9a9f97104aacf04776d6975ef1c5",
+        "sourceRef": "v15.74.2",
+        "treeSha256": "sha256:765987c3328553b0253b7c9f8bc8dbaf5a0c54e4da01c7d32db9d79ef828bec0",
+        "version": "v15.74.2"
+      },
+      "v15.77.0": {
+        "checkout": "third_party/components/frappe/checkouts/v15.77.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:25:52Z",
+        "sourceCommit": "01b495d3784f4ed9d8fac3573e8d6ac4df092fcd",
+        "sourceRef": "v15.77.0",
+        "treeSha256": "sha256:ce820ff634a6a411486d532ee5ab7e7c542ec90d52ddb9305dedca7fde35d5f3",
+        "version": "v15.77.0"
+      }
+    },
+    "grafana": {
+      "11.2.0": {
+        "checkout": "third_party/components/grafana/checkouts/11.2.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T11:17:44Z",
+        "sourceCommit": "c57667e4481563f5e6cf945b03bc0626caa4dbeb",
+        "sourceRef": "v11.2.0",
+        "treeSha256": "sha256:913a0cb540889af962c12e6e6d2b4b4d867e8b52cfc88dee31d0f453727d35b1",
+        "version": "11.2.0"
+      },
+      "11.2.2+security-01": {
+        "checkout": "third_party/components/grafana/checkouts/11.2.2+security-01",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T12:12:18Z",
+        "sourceCommit": "b1ec29af88fee99141ab9f76d3e3d970bf425942",
+        "sourceRef": "v11.2.2+security-01",
+        "treeSha256": "sha256:49a6ddad0a4698c1d1032d3225204fc0c97d74dbb96d3dc73a20316da22a28be",
+        "version": "11.2.2+security-01"
+      },
+      "11.6.14": {
+        "checkout": "third_party/components/grafana/checkouts/11.6.14",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T12:12:44Z",
+        "sourceCommit": "4da40799451631e6c8591c841282447cdf55be3d",
+        "sourceRef": "v11.6.14",
+        "treeSha256": "sha256:7a3ceb91dc30b9351985435ea1089a7fdc3c2b1f7e00ec0650342264b0b0abe6",
+        "version": "11.6.14"
+      },
+      "11.6.15": {
+        "checkout": "third_party/components/grafana/checkouts/11.6.15",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T12:12:28Z",
+        "sourceCommit": "f70d3e480274a5dbd12006338c393f4b05d441ca",
+        "sourceRef": "v11.6.15",
+        "treeSha256": "sha256:3f0be38190828771d40c17607ed405109d02e65e349482124ac8defbe5a59cf2",
+        "version": "11.6.15"
+      }
+    },
+    "keycloak": {
+      "26.4.5": {
+        "checkout": "third_party/components/keycloak/checkouts/26.4.5",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:25:19Z",
+        "sourceCommit": "f8ffb1b9a361d3ba2df48ab23145c4dc80c7839f",
+        "sourceRef": "26.4.5",
+        "treeSha256": "sha256:df14ff4b99bce1fd7ed6f4b6bdde9b604077790c6972b3ac57795798dde685b1",
+        "version": "26.4.5"
+      },
+      "26.4.6": {
+        "checkout": "third_party/components/keycloak/checkouts/26.4.6",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:23:45Z",
+        "sourceCommit": "73b27f59303fb3341569615521e3fba744fe740a",
+        "sourceRef": "26.4.6",
+        "treeSha256": "sha256:1a49806059b9bfe27509417dfba6498fd19850bad95152ca7bbd84fdd76aabeb",
+        "version": "26.4.6"
+      },
+      "26.5.3": {
+        "checkout": "third_party/components/keycloak/checkouts/26.5.3",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T01:37:38Z",
+        "sourceCommit": "a09588d41f2c94baf4729db5ef60521430c51cf8",
+        "sourceRef": "26.5.3",
+        "treeSha256": "sha256:15bf96357cfcb76ca52bac5c2e398850a65fb9f6c8396d852a64965e8fd3bc4d",
+        "version": "26.5.3"
+      },
+      "26.5.4": {
+        "checkout": "third_party/components/keycloak/checkouts/26.5.4",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T01:40:58Z",
+        "sourceCommit": "11aa9bf7f1c98e20897d914a560520288fa7f96b",
+        "sourceRef": "26.5.4",
+        "treeSha256": "sha256:1859b625a039be291d36432b73fa28279ba137c7714ddc9c9be75b2ff5fa5d14",
+        "version": "26.5.4"
+      }
+    },
+    "langflow": {
+      "1.8.1": {
+        "checkout": "third_party/components/langflow/checkouts/1.8.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:44:59Z",
+        "sourceCommit": "0a6f7e015bf723d8fd346fe7d2544122b5d613a5",
+        "sourceRef": "v1.8.1",
+        "treeSha256": "sha256:cdc1d0675eb97a12849f45850d14724f7dc27c5da5f3c21a55205a673ee34620",
+        "version": "1.8.1"
+      },
+      "1.9.0": {
+        "checkout": "third_party/components/langflow/checkouts/1.9.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:35:09Z",
+        "sourceCommit": "a47f2ad17eb662e940c550cfccb64a87dddd7e0b",
+        "sourceRef": "v1.9.0",
+        "treeSha256": "sha256:c49812f9ba2b2db2f6e4b58c2a21daf6cffab140a5d915021459530fef5d16fb",
+        "version": "1.9.0"
+      },
+      "1.9.1": {
+        "checkout": "third_party/components/langflow/checkouts/1.9.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T10:41:27Z",
+        "sourceCommit": "dc26d19c1ed5b2779a3a759f78a747f47089c534",
+        "sourceRef": "v1.9.1",
+        "treeSha256": "sha256:e6519c48de25a9f76839d69fe4c9ba0d59108367d280029434a03537b3929155",
+        "version": "1.9.1"
+      }
+    },
+    "langgraph": {
+      "2.1.1": {
+        "artifact": "https://files.pythonhosted.org/packages/4c/dd/64686797b0927fb18b290044be12ae9d4df01670dce6bb2498d5ab65cb24/langgraph_checkpoint-2.1.1-py3-none-any.whl",
+        "artifactDigest": "sha256:5a779134fd28134a9a83d078be4450bbf0e0c79fdf5e992549658899e6fc5ea7",
+        "artifactFile": "third_party/components/langgraph/artifacts/2.1.1/langgraph_checkpoint-2.1.1-py3-none-any.whl",
+        "checkout": "third_party/components/langgraph/checkouts/2.1.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:51:05Z",
+        "sourceCommit": "71dc92b3499b380d6009333e4553d89de6db9bfe",
+        "sourceRef": "checkpoint==2.1.1",
+        "treeSha256": "sha256:586d5c2b932d6ad56f395f82e1be72a95f9690891c63f5d885a9c50be1eef174",
+        "version": "2.1.1"
+      },
+      "3.0.0": {
+        "artifact": "https://files.pythonhosted.org/packages/85/2a/2efe0b5a72c41e3a936c81c5f5d8693987a1b260287ff1bbebaae1b7b888/langgraph_checkpoint-3.0.0-py3-none-any.whl",
+        "artifactDigest": "sha256:560beb83e629784ab689212a3d60834fb3196b4bbe1d6ac18e5cad5d85d46010",
+        "artifactFile": "third_party/components/langgraph/artifacts/3.0.0/langgraph_checkpoint-3.0.0-py3-none-any.whl",
+        "checkout": "third_party/components/langgraph/checkouts/3.0.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:45:43Z",
+        "sourceCommit": "fca3e4513cf585a728a611485ba9db11b318a13c",
+        "sourceRef": "checkpoint==3.0.0",
+        "treeSha256": "sha256:c5f678c81c2e77ff52d43fd322e36815a8a31ff075be6ba22c0ada1a6d011534",
+        "version": "3.0.0"
+      }
+    },
+    "langroid": {
+      "0.62.0": {
+        "artifact": "https://files.pythonhosted.org/packages/26/77/59e8f48a0429f2050c24de458360f448a6912a31252381b1d8949235cb61/langroid-0.62.0-py3-none-any.whl",
+        "artifactDigest": "sha256:5f2702bec4b1a5a4befaec66243307b781ffb014c903c92899307b2c69021e72",
+        "artifactFile": "third_party/components/langroid/artifacts/0.62.0/langroid-0.62.0-py3-none-any.whl",
+        "checkout": "third_party/components/langroid/checkouts/0.62.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T12:31:35Z",
+        "sourceCommit": "290ea180212619f3a60e9af0a30fe6b9432af0db",
+        "sourceRef": "0.62.0",
+        "treeSha256": "sha256:fd977d5a3e2fb47a22d67fcabb641e1f524a748f19109b2ec0d834e8a1eab3e1",
+        "version": "0.62.0"
+      },
+      "0.63.0": {
+        "artifact": "https://files.pythonhosted.org/packages/25/1d/e1a70b82cca05a4c0991d44b0317b2eac7d2c11693b0021eefc1e7d426f0/langroid-0.63.0-py3-none-any.whl",
+        "artifactDigest": "sha256:8a91de0ea8cb02b636b33a0ec9cca4b8455059c994dd832caff7de8b3e36ea6a",
+        "artifactFile": "third_party/components/langroid/artifacts/0.63.0/langroid-0.63.0-py3-none-any.whl",
+        "checkout": "third_party/components/langroid/checkouts/0.63.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-05T15:24:48Z",
+        "sourceCommit": "fee670d502ed6d82b8414388bd137a315830331f",
+        "sourceRef": "0.63.0",
+        "treeSha256": "sha256:a55fbcbd43ae0602b73befe2136e80a59d01dc3b52ea2f241649ad2edf7b452e",
+        "version": "0.63.0"
+      },
+      "0.64.0": {
+        "checkout": "third_party/components/langroid/checkouts/0.64.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T12:41:09Z",
+        "sourceCommit": "84d2aff0af173d75417fc37fc629be97177098f3",
+        "sourceRef": "0.64.0",
+        "treeSha256": "sha256:f7838d9d73be5aa7a79d8a20f29aafe733ce4ccdbe8ed93f0b9f7a94232bdaae",
+        "version": "0.64.0"
+      }
+    },
+    "librechat": {
+      "0.7.8": {
+        "checkout": "third_party/components/librechat/checkouts/0.7.8",
+        "recordedAt": "2026-08-18T11:32:56Z",
+        "sourceCommit": "f7777a2723e8e51f3ff464d4e672db46905964a5",
+        "sourceRef": "v0.7.8",
+        "treeSha256": "sha256:d685c651cc8bcd3e65b0efe0ea5e3eadc256ee6a10396f6850416f2a7858971f",
+        "version": "0.7.8"
+      },
+      "0.8.2-rc1": {
+        "checkout": "third_party/components/librechat/checkouts/0.8.2-rc1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:47:05Z",
+        "sourceCommit": "da108155663f8aaab4e9d83e8a45aba273f0f7aa",
+        "sourceRef": "v0.8.2-rc1",
+        "treeSha256": "sha256:9c20b74fb4e0e6a9093a30d25ccdb6b5ee9d6cabffd1dda73d33bdf041f46845",
+        "version": "0.8.2-rc1"
+      },
+      "0.8.2-rc2": {
+        "checkout": "third_party/components/librechat/checkouts/0.8.2-rc2",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:40:23Z",
+        "sourceCommit": "24e8a258cd8fa1ff42c02cf15408079f1dbe07b0",
+        "sourceRef": "v0.8.2-rc2",
+        "treeSha256": "sha256:77c13fe68c5bc8c2a08b3ccbe01bc9d322082c38208798691a15998ee87476fe",
+        "version": "0.8.2-rc2"
+      },
+      "0.8.4-rc1": {
+        "checkout": "third_party/components/librechat/checkouts/0.8.4-rc1",
+        "recordedAt": "2026-08-18T11:33:01Z",
+        "sourceCommit": "b5a55b23a4b2f5f6428679b1ee358f18b02d51d8",
+        "sourceRef": "v0.8.4-rc1",
+        "treeSha256": "sha256:fae2756c70b08b5072dbbae47cab134931fd39677c68b57a34d01832d3a79ed6",
+        "version": "0.8.4-rc1"
+      }
+    },
+    "lobehub": {
+      "1.136.1": {
+        "checkout": "third_party/components/lobehub/checkouts/1.136.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:49:48Z",
+        "sourceCommit": "ac75d30e0d675de7c8fd1539a67b907ff23d3119",
+        "sourceRef": "v1.136.1",
+        "treeSha256": "sha256:4fbe04a39c262dc5db1c736ac4641a94602fdf4bbf0944d9bdc4491a80ec8834",
+        "version": "1.136.1"
+      },
+      "1.136.2": {
+        "checkout": "third_party/components/lobehub/checkouts/1.136.2",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:44:22Z",
+        "sourceCommit": "fa2f9d4eb4b83e7251319421e206c8f3854567bf",
+        "sourceRef": "v1.136.2",
+        "treeSha256": "sha256:ae6489f4803728176306750ff0779bd72761553f846c8d908d4a2f26d57a913a",
+        "version": "1.136.2"
+      }
+    },
+    "mariadb": {
+      "10.11.6": {
+        "checkout": "third_party/components/mariadb/checkouts/10.11.6",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:31:10Z",
+        "sourceCommit": "fecd78b83785d5ae96f2c6ff340375be803cd299",
+        "sourceRef": "mariadb-10.11.6",
+        "treeSha256": "sha256:5fd8106ba8e139a77d7211689fe4d9200eede4de5baca60625297b730cb97bad",
+        "version": "10.11.6"
+      },
+      "10.11.7": {
+        "checkout": "third_party/components/mariadb/checkouts/10.11.7",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:26:52Z",
+        "sourceCommit": "87e13722a95af5d9378d990caf48cb6874439347",
+        "sourceRef": "mariadb-10.11.7",
+        "treeSha256": "sha256:f7811dc31475e41abf66d7515e275cd7a4e76a75ab9cddd6c3f85f0b45278dc7",
+        "version": "10.11.7"
+      },
+      "10.6.5": {
+        "checkout": "third_party/components/mariadb/checkouts/10.6.5",
+        "recordedAt": "2026-08-08T23:13:14Z",
+        "sourceCommit": "109fc67d4da46d52d2a96528eaea3b0ef6275692",
+        "sourceRef": "mariadb-10.6.5",
+        "treeSha256": "sha256:534fc26c9a7f522d078561fab5274aeb0b746d37de70273d3ea2b95e9bba859f",
+        "version": "10.6.5"
+      },
+      "10.6.6": {
+        "checkout": "third_party/components/mariadb/checkouts/10.6.6",
+        "recordedAt": "2026-08-08T23:08:54Z",
+        "sourceCommit": "4ffffd98a5ac89b78954aaa2197b40850ade4191",
+        "sourceRef": "mariadb-10.6.6",
+        "treeSha256": "sha256:13f1ee4cffd999bf55285e80b8ef2e7e2b8f121e21b8952d00c5d3130923c2da",
+        "version": "10.6.6"
+      },
+      "10.6.7": {
+        "checkout": "third_party/components/mariadb/checkouts/10.6.7",
+        "recordedAt": "2026-08-08T23:10:09Z",
+        "sourceCommit": "e3894f5d397722dd50fb91dbbdbad3aaf017a4b0",
+        "sourceRef": "mariadb-10.6.7",
+        "treeSha256": "sha256:e9403b9cae07c3da6608f21f310e0becf32c2835373a5669d760694a49e924a2",
+        "version": "10.6.7"
+      }
+    },
+    "n8n": {
+      "2.29.7": {
+        "checkout": "third_party/components/n8n/checkouts/2.29.7",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:54:39Z",
+        "sourceCommit": "60109bba8cae51bdb60615a41552cebf397b7438",
+        "sourceRef": "n8n@2.29.7",
+        "treeSha256": "sha256:3f325dca6468cc84ea2e53db32e7002d0304c54ac071cfcaf08edb5e24894447",
+        "version": "2.29.7"
+      },
+      "2.29.8": {
+        "checkout": "third_party/components/n8n/checkouts/2.29.8",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:48:25Z",
+        "sourceCommit": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+        "sourceRef": "n8n@2.29.8",
+        "treeSha256": "sha256:43bb7cd46ef92a5861266146c37146d7cc1ff8df6f4b6fd22a3945f156936334",
+        "version": "2.29.8"
+      },
+      "2.37.6": {
+        "checkout": "third_party/components/n8n/checkouts/2.37.6",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T10:58:47Z",
+        "sourceCommit": "455dae49f98093929d770285524dce0726e47f14",
+        "sourceRef": "n8n@2.37.6",
+        "treeSha256": "sha256:0df9da6dbd1b98c69ae84888b1e7229d06faad60cacd3c9df6d9eed6e3312fe9",
+        "version": "2.37.6"
+      },
+      "2.37.7": {
+        "checkout": "third_party/components/n8n/checkouts/2.37.7",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T10:59:14Z",
+        "sourceCommit": "2a4ca7868dc75edca4c575d6507021e1e6b0ec90",
+        "sourceRef": "n8n@2.37.7",
+        "treeSha256": "sha256:8258808aa718de0609d509aac53a234a2c8b08ff10e0f9a9a9ee929ffcbb8ee2",
+        "version": "2.37.7"
+      }
+    },
+    "nextcloud-server": {
+      "31.0.0": {
+        "checkout": "third_party/components/nextcloud-server/checkouts/31.0.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:36:58Z",
+        "sourceCommit": "051e46a7a272300cf7c90b3e330fd1501fd6a996",
+        "sourceRef": "v31.0.0",
+        "treeSha256": "sha256:7b0864c6a2b794862e3e41db6e8feb7edee0282526d46986a6703212e621c0bb",
+        "version": "31.0.0"
+      },
+      "31.0.1": {
+        "checkout": "third_party/components/nextcloud-server/checkouts/31.0.1",
+        "materializationType": "git",
+        "recordedAt": "2026-08-18T16:36:21Z",
+        "sourceCommit": "ca86133382c6efb7c0eb82e5b9806a84bad2b9dc",
+        "sourceRef": "v31.0.1",
+        "treeSha256": "sha256:b7372f7b1cfd6863897cae8cf73b46f3f32b5c7ac20233e58b7a08aaaf358a8b",
+        "version": "31.0.1"
+      },
+      "31.0.12": {
+        "checkout": "third_party/components/nextcloud-server/checkouts/31.0.12",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:28:46Z",
+        "sourceCommit": "6b72bb307e91390c6efe4072b2829bbd1028651c",
+        "sourceRef": "v31.0.12",
+        "treeSha256": "sha256:96f9bb5dc6c1f5b588c18c6271519a5537cc3b276d1ac6a4487c6b380052272f",
+        "version": "31.0.12"
+      },
+      "32.0.0": {
+        "checkout": "third_party/components/nextcloud-server/checkouts/32.0.0",
+        "recordedAt": "2026-08-08T22:29:36Z",
+        "sourceCommit": "5ee29decb00508122f008abacea26fb3e122b13c",
+        "sourceRef": "v32.0.0",
+        "treeSha256": "sha256:18dea3bd1232ab6eab52ad3c449329679810df6fdb237679a8a02aae1fa94e00",
+        "version": "32.0.0"
+      }
+    },
+    "ollama": {
+      "0.17.0": {
+        "checkout": "third_party/components/ollama/checkouts/0.17.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:38:34Z",
+        "sourceCommit": "06edabdde1174bd31c1d93f3d9e5efc2d9504806",
+        "sourceRef": "v0.17.0",
+        "treeSha256": "sha256:58beb85de09490c0b4ef7053e86c3b42755807370cbd129728fd24820c936b6c",
+        "version": "0.17.0"
+      },
+      "0.17.1": {
+        "checkout": "third_party/components/ollama/checkouts/0.17.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:31:19Z",
+        "sourceCommit": "9bf41969f0c23d2ee980d7f092f5f80ea4521d2a",
+        "sourceRef": "v0.17.1",
+        "treeSha256": "sha256:d046aff27783dba3873efe6e5c49a311e697e55340d8c4687b5ba079193e57b1",
+        "version": "0.17.1"
+      }
+    },
+    "onyx": {
+      "0.3.62": {
+        "checkout": "third_party/components/onyx/checkouts/0.3.62",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:48:58Z",
+        "sourceCommit": "1b41ec2b5025975fd38ee7f5143dda5e763dc694",
+        "sourceRef": "v0.3.62",
+        "treeSha256": "sha256:59ce44c7c85ed6c0c2f1f921aea44cdc9c3c5a7aa69b5cb177a7b4078be9afc6",
+        "version": "0.3.62"
+      },
+      "0.3.63": {
+        "checkout": "third_party/components/onyx/checkouts/0.3.63",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:41:55Z",
+        "sourceCommit": "bd7e21a6388775e850d6f716675a893c72881e56",
+        "sourceRef": "v0.3.63",
+        "treeSha256": "sha256:4843cefaf2007c6ffdff9a2e6987871ed571395704c564063978d27674e10361",
+        "version": "0.3.63"
+      }
+    },
+    "open-webui": {
+      "0.10.0": {
+        "checkout": "third_party/components/open-webui/checkouts/0.10.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:38:48Z",
+        "sourceCommit": "4d2e13cf2bcc451b33bb6374bea4d2163e6cc94c",
+        "sourceRef": "v0.10.0",
+        "treeSha256": "sha256:63fb5252d7cad61aaac2d40c3c467654de0becfaa5d9cca90b35210e0960eb48",
+        "version": "0.10.0"
+      },
+      "0.11.0": {
+        "checkout": "third_party/components/open-webui/checkouts/0.11.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T02:22:42Z",
+        "sourceCommit": "f9590b8017199e56d5e953657e6498e3cef1d246",
+        "sourceRef": "v0.11.0",
+        "treeSha256": "sha256:940e410e3159eef96ae6072ef333bb4b895af64ee791a62cff99c58f8ad4b5c0",
+        "version": "0.11.0"
+      },
+      "0.11.1": {
+        "checkout": "third_party/components/open-webui/checkouts/0.11.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T02:30:43Z",
+        "sourceCommit": "d3e8bf3405e848cfba377814d0aa7ba7290e414d",
+        "sourceRef": "v0.11.1",
+        "treeSha256": "sha256:0296d4d975468e2867f4113400d99b272bc59948b578247dd3edf5ec0d635dbf",
+        "version": "0.11.1"
+      },
+      "0.9.6": {
+        "checkout": "third_party/components/open-webui/checkouts/0.9.6",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:45:28Z",
+        "sourceCommit": "1a97751e376e00a1897bc3679215ae1c7bd8fd42",
+        "sourceRef": "v0.9.6",
+        "treeSha256": "sha256:1ac7ca37a96a3cf5d06ef9fba6b0070da4d39dfade454e1091260f35dbac3c64",
+        "version": "0.9.6"
+      }
+    },
+    "opensearch": {
+      "2.1.0": {
+        "checkout": "third_party/components/opensearch/checkouts/2.1.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:33:31Z",
+        "sourceCommit": "388c80ad94529b1d9aad0a735c4740dce2932a32",
+        "sourceRef": "2.1.0",
+        "treeSha256": "sha256:8a3b9021b50d7c931e55251aee0bc0a212da84322f4bf9ed26589625e5d0f916",
+        "version": "2.1.0"
+      },
+      "2.2.0": {
+        "checkout": "third_party/components/opensearch/checkouts/2.2.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:28:21Z",
+        "sourceCommit": "b1017fa3b9a1c781d4f34ecee411e0cdf930a515",
+        "sourceRef": "2.2.0",
+        "treeSha256": "sha256:907ea9cb122c604100072cf9cf8bdb1c757a0c87ec83d92854ea37f30804e469",
+        "version": "2.2.0"
+      }
+    },
+    "opentelemetry-collector-contrib": {
+      "0.157.0": {
+        "checkout": "third_party/components/opentelemetry-collector-contrib/checkouts/0.157.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:37:34Z",
+        "sourceCommit": "89e43555904cd97c2d36605347c5d5237b1bdc8c",
+        "sourceRef": "v0.157.0",
+        "treeSha256": "sha256:bef322930d22811e3aa8360d24acae8f05ca6e6d5c3fe82a2ffeae8848726d45",
+        "version": "0.157.0"
+      },
+      "0.158.0": {
+        "checkout": "third_party/components/opentelemetry-collector-contrib/checkouts/0.158.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:30:15Z",
+        "sourceCommit": "821a9d9c2c1623c4a0ceba5d47b57c48879c3f84",
+        "sourceRef": "v0.158.0",
+        "treeSha256": "sha256:9fc72988afedddf4ab8f99cec4603edf18976e56581e287c3447f23a772a2e80",
+        "version": "0.158.0"
+      }
+    },
+    "praisonai": {
+      "4.6.57": {
+        "checkout": "third_party/components/praisonai/checkouts/4.6.57",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T03:27:56Z",
+        "sourceCommit": "e90d92231853161ad931f3498da57651a9f8b528",
+        "sourceRef": "v4.6.57",
+        "treeSha256": "sha256:6966467046ed41ae601c11108ae1705859cb8cb81578fbc7c91b56d99b4dc08c",
+        "version": "4.6.57"
+      },
+      "4.6.58": {
+        "checkout": "third_party/components/praisonai/checkouts/4.6.58",
+        "materializationType": "git",
+        "recordedAt": "2026-11-17T03:29:40Z",
+        "sourceCommit": "1ad58ca02975ff1398efeda694ea2ab78f20cf3e",
+        "sourceRef": "v4.6.58",
+        "treeSha256": "sha256:98c50c7c699da26473abb8d8c70e3b66744026feb7ac068486b6cdaba7f59bb2",
+        "version": "4.6.58"
+      },
+      "v4.6.33": {
+        "artifact": "https://files.pythonhosted.org/packages/97/8e/187dd3b6e00207ea5eea6b90c58bb0ef7ab1208258dd9b30ed0b7c2f91e0/praisonai-4.6.33-py3-none-any.whl",
+        "artifactDigest": "sha256:01e48b8b6b8868c19d3f92165b070db0a099af6c194ea4a4119cfb148489948d",
+        "artifactFile": "third_party/components/praisonai/artifacts/v4.6.33/praisonai-4.6.33-py3-none-any.whl",
+        "checkout": "third_party/components/praisonai/checkouts/v4.6.33",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:52:11Z",
+        "sourceCommit": "dfbb8d78ec7e8dc7118bc722ab1b2524bc98ddab",
+        "sourceRef": "v4.6.33",
+        "treeSha256": "sha256:5ba9474d3df88786dbb3210999eb2365c1631c8fc0976dee9fecf432e946cc2d",
+        "version": "v4.6.33"
+      },
+      "v4.6.40": {
+        "artifact": "https://files.pythonhosted.org/packages/28/1b/6c7816af8940dcad6802ee1369abacb9b55c5588d8f600f9d05e84dc8c2d/praisonai-4.6.40-py3-none-any.whl",
+        "artifactDigest": "sha256:9ef9b8a44bbe5662442087e09b1ea07657625d25950de13231cedd9f6b0eef64",
+        "artifactFile": "third_party/components/praisonai/artifacts/v4.6.40/praisonai-4.6.40-py3-none-any.whl",
+        "checkout": "third_party/components/praisonai/checkouts/v4.6.40",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:46:34Z",
+        "sourceCommit": "a72e156c4d01ef06c64529d302c21381d6485716",
+        "sourceRef": "v4.6.40",
+        "treeSha256": "sha256:7a45a56445697f843b70c7dccae79286be015e769c12e332384ec762720db91b",
+        "version": "v4.6.40"
+      }
+    },
+    "prometheus": {
+      "3.11.1": {
+        "checkout": "third_party/components/prometheus/checkouts/3.11.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:37:45Z",
+        "sourceCommit": "1bd2f3a9fdedf52e6f613449cc4c50e86ca24676",
+        "sourceRef": "v3.11.1",
+        "treeSha256": "sha256:e4eb662aa8d79cfbf57b29a953d35dbe01de97be9ef0c6009832be710b642844",
+        "version": "3.11.1"
+      },
+      "3.11.2": {
+        "checkout": "third_party/components/prometheus/checkouts/3.11.2",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:30:38Z",
+        "sourceCommit": "f0f0fdd679dcd6df320b0558b20919f7cd44c407",
+        "sourceRef": "v3.11.2",
+        "treeSha256": "sha256:28ee5b66f41e1bcc605643b3ab68b40d3d6df91a4d6b2d599a6554109a9819e7",
+        "version": "3.11.2"
+      }
+    },
+    "rabbitmq": {
+      "3.8.0": {
+        "checkout": "third_party/components/rabbitmq/checkouts/3.8.0",
+        "recordedAt": "2026-08-08T23:13:06Z",
+        "sourceCommit": "967ffac80a454b24be03b00e623469cf2380ee89",
+        "sourceRef": "v3.8.0",
+        "treeSha256": "sha256:f188b954da1c97d061fab2ae2246d3f3312d436ee4fe55391cd77a5e446ffa4d",
+        "version": "3.8.0"
+      },
+      "3.8.1": {
+        "checkout": "third_party/components/rabbitmq/checkouts/3.8.1",
+        "recordedAt": "2026-08-08T23:08:10Z",
+        "sourceCommit": "ed70791a5e1c8ef14e7e53ad59503d68d9a45f90",
+        "sourceRef": "v3.8.1",
+        "treeSha256": "sha256:513d341af1c03882ee81b6531d96c182308eb573eab738a5d5fb18b24a09d3ee",
+        "version": "3.8.1"
+      },
+      "4.2.8": {
+        "checkout": "third_party/components/rabbitmq/checkouts/4.2.8",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:32:01Z",
+        "sourceCommit": "8b611c9f4bd2d1615ef855cdf1459da3196d4d3c",
+        "sourceRef": "v4.2.8",
+        "treeSha256": "sha256:ed868af8ebac22ef6cf57079a2f3039d41daada093c2edb8cb94a735c1ca6962",
+        "version": "4.2.8"
+      },
+      "4.2.9": {
+        "checkout": "third_party/components/rabbitmq/checkouts/4.2.9",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:27:35Z",
+        "sourceCommit": "47d6d6457c7d1a440daed643cb7d76bba313e79c",
+        "sourceRef": "v4.2.9",
+        "treeSha256": "sha256:1e88260c746580c14d7f497aba94ba14d630d3db8a55bae086c8681326a96d6b",
+        "version": "4.2.9"
+      }
+    },
+    "ragflow": {
+      "0.13.0": {
+        "checkout": "third_party/components/ragflow/checkouts/0.13.0",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:48:44Z",
+        "sourceCommit": "1d0a5606b2cb39962ca4ec0e38fcd59faeafee37",
+        "sourceRef": "v0.13.0",
+        "treeSha256": "sha256:842708d83fa69c6716250c18b613958339f92ede880e9ab15d0337b1a4e30447",
+        "version": "0.13.0"
+      },
+      "0.14.1": {
+        "checkout": "third_party/components/ragflow/checkouts/0.14.1",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:41:34Z",
+        "sourceCommit": "834c4d81f38d18704684f0d74ec235368b080023",
+        "sourceRef": "v0.14.1",
+        "treeSha256": "sha256:94b5a69a126f08f669b1a6c5b81b1bb7cf0abab2f02a88620094ebf40518db8a",
+        "version": "0.14.1"
+      }
+    },
+    "redis": {
+      "6.2.5": {
+        "checkout": "third_party/components/redis/checkouts/6.2.5",
+        "materializationType": "git",
+        "recordedAt": "2026-11-16T18:24:59Z",
+        "sourceCommit": "db09f6eb2e70ae0661a0cd9ad9b58b9b566311a9",
+        "sourceRef": "6.2.5",
+        "treeSha256": "sha256:348a5e287af9c65c18316581a36fdba5f56933c60872ba8ed3f41bc77790a84e",
+        "version": "6.2.5"
+      },
+      "6.2.6": {
+        "checkout": "third_party/components/redis/checkouts/6.2.6",
+        "materializationType": "git",
+        "recordedAt": "2026-11-16T18:27:22Z",
+        "sourceCommit": "4930d19e70c391750479951022e207e19111eb55",
+        "sourceRef": "6.2.6",
+        "treeSha256": "sha256:70240c25c22ede98194a05377e0ff65951d2071edf29ebdda627fa2b73b3be98",
+        "version": "6.2.6"
+      },
+      "7.2.3": {
+        "checkout": "third_party/components/redis/checkouts/7.2.3",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T06:31:25Z",
+        "sourceCommit": "7f4bae817614988c43c3024402d16edcbf3b3277",
+        "sourceRef": "7.2.3",
+        "treeSha256": "sha256:a66d121cbc201c1154f36f650db0c9b6d9bb0df7a7e4ebe9faa516351d8968be",
+        "version": "7.2.3"
+      },
+      "7.2.4": {
+        "checkout": "third_party/components/redis/checkouts/7.2.4",
+        "materializationType": "git",
+        "recordedAt": "2026-11-04T07:27:09Z",
+        "sourceCommit": "d2c8a4b91e8c0e6aefd1f5bc0bf582cddbe046b7",
+        "sourceRef": "7.2.4",
+        "treeSha256": "sha256:875de743ad94d8e4080b8d1dbc3b48a871c2a71cfdea6608e5828f0f7f348366",
+        "version": "7.2.4"
+      }
+    }
+  },
+  "schemaVersion": 1
+}

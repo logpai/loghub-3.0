@@ -1,0 +1,121 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: opentelemetry-collector-contrib
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/open-telemetry/opentelemetry-collector-contrib
+    license: Apache-2.0
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - notice
+    - attribution
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 0.157.0
+    sourceRef: v0.157.0
+    bugRefs:
+    - GitHub-46973
+    fixedIn:
+    - 0.158.0
+    evidence: https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/46973
+    image: docker.io/otel/opentelemetry-collector-contrib:0.157.0
+    sourceCommit: 89e43555904cd97c2d36605347c5d5237b1bdc8c
+    digest: sha256:f2f01157055a9b2aab9df7118e1f1c9abf345e99b23bc7a2bc791db374a7d0f6
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:36:40Z'
+      resultLog: docs/component-notes/compatibility/opentelemetry-collector-contrib/0.157.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/opentelemetry-collector-contrib/checkouts/0.157.0
+      treeSha256: sha256:bef322930d22811e3aa8360d24acae8f05ca6e6d5c3fe82a2ffeae8848726d45
+    evidenceSnapshot:
+      source: https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/46973
+      finalUrl: https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/46973
+      contentType: text/html; charset=utf-8
+      sha256: sha256:023a3748b608fe8f813f10910d82a9c4c03559c435b2401fb329f92de92029c6
+      size: 324975
+      acquiredAt: '2026-08-18T13:54:40Z'
+      file: third_party/components/opentelemetry-collector-contrib/evidence/0.157.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 89e43555904cd97c2d36605347c5d5237b1bdc8c
+      sourcePath: LICENSE
+      sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+      file: third_party/components/opentelemetry-collector-contrib/evidence/0.157.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:29Z'
+    runtimeClosure: third_party/runtime-closures/opentelemetry-collector-contrib/0.157.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/46973
+    reproductionTest: tests/component-compatibility/opentelemetry-collector-contrib/fluent_forward_ack.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/opentelemetry-collector-contrib/0.157.0.json
+      resultLogSha256: sha256:b2eb93a7363dd9d55a3827f3594e446fbd019be1d1f5176cc1db31a3fde3bcbc
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 0.158.0
+    source: https://github.com/open-telemetry/opentelemetry-collector-contrib/releases
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 0.158.0
+    sourceRef: v0.158.0
+    image: docker.io/otel/opentelemetry-collector-contrib:0.158.0
+    sourceCommit: 821a9d9c2c1623c4a0ceba5d47b57c48879c3f84
+    digest: sha256:c5918f78992ee73b0d6f0e599423ac5ec52dd5d9726733114d6eca53d5a32ed5
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:36:47Z'
+      resultLog: docs/component-notes/compatibility/opentelemetry-collector-contrib/0.158.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/opentelemetry-collector-contrib/checkouts/0.158.0
+      treeSha256: sha256:9fc72988afedddf4ab8f99cec4603edf18976e56581e287c3447f23a772a2e80
+    evidenceSnapshot:
+      source: https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.158.0
+      finalUrl: https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.158.0
+      contentType: text/html; charset=utf-8
+      sha256: sha256:11ebbe188c318966ecd5058998bdf2d49046eb9f218764a285cedf02ffd48123
+      size: 295342
+      acquiredAt: '2026-08-18T13:54:41Z'
+      file: third_party/components/opentelemetry-collector-contrib/evidence/0.158.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 821a9d9c2c1623c4a0ceba5d47b57c48879c3f84
+      sourcePath: LICENSE
+      sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+      file: third_party/components/opentelemetry-collector-contrib/evidence/0.158.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    fixesBugRefs:
+    - GitHub-46973
+    fixEvidence: https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.158.0
+    fixRefs:
+    - https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/46973
+    - https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/48839
+    - https://github.com/open-telemetry/opentelemetry-collector-contrib/commit/b870423c5c6c006015e36df4cec3620d97aa5346
+    fixCommit: b870423c5c6c006015e36df4cec3620d97aa5346
+    runtimeClosure: third_party/runtime-closures/opentelemetry-collector-contrib/0.158.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/opentelemetry-collector-contrib/fluent_forward_ack.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/opentelemetry-collector-contrib/0.158.0.json
+      resultLogSha256: sha256:d6102df3658cc1f6d57ca4f4a686ea65c3b144a181d54ca6f603ced4db546cbf
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

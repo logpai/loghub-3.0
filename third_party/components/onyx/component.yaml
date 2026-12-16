@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: onyx
+  displayName: Onyx
+spec:
+  repository: https://github.com/onyx-dot-app/onyx
+  license: MIT
+  category: llm-agent-application
+  ratioCount: true
+  compatibilityGroup: llm-rag
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - onyx
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/onyx/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

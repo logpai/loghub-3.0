@@ -1,0 +1,85 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: open-webui-chat-cycle-infinite-walk
+  labels:
+    purpose: product-defect
+spec:
+  component: open-webui
+  versionPair:
+    vulnerable: 0.11.0
+    fixed: 0.11.1
+  defectRefs: [CVE-2026-88002]
+  capability: Shared AI Workspace
+  executor: open_webui_chat_cycle_infinite_walk_v1
+  safetyClass: read-only
+  interface: native-application-api
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Single-target open-webui profile on the scenario 0.11 pair with a fresh
+    per-run volume (the probe bootstraps the synthetic user via the first
+    signup, both channels identical form).
+  fixture:
+    synthetic: true
+    description: One synthetic lab user and one chat whose two history
+      messages reference each other through parentId while omitting the id
+      field; the crafted history lives only in the per-run volume.
+    credentialScope: scenario-scoped
+    data:
+      cycleMessages: 2
+      triggerPath: /api/v1/chats/stats/usage
+  trigger:
+    operation: probe_chat_cycle_walk
+    input: Create the cyclic chat, then request the per-chat usage stats that
+      reconstruct the message chain and observe whether the walk terminates
+      and whether the server keeps answering a control request afterwards.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: stats_walk_terminates
+      condition: equals
+      value: 'false'
+    - name: server_responsive_after_trigger
+      condition: equals
+      value: 'false'
+    - name: chat_created
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: stats_walk_terminates
+      condition: equals
+      value: 'true'
+    - name: server_responsive_after_trigger
+      condition: equals
+      value: 'true'
+    - name: chat_created
+      condition: equals
+      value: 'true'
+  observables: [stats_walk_terminates, server_responsive_after_trigger, chat_created]
+  accessPolicy:
+    allowedHosts: [open-webui]
+    allowedPaths: [/api/config, /api/v1/auths/signup, /api/v1/auths/signin, /api/v1/chats/new, /api/v1/chats/stats/usage]
+    allowedMethods: [GET, POST]
+    maxRequests: 16
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

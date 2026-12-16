@@ -1,0 +1,121 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: lobehub
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/lobehub/lobehub
+    license: LobeHub Community License
+  governance:
+    licenseClass: source-available/custom-license
+    licenseObligations:
+    - license-review-required
+    - attribution
+    - branding-and-multitenancy-review
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 1.136.1
+    sourceRef: v1.136.1
+    bugRefs:
+    - GHSA-fgx4-p8xf-qhp9
+    fixedIn:
+    - 1.136.2
+    evidence: https://github.com/lobehub/lobehub/security/advisories/GHSA-fgx4-p8xf-qhp9
+    image: docker.io/lobehub/lobe-chat:1.136.1
+    sourceCommit: ac75d30e0d675de7c8fd1539a67b907ff23d3119
+    digest: sha256:0edcfbba4ab7e17ac34089917c57f47b7aa30aa45451cc5dc3db4eb384646b8a
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:40Z'
+      resultLog: docs/component-notes/compatibility/lobehub/1.136.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/lobehub/checkouts/1.136.1
+      treeSha256: sha256:4fbe04a39c262dc5db1c736ac4641a94602fdf4bbf0944d9bdc4491a80ec8834
+    evidenceSnapshot:
+      source: https://github.com/lobehub/lobehub/security/advisories/GHSA-fgx4-p8xf-qhp9
+      finalUrl: https://github.com/lobehub/lobehub/security/advisories/GHSA-fgx4-p8xf-qhp9
+      contentType: text/html; charset=utf-8
+      sha256: sha256:cfd4718418ad5add71badbbcef264a0b5b4e4f6bbed6ae8f61a754efb8069d5b
+      size: 209846
+      acquiredAt: '2026-08-18T11:26:35Z'
+      file: third_party/components/lobehub/evidence/1.136.1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: ac75d30e0d675de7c8fd1539a67b907ff23d3119
+      sourcePath: LICENSE
+      sha256: sha256:790a8c42f10beb4f5e9122e05a8e65d5522de49f89ac69cd31063c0f2be93ea4
+      file: third_party/components/lobehub/evidence/1.136.1/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    runtimeClosure: third_party/runtime-closures/lobehub/1.136.1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/lobehub/lobehub/security/advisories/GHSA-fgx4-p8xf-qhp9
+    reproductionTest: tests/component-compatibility/lobehub/naive_crawler_ssrf.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/lobehub/1.136.1.json
+      resultLogSha256: sha256:d84a1eeaaf20f93d7a4e668f97c4eae3e7bcc552f91c4e8c0943862af90b920e
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 2.2.14
+    source: https://github.com/lobehub/lobehub/releases/tag/v2.2.14
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 1.136.2
+    sourceRef: v1.136.2
+    image: docker.io/lobehub/lobe-chat:1.136.2
+    sourceCommit: fa2f9d4eb4b83e7251319421e206c8f3854567bf
+    digest: sha256:cbec0b788f46516641d737f5dd8e4674dd560316247284b9674c6ccf8fdad380
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:43Z'
+      resultLog: docs/component-notes/compatibility/lobehub/1.136.2.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/lobehub/checkouts/1.136.2
+      treeSha256: sha256:ae6489f4803728176306750ff0779bd72761553f846c8d908d4a2f26d57a913a
+    evidenceSnapshot:
+      source: https://github.com/lobehub/lobehub/commit/8d59583dca16f218b99213d641733d8ba77f182c
+      finalUrl: https://github.com/lobehub/lobehub/commit/8d59583dca16f218b99213d641733d8ba77f182c
+      contentType: text/html; charset=utf-8
+      sha256: sha256:c60e4e6c60f2a8943362dc55c36b7401dce1509a7f79caf1e060715157b128d9
+      size: 298187
+      acquiredAt: '2026-08-18T12:40:50Z'
+      file: third_party/components/lobehub/evidence/1.136.2/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: fa2f9d4eb4b83e7251319421e206c8f3854567bf
+      sourcePath: LICENSE
+      sha256: sha256:790a8c42f10beb4f5e9122e05a8e65d5522de49f89ac69cd31063c0f2be93ea4
+      file: third_party/components/lobehub/evidence/1.136.2/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:31Z'
+    fixesBugRefs:
+    - GHSA-fgx4-p8xf-qhp9
+    fixEvidence: https://github.com/lobehub/lobehub/commit/8d59583dca16f218b99213d641733d8ba77f182c
+    fixRefs:
+    - https://github.com/lobehub/lobehub/security/advisories/GHSA-fgx4-p8xf-qhp9
+    - https://github.com/lobehub/lobehub/commit/8d59583dca16f218b99213d641733d8ba77f182c
+    fixCommit: 8d59583dca16f218b99213d641733d8ba77f182c
+    runtimeClosure: third_party/runtime-closures/lobehub/1.136.2.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/lobehub/naive_crawler_ssrf.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/lobehub/1.136.2.json
+      resultLogSha256: sha256:52e473bb72fc90794924cd50edf28829c461e6e9d79c2fea0d86876c8676f6ab
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

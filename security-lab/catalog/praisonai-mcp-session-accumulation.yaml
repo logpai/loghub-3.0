@@ -1,0 +1,86 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: praisonai-mcp-session-accumulation
+  labels:
+    purpose: product-defect
+spec:
+  component: praisonai
+  versionPair:
+    vulnerable: 4.6.57
+    fixed: 4.6.58
+  defectRefs: [CVE-2026-55531]
+  capability: Multi-Agent Reporting Runtime
+  executor: praisonai_mcp_session_accumulation_v1
+  safetyClass: read-only
+  interface: native-application-api
+  executionPath: native-library-worker
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Single-target praisonai profile on the scenario 4.6 pair; the probe
+    drives the MCP transport in-process on loopback (native-library-worker
+    form).
+  fixture:
+    synthetic: true
+    description: 1500 unauthenticated initialize requests against a loopback
+      in-process MCP server; sessions are tiny dictionaries held for seconds
+      inside the per-run container.
+    credentialScope: none
+    data:
+      requests: 1500
+      loopbackPort: 8765
+  trigger:
+    operation: probe_mcp_session_accumulation
+    input: Start the product's MCP HTTP-stream transport in-process and fire
+      1500 unauthenticated initialize requests; observe whether every request
+      creates a retained session or whether the per-request cleanup and the
+      session cap reject the overflow.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: unbounded_session_accumulation
+      condition: equals
+      value: 'true'
+    - name: session_cap_enforced
+      condition: equals
+      value: 'false'
+    - name: initialize_handled
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: unbounded_session_accumulation
+      condition: equals
+      value: 'false'
+    - name: session_cap_enforced
+      condition: equals
+      value: 'true'
+    - name: initialize_handled
+      condition: equals
+      value: 'true'
+  observables: [unbounded_session_accumulation, session_cap_enforced, initialize_handled]
+  accessPolicy:
+    allowedHosts: []
+    allowedPaths: []
+    allowedMethods: []
+    maxRequests: 4
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 180
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

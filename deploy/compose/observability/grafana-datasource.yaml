@@ -1,0 +1,10 @@
+apiVersion: 1
+
+datasources:
+  - name: OA Prometheus
+    uid: oa-prometheus
+    type: prometheus
+    access: proxy
+    url: http://oa-verify-observe-prometheus:9090
+    isDefault: true
+    editable: false

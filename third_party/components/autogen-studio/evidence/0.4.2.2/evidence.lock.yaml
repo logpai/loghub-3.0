@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: autogen-studio
+  version: 0.4.2.2
+spec:
+  source: https://github.com/microsoft/autogen/issues/6580
+  finalUrl: https://github.com/microsoft/autogen/issues/6580
+  contentType: text/html; charset=utf-8
+  sha256: sha256:d9968cbafe2232a12e9ea2aa8d7b6f29ecbf5bbcdc533580a68efb616b8cab68
+  size: 300412
+  acquiredAt: '2026-11-04T17:20:26Z'
+  file: third_party/components/autogen-studio/evidence/0.4.2.2/upstream-evidence.snapshot

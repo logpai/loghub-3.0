@@ -1,0 +1,123 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: erpnext
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/frappe/erpnext
+    license: GPL-3.0-only
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - source-offer
+    - copyright-notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: v15.75.0
+    sourceRef: v15.75.0
+    bugRefs:
+    - CVE-2026-44445
+    - GHSA-mhm9-75w7-423r
+    fixedIn:
+    - v15.104.3
+    evidence: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+    image: docker.io/frappe/erpnext:v15.75.0
+    sourceCommit: ed50c3d8962690513720a76d4ec38e2a565956cd
+    digest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:34:35Z'
+      resultLog: docs/component-notes/compatibility/erpnext/v15.75.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/erpnext/checkouts/v15.75.0
+      treeSha256: sha256:9c911b988c529c19e0016e760c813e6e5b3991d9cedd153e92f425748502424f
+    evidenceSnapshot:
+      source: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+      finalUrl: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+      contentType: text/html; charset=utf-8
+      sha256: sha256:9dba0f32c3ac77b7b26fc877e11bce7aec0b4feea227093bce458062479b5d57
+      size: 195387
+      acquiredAt: '2026-08-18T13:19:22Z'
+      file: third_party/components/erpnext/evidence/v15.75.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: ed50c3d8962690513720a76d4ec38e2a565956cd
+      sourcePath: license.txt
+      sha256: sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+      file: third_party/components/erpnext/evidence/v15.75.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:27Z'
+    runtimeClosure: third_party/runtime-closures/erpnext/v15.75.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+    reproductionTest: tests/component-compatibility/erpnext/genericode_xxe.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/erpnext/v15.75.0.json
+      resultLogSha256: sha256:819f9b5b9fc98dfbb07818018ba03bc931f780ca9ee98468e25b2715dda975c3
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: v16.31.0
+    source: https://github.com/frappe/erpnext/releases
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: v15.106.0
+    sourceRef: v15.106.0
+    image: docker.io/frappe/erpnext:v15.106.0
+    sourceCommit: 4dd9f0b25545a034ae3cc2012dc5a1049449c5b7
+    digest: sha256:2819ae9d211d9e7c6786ed409fe655b21544428a0704c0ee7c05af8d58419e14
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:34:40Z'
+      resultLog: docs/component-notes/compatibility/erpnext/v15.106.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/erpnext/checkouts/v15.106.0
+      treeSha256: sha256:48fc76e774794b05285cbdcebaea4fec6d0ee1dc3b4fd2cfed02c830cbc84ebb
+    evidenceSnapshot:
+      source: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+      finalUrl: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+      contentType: text/html; charset=utf-8
+      sha256: sha256:89ab039d5f8fb47c69a2a06fca03b6aca66608751f8266331edbf7b17e0bf57a
+      size: 195387
+      acquiredAt: '2026-08-18T13:19:23Z'
+      file: third_party/components/erpnext/evidence/v15.106.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 4dd9f0b25545a034ae3cc2012dc5a1049449c5b7
+      sourcePath: license.txt
+      sha256: sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+      file: third_party/components/erpnext/evidence/v15.106.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T13:19:20Z'
+    fixesBugRefs:
+    - CVE-2026-44445
+    - GHSA-mhm9-75w7-423r
+    fixEvidence: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+    fixRefs:
+    - https://github.com/frappe/erpnext/commit/76e910e8c05961a8e30ae436d9db7e2cc029f9f8
+    - https://github.com/frappe/erpnext/pull/54174
+    fixCommit: 76e910e8c05961a8e30ae436d9db7e2cc029f9f8
+    runtimeClosure: third_party/runtime-closures/erpnext/v15.106.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/erpnext/genericode_xxe.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/erpnext/v15.106.0.json
+      resultLogSha256: sha256:27b12901f2e0330ca01166643edb0234b5f1b3a062ef4075591a45373126ff79
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

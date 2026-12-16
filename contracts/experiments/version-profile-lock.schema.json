@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/experiments/version-profile-lock.schema.json",
+  "title": "OA rendered experiment version-profile lock",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": {"const": "oa.atrium/v1"},
+    "kind": {"const": "ExperimentVersionProfile"},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runId", "profileId", "profile", "generatedAt", "status"],
+      "properties": {
+        "runId": {"type": "string", "format": "uuid"},
+        "profileId": {"type": "string"},
+        "profile": {"enum": ["k8s-lab-vulnerable-all", "k8s-lab-vulnerable-single", "k8s-lab-vulnerable-fault", "k8s-lab-reference"]},
+        "generatedAt": {"type": "string", "format": "date-time"},
+        "status": {"enum": ["ready", "blocked"]}
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseVersionProfile", "baseLock", "baseLockSha256", "target", "fault", "isolation", "components", "blockers"],
+      "properties": {
+        "baseVersionProfile": {"type": "string"},
+        "baseLock": {"const": "third_party/versions.lock.yaml"},
+        "baseLockSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "target": {"type": ["string", "null"]},
+        "fault": {"type": ["object", "null"]},
+        "isolation": {"type": "object"},
+        "components": {"type": "object", "minProperties": 19},
+        "blockers": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

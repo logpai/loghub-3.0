@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: keycloak
+  displayName: Keycloak
+spec:
+  repository: https://github.com/keycloak/keycloak
+  license: Apache-2.0
+  category: traditional-supporting
+  ratioCount: true
+  compatibilityGroup: edge-auth
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - keycloak
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/keycloak/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

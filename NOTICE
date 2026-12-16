@@ -1,0 +1,24 @@
+Loghub-3.0
+Copyright 2026 Loghub-3.0 Contributors
+
+The dataset terms are in LICENSE. The original project software is
+distributed under the Apache License, Version 2.0 in LICENSE-CODE.
+
+Third-party component licenses and upstream rule notices are preserved in
+third_party/components/*/evidence/ and tools/detection/rules/upstream/.
+See docs/DATASHEET.md for provenance.
+
+Loghub-3.0 includes upstream MIT-licensed packages for AutoGen Studio,
+LangGraph Checkpoint, Langroid and PraisonAI. Copyright and permission
+notices are included in third_party/components/*/evidence/ for their
+respective versions. The packages retain their own notices.
+
+The OWASP Core Rule Set v4.31.0 carries its Apache License 2.0 in
+tools/detection/rules/upstream/owasp-crs-v4.31.0/LICENSE.
+https://github.com/coreruleset/coreruleset/tree/v4.31.0
+
+The 407 SigmaHQ rule files retain their individual authors and source
+references. The Detection Rule License 1.1 is included in
+tools/detection/rules/upstream/sigmahq-r2026-07-01/LICENSE.Detection.Rules.md.
+Keep author attribution in displays of rule matches.
+https://github.com/SigmaHQ/sigma/tree/r2026-07-01

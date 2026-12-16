@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/experiments/scenario.schema.json",
+  "title": "OA experiment scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": {"const": "oa.atrium/v1"},
+    "kind": {"const": "Scenario"},
+    "metadata": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]+$"}}},
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "componentLock", "componentLockSha256", "seed", "steps", "assertions"],
+      "properties": {
+        "profile": {"type": "string"},
+        "componentLock": {"const": "third_party/versions.lock.yaml"},
+        "componentLockSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "seed": {"type": "integer"},
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["action"],
+            "properties": {
+              "action": {"enum": ["verify_integrity", "verify_runtime", "health", "frappe_execute", "search_verify", "queue_empty", "backup_verify", "performance_smoke", "security_checks"]},
+              "module": {"type": "string"},
+              "sample": {"type": "integer", "minimum": 1, "maximum": 5000}
+            }
+          }
+        },
+        "assertions": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

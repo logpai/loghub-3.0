@@ -1,0 +1,120 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: ragflow
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/infiniflow/ragflow
+    license: Apache-2.0
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - notice
+    - attribution
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 0.13.0
+    sourceRef: v0.13.0
+    bugRefs:
+    - GHSA-wc5v-g79p-7hch
+    fixedIn:
+    - 0.14.1
+    evidence: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wc5v-g79p-7hch
+    image: docker.io/infiniflow/ragflow:v0.13.0
+    sourceCommit: 1d0a5606b2cb39962ca4ec0e38fcd59faeafee37
+    digest: sha256:763080b2adba5ee1b5d616a90908504bfb4407f1b15b40b626bda7f1c9d32496
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:34Z'
+      resultLog: docs/component-notes/compatibility/ragflow/0.13.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/ragflow/checkouts/0.13.0
+      treeSha256: sha256:842708d83fa69c6716250c18b613958339f92ede880e9ab15d0337b1a4e30447
+    evidenceSnapshot:
+      source: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wc5v-g79p-7hch
+      finalUrl: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wc5v-g79p-7hch
+      contentType: text/html; charset=utf-8
+      sha256: sha256:fd164c4e741330b042f5c32674c3f5090c4d98e271e58acdc69deae965513572
+      size: 208723
+      acquiredAt: '2026-08-18T11:26:34Z'
+      file: third_party/components/ragflow/evidence/0.13.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 1d0a5606b2cb39962ca4ec0e38fcd59faeafee37
+      sourcePath: LICENSE
+      sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+      file: third_party/components/ragflow/evidence/0.13.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    runtimeClosure: third_party/runtime-closures/ragflow/0.13.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wc5v-g79p-7hch
+    reproductionTest: tests/component-compatibility/ragflow/tenant_idor.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/ragflow/0.13.0.json
+      resultLogSha256: sha256:763f786955f444be5d7e0f62fb5dc048d8845056cd38edcd8565cae1f89057f1
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 0.26.4
+    source: https://github.com/infiniflow/ragflow/releases/tag/v0.26.4
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 0.14.1
+    sourceRef: v0.14.1
+    image: docker.io/infiniflow/ragflow:v0.14.1
+    sourceCommit: 834c4d81f38d18704684f0d74ec235368b080023
+    digest: sha256:a6db09937a7e8634d9f3410eb3546f54e496b8e43d8c142cfd39d267863866bc
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:34Z'
+      resultLog: docs/component-notes/compatibility/ragflow/0.14.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/ragflow/checkouts/0.14.1
+      treeSha256: sha256:94b5a69a126f08f669b1a6c5b81b1bb7cf0abab2f02a88620094ebf40518db8a
+    evidenceSnapshot:
+      source: https://github.com/infiniflow/ragflow/pull/3530
+      finalUrl: https://github.com/infiniflow/ragflow/pull/3530
+      contentType: text/html; charset=utf-8
+      sha256: sha256:5275d2d43e23e9a1516d9681f80618df6a16d6d8a3cf0e401fd0674d5f1dacaa
+      size: 267062
+      acquiredAt: '2026-08-18T12:40:48Z'
+      file: third_party/components/ragflow/evidence/0.14.1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 834c4d81f38d18704684f0d74ec235368b080023
+      sourcePath: LICENSE
+      sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+      file: third_party/components/ragflow/evidence/0.14.1/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    fixesBugRefs:
+    - GHSA-wc5v-g79p-7hch
+    fixEvidence: https://github.com/infiniflow/ragflow/pull/3530
+    fixRefs:
+    - https://github.com/infiniflow/ragflow/security/advisories/GHSA-wc5v-g79p-7hch
+    - https://github.com/infiniflow/ragflow/commit/541272eb99cd6049484f37de49658d7e6657a652
+    fixCommit: 541272eb99cd6049484f37de49658d7e6657a652
+    runtimeClosure: third_party/runtime-closures/ragflow/0.14.1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/ragflow/tenant_idor.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/ragflow/0.14.1.json
+      resultLogSha256: sha256:99bf23255446dc7b063f3114c93ea762f5aedf63072c2101d4f8cfa166c2f313
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

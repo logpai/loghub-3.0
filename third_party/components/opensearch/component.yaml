@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: opensearch
+  displayName: OpenSearch
+spec:
+  repository: https://github.com/opensearch-project/OpenSearch
+  license: Apache-2.0
+  category: traditional-supporting
+  ratioCount: true
+  compatibilityGroup: search
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - opensearch
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/opensearch/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

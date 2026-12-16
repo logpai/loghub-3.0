@@ -1,0 +1,25 @@
+{
+ "actions": [], "autoname": "format:ATK-{YYYY}-{#####}", "doctype": "DocType", "engine": "InnoDB",
+ "field_order": ["instance", "sequence", "step_code", "approver_sub", "candidate_role", "candidate_group", "state", "approval_rule", "allow_delegation", "due_at", "claimed_at", "completed_at"],
+ "fields": [
+  {"fieldname": "instance", "fieldtype": "Link", "in_list_view": 1, "label": "Approval Instance", "options": "OA Approval Instance", "read_only": 1, "reqd": 1},
+  {"fieldname": "sequence", "fieldtype": "Int", "in_list_view": 1, "label": "Sequence", "read_only": 1, "reqd": 1},
+  {"fieldname": "step_code", "fieldtype": "Data", "label": "Step Code", "read_only": 1, "reqd": 1},
+  {"fieldname": "approver_sub", "fieldtype": "Data", "in_list_view": 1, "label": "Approver Subject", "read_only": 1},
+  {"fieldname": "candidate_role", "fieldtype": "Link", "label": "Candidate Role", "options": "Role", "read_only": 1},
+  {"fieldname": "candidate_group", "fieldtype": "Data", "label": "Candidate Group", "read_only": 1},
+  {"default": "PENDING", "fieldname": "state", "fieldtype": "Select", "in_list_view": 1, "label": "State", "options": "PENDING\nCLAIMED\nAPPROVED\nREJECTED\nCHANGES_REQUESTED\nDELEGATED\nCANCELLED", "read_only": 1, "reqd": 1},
+  {"default": "ALL", "fieldname": "approval_rule", "fieldtype": "Select", "label": "Approval Rule", "options": "ALL\nANY", "read_only": 1, "reqd": 1},
+  {"default": "1", "fieldname": "allow_delegation", "fieldtype": "Check", "label": "Allow Delegation", "read_only": 1},
+  {"fieldname": "due_at", "fieldtype": "Datetime", "label": "Due At", "read_only": 1},
+  {"fieldname": "claimed_at", "fieldtype": "Datetime", "label": "Claimed At", "read_only": 1},
+  {"fieldname": "completed_at", "fieldtype": "Datetime", "label": "Completed At", "read_only": 1}
+ ],
+ "module": "OA Hub", "name": "OA Approval Task",
+ "permissions": [
+  {"read": 1, "report": 1, "role": "OA Manager"}, {"read": 1, "report": 1, "role": "OA HR"},
+  {"read": 1, "report": 1, "role": "OA Finance"}, {"read": 1, "report": 1, "role": "OA Legal"},
+  {"read": 1, "report": 1, "role": "OA Auditor"}, {"read": 1, "report": 1, "role": "OA Business Admin"}
+ ],
+ "sort_field": "modified", "sort_order": "DESC", "track_changes": 1
+}

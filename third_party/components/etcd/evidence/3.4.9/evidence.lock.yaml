@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: etcd
+  version: 3.4.9
+spec:
+  source: https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+  finalUrl: https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+  contentType: text/html; charset=utf-8
+  sha256: sha256:189831bd3a55e7fd5993c85e3c7e149dd3125a3befd6abf82685d32f0912f562
+  size: 188767
+  acquiredAt: '2026-08-18T13:54:30Z'
+  file: third_party/components/etcd/evidence/3.4.9/upstream-evidence.snapshot

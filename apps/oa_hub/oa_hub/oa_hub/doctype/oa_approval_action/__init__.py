@@ -1,0 +1,1 @@
+"""OA Approval Action DocType."""

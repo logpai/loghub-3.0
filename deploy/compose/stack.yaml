@@ -1,0 +1,1208 @@
+name: oa-platform-llm-vulnerable
+
+x-common: &common
+  restart: unless-stopped
+  networks: [oa-internal]
+
+services:
+  mariadb:
+    <<: *common
+    image: ${MARIADB_IMAGE:?Run ./dev stack-prepare first}
+    command: ["--innodb-read-only-compressed=OFF", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--log-bin=mysql-bin", "--server-id=1", "--binlog-format=ROW", "--expire-logs-days=7"]
+    environment:
+      MARIADB_ROOT_PASSWORD: ${OA_DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: nextcloud
+      MARIADB_USER: nextcloud
+      MARIADB_PASSWORD: ${OA_NEXTCLOUD_DB_PASSWORD}
+    volumes: [mariadb-data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -uroot -p$$MARIADB_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  redis:
+    <<: *common
+    image: ${REDIS_IMAGE:?Run ./dev stack-prepare first}
+    # Deployment form: OA_REDIS_COMMAND is plain "redis-server" on the
+    # platform lock (image-default configuration, unchanged behavior for the
+    # existing scenarios) and "redis-server /usr/local/etc/redis/redis.conf"
+    # when the experiment lock puts redis on the CVE-2021-32675 6.2 pair,
+    # where the fix gates the unauthenticated RESP allocation guards on
+    # authRequired(c): the scenario deployment form must set requirepass for
+    # the channels to differ, and stackctl then renders a password-bearing
+    # config plus password-bearing DSNs for the redis consumers (frappe,
+    # nextcloud). The mounted redis-config.conf is always rendered by
+    # stackctl; the platform form writes an inert placeholder because the
+    # platform command never references it.
+    command: ${OA_REDIS_COMMAND:-redis-server}
+    volumes:
+    - redis-data:/data
+    - ${OA_STACK_RUNTIME_DIR:-.runtime/stack}/redis-config.conf:/usr/local/etc/redis/redis.conf:ro
+    environment:
+      OA_REDIS_PASSWORD: ${OA_REDIS_PASSWORD:-}
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - redis-cli -a "$$OA_REDIS_PASSWORD" ping 2>/dev/null | grep -q PONG
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  rabbitmq:
+    <<: *common
+    image: ${RABBITMQ_IMAGE:?Run ./dev stack-prepare first}
+    environment:
+      RABBITMQ_DEFAULT_USER: oa
+      RABBITMQ_DEFAULT_PASS: ${OA_RABBITMQ_PASSWORD}
+      RABBITMQ_DEFAULT_VHOST: oa
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+      - ${OA_STACK_RUNTIME_DIR:-.runtime/stack}/rabbitmq-conf/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+    configs:
+      - source: rabbitmq-enabled-plugins
+        target: /etc/rabbitmq/enabled_plugins
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  opensearch-config-init:
+    image: ${OPENSEARCH_IMAGE:?Run ./dev stack-prepare first}
+    restart: "no"
+    user: "0:0"
+    networks: [oa-internal]
+    command:
+      - sh
+      - -eu
+      - -c
+      - >-
+        if [ ! -f /oa-config/.oa-config-ready ]; then
+        bash /usr/share/opensearch/plugins/opensearch-security/tools/install_demo_configuration.sh -y -i -s >/dev/null;
+        cp -a /usr/share/opensearch/config/. /oa-config/;
+        chmod 0755 /oa-config;
+        chmod 0444 /oa-config/root-ca.pem;
+        touch /oa-config/.oa-config-ready;
+        fi
+    volumes:
+      - opensearch-config:/oa-config
+
+  opensearch-snapshot-init:
+    image: ${OPENSEARCH_IMAGE:?Run ./dev stack-prepare first}
+    restart: "no"
+    user: "0:0"
+    networks: [oa-internal]
+    entrypoint: ["sh", "-eu", "-c"]
+    command: ["chown 1000:1000 /usr/share/opensearch/snapshots"]
+    volumes:
+      - opensearch-snapshots:/usr/share/opensearch/snapshots
+
+  opensearch:
+    <<: *common
+    image: ${OPENSEARCH_IMAGE:?Run ./dev stack-prepare first}
+    environment:
+      discovery.type: single-node
+      bootstrap.memory_lock: "true"
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      path.repo: /usr/share/opensearch/snapshots
+    depends_on:
+      opensearch-config-init: {condition: service_completed_successfully}
+      opensearch-snapshot-init: {condition: service_completed_successfully}
+    ulimits:
+      memlock: {soft: -1, hard: -1}
+      nofile: {soft: 65536, hard: 65536}
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+      - opensearch-config:/usr/share/opensearch/config
+      - opensearch-snapshots:/usr/share/opensearch/snapshots
+    networks:
+      oa-internal:
+        aliases: [node-0.example.com]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fk https://localhost:9200/_cluster/health -u admin:admin >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+
+  opensearch-bootstrap:
+    image: ${OPENSEARCH_IMAGE:?Run ./dev stack-prepare first}
+    restart: "no"
+    networks: [oa-internal]
+    depends_on:
+      opensearch: {condition: service_healthy}
+    environment:
+      OA_OPENSEARCH_PASSWORD: ${OA_OPENSEARCH_PASSWORD}
+    entrypoint: ["sh", "-eu", "-c"]
+    command:
+      - >-
+        printf '{"cluster_permissions":["cluster_monitor","indices:admin/index_template/put"],"index_permissions":[{"index_patterns":["oa-requests-v1-*","oa-requests","oa-benchmark-*"],"allowed_actions":["indices_all","indices:admin/aliases/get"]}],"tenant_permissions":[]}' >/tmp/oa-role.json;
+        curl --cacert /oa-config/root-ca.pem -fsS -o /dev/null -u admin:admin -H 'Content-Type: application/json' -X PUT --data-binary @/tmp/oa-role.json https://node-0.example.com:9200/_plugins/_security/api/roles/oa_search_service;
+        printf '{"backend_roles":["oa_search_service"],"hosts":[],"users":[]}' >/tmp/oa-role-mapping.json;
+        curl --cacert /oa-config/root-ca.pem -fsS -o /dev/null -u admin:admin -H 'Content-Type: application/json' -X PUT --data-binary @/tmp/oa-role-mapping.json https://node-0.example.com:9200/_plugins/_security/api/rolesmapping/oa_search_service;
+        printf '{"password":"%s","backend_roles":["oa_search_service"],"attributes":{}}' "$$OA_OPENSEARCH_PASSWORD" >/tmp/oa-user.json;
+        curl --cacert /oa-config/root-ca.pem -fsS -o /dev/null -u admin:admin -H 'Content-Type: application/json' -X PUT --data-binary @/tmp/oa-user.json https://node-0.example.com:9200/_plugins/_security/api/internalusers/oa-indexer
+    volumes:
+      - opensearch-config:/oa-config:ro
+
+  etcd-data-init:
+    <<: *common
+    platform: linux/amd64
+    image: ${ETCD_IMAGE:?Run ./dev stack-prepare first}
+    user: "0"
+    command: ["/bin/sh", "-ec", "chmod 0700 /etcd-data"]
+    restart: "no"
+    volumes: [etcd-data:/etcd-data]
+
+  etcd:
+    <<: *common
+    platform: linux/amd64
+    image: ${ETCD_IMAGE:?Run ./dev stack-prepare first}
+    depends_on:
+      etcd-data-init: {condition: service_completed_successfully}
+    command:
+      - /usr/local/bin/etcd
+      - --name=etcd
+      - --data-dir=/etcd-data
+      - --advertise-client-urls=http://etcd:2379
+      - --listen-client-urls=http://0.0.0.0:2379
+    volumes: [etcd-data:/etcd-data]
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/etcdctl", "endpoint", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  keycloak:
+    <<: *common
+    image: ${KEYCLOAK_IMAGE:?Run ./dev stack-prepare first}
+    # keycloak-ldap-referral (GitHub-43738 replacement defect): the
+    # UPDATE_EMAIL required action behind this defect is gated behind the
+    # update-email feature flag; the flag only widens the login flow surface
+    # for synthetic lab realms and changes no other realm's behavior.
+    # keycloak-saml-deflate-bomb (CVE-2026-2575): --metrics-enabled exposes
+    # the management /metrics endpoint (port 9000) so the scenario probe can
+    # read the JVM heap gauges that carry the inflation differential; it adds
+    # no auth-flow behavior and both channels run the same form.
+    command: ["start-dev", "--import-realm", "--health-enabled=true", "--features=update-email", "--metrics-enabled=true"]
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: ${OA_KEYCLOAK_ADMIN_PASSWORD}
+      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME: http://auth.example.test:9080
+      KC_HTTP_ENABLED: "true"
+    volumes:
+      - ./${OA_STACK_RUNTIME_DIR:-.runtime/stack}/keycloak-realm.json:/opt/keycloak/data/import/oa-realm.json:ro
+      - keycloak-data:/opt/keycloak/data
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+
+  frappe-configurator:
+    image: ${FRAPPE_IMAGE:?Run ./dev stack-prepare first}
+    restart: "no"
+    networks: [oa-internal]
+    entrypoint: ["bash", "-lc"]
+    command:
+      - >-
+        bench set-config -g db_host mariadb &&
+        bench set-config -g db_port 3306 &&
+        bench set-config -g redis_cache ${OA_REDIS_FRAPPE_DSN:-redis://redis:6379} &&
+        bench set-config -g redis_queue ${OA_REDIS_FRAPPE_DSN:-redis://redis:6379} &&
+        bench set-config -g redis_socketio ${OA_REDIS_FRAPPE_DSN:-redis://redis:6379}
+    volumes: [frappe-sites:/home/frappe/frappe-bench/sites]
+
+  frappe-create-site:
+    image: ${ERPNEXT_IMAGE:?Run ./dev stack-prepare first}
+    restart: "no"
+    networks: [oa-internal]
+    depends_on:
+      mariadb: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      frappe-configurator: {condition: service_completed_successfully}
+    entrypoint: ["bash", "-lc"]
+    command:
+      - >-
+        printf 'frappe\nerpnext\noa_hub\n' > sites/apps.txt; if [ ! -f sites/oa.localhost/site_config.json ]; then bench new-site oa.localhost --db-host mariadb --db-port 3306 --db-root-password "$$OA_DB_ROOT_PASSWORD" --admin-password "$$OA_FRAPPE_ADMIN_PASSWORD" --mariadb-user-host-login-scope='%' --install-app erpnext && bench --site oa.localhost set-config language en && bench --site oa.localhost set-config time_zone UTC; fi; bench --site oa.localhost set-config oa_tenant_id acme; if ! bench --site oa.localhost list-apps | grep -Eq '^oa_hub([[:space:]]|$$)'; then bench --site oa.localhost install-app oa_hub; fi; bench --site oa.localhost execute oa_hub.install.ensure_integration_service
+    environment:
+      OA_DB_ROOT_PASSWORD: ${OA_DB_ROOT_PASSWORD}
+      OA_FRAPPE_ADMIN_PASSWORD: ${OA_FRAPPE_ADMIN_PASSWORD}
+      OA_FRAPPE_API_KEY: ${OA_FRAPPE_API_KEY}
+      OA_FRAPPE_API_SECRET: ${OA_FRAPPE_API_SECRET}
+      PYTHONPATH: /home/frappe/frappe-bench/apps/oa_hub
+    volumes:
+      - frappe-sites:/home/frappe/frappe-bench/sites
+      - ./apps/oa_hub:/home/frappe/frappe-bench/apps/oa_hub:ro
+
+  frappe:
+    <<: *common
+    image: ${FRAPPE_IMAGE:?Run ./dev stack-prepare first}
+    depends_on:
+      frappe-create-site: {condition: service_completed_successfully}
+    environment:
+      PYTHONPATH: /home/frappe/frappe-bench/apps/oa_hub
+    volumes:
+      - frappe-sites:/home/frappe/frappe-bench/sites
+      - ./apps/oa_hub:/home/frappe/frappe-bench/apps/oa_hub:ro
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import urllib.request; r=urllib.request.Request(\"http://127.0.0.1:8000/api/method/ping\",headers={\"Host\":\"oa.localhost\"}); assert b\"pong\" in urllib.request.urlopen(r,timeout=3).read()'"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+
+  nextcloud:
+    <<: *common
+    image: ${NEXTCLOUD_SERVER_IMAGE:?Run ./dev stack-prepare first}
+    depends_on:
+      mariadb: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    environment:
+      MYSQL_HOST: mariadb
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${OA_NEXTCLOUD_DB_PASSWORD}
+      NEXTCLOUD_ADMIN_USER: admin
+      NEXTCLOUD_ADMIN_PASSWORD: ${OA_NEXTCLOUD_ADMIN_PASSWORD}
+      NEXTCLOUD_TRUSTED_DOMAINS: files.example.test nextcloud
+      REDIS_HOST: redis
+      # empty on the platform lock (nextcloud entrypoint skips redis auth when
+      # REDIS_HOST_PASSWORD is empty); the 6.2 scenario form renders the
+      # requirepass value so the redis consumer keeps working
+      REDIS_HOST_PASSWORD: ${OA_NEXTCLOUD_REDIS_PASSWORD:-}
+      NEXTCLOUD_DEFAULT_LANGUAGE: en
+    volumes:
+      - nextcloud-data:/var/www/html
+      - nextcloud-apps:/var/www/html/custom_apps
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1/status.php | grep -q '\"installed\":true'"]
+      interval: 10s
+      timeout: 5s
+      retries: 90
+
+  integration:
+    <<: *common
+    image: oa-integration-service:local
+    build:
+      context: ./services/oa_integration_service
+      dockerfile: Dockerfile
+    depends_on:
+      frappe: {condition: service_healthy}
+      nextcloud: {condition: service_healthy}
+      keycloak: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+      opensearch-bootstrap: {condition: service_completed_successfully}
+    environment:
+      OA_ENVIRONMENT: development
+      OA_FRAPPE_BASE_URL: http://frappe:8000
+      OA_FRAPPE_API_KEY: ${OA_FRAPPE_API_KEY}
+      OA_FRAPPE_API_SECRET: ${OA_FRAPPE_API_SECRET}
+      OA_NEXTCLOUD_URL: http://nextcloud
+      OA_FILES_PUBLIC_URL: https://files.example.test
+      OA_NEXTCLOUD_USER: admin
+      OA_NEXTCLOUD_PASSWORD: ${OA_NEXTCLOUD_ADMIN_PASSWORD}
+      OA_KEYCLOAK_ISSUER: http://auth.example.test:9080/realms/oa
+      OA_JWT_AUDIENCE: oa-apisix-api
+      OA_RABBITMQ_URL: amqp://oa:${OA_RABBITMQ_PASSWORD}@rabbitmq:5672/oa
+      OA_OPENSEARCH_URL: https://node-0.example.com:9200
+      OA_OPENSEARCH_USER: oa-indexer
+      OA_OPENSEARCH_PASSWORD: ${OA_OPENSEARCH_PASSWORD}
+      OA_OPENSEARCH_CA_FILE: /etc/oa/opensearch/root-ca.pem
+      OA_SEARCH_MAPPING_FILE: /etc/oa/contracts/search/oa-requests-v1.mapping.json
+      OA_TENANT_ID: acme
+      OA_VERSION_PROFILE_ID: ${OA_VERSION_PROFILE_ID}
+      OA_SERVICE_DELEGATION_SECRET: ${OA_SERVICE_DELEGATION_SECRET}
+      OA_LLM_GATEWAY_URL: http://llm-gateway:8080
+      OA_UPLOAD_MAX_BYTES: "104857600"
+      OA_UPLOAD_TIMEOUT_SECONDS: "300"
+      OA_OTEL_ENABLED: "true"
+      OA_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://otel-collector:4318/v1/traces
+      OA_OTEL_SAMPLE_RATIO: "1.0"
+      OA_RECONCILIATION_INTERVAL_SECONDS: "86400"
+      OA_DEPENDENCY_MAX_ATTEMPTS: "3"
+      OA_DEPENDENCY_RETRY_BASE_SECONDS: "0.2"
+      OA_CIRCUIT_FAILURE_THRESHOLD: "5"
+      OA_CIRCUIT_RECOVERY_SECONDS: "30"
+    volumes:
+      - opensearch-config:/etc/oa/opensearch:ro
+      - ./contracts/search:/etc/oa/contracts/search:ro
+      - ./deploy/config/dify:/etc/oa/dify:ro
+      - ./${OA_STACK_RUNTIME_DIR:-.runtime/stack}/librechat-tls/trust:/etc/oa/librechat-certs:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8080/health/live',timeout=3).status == 200"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  ollama-model-init:
+    profiles: [model-local]
+    image: ${OLLAMA_IMAGE:?Run ./dev stack-prepare first}
+    restart: "no"
+    networks: [oa-internal]
+    entrypoint: ["/bin/sh", "-eu", "-c"]
+    command:
+      - >-
+        mkdir -p /root/.ollama/models/blobs
+        /root/.ollama/models/manifests/registry.ollama.ai/library/qwen2.5;
+        cp -n /locked/blobs/* /root/.ollama/models/blobs/;
+        cp /locked/manifests/sha256-a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67.json
+        /root/.ollama/models/manifests/registry.ollama.ai/library/qwen2.5/0.5b-instruct-q4_K_M
+    volumes:
+      - ollama-model-cache:/root/.ollama/models
+      - ./third_party/models/qwen2.5-0.5b-instruct-q4-k-m:/locked:ro
+
+  ollama:
+    <<: *common
+    image: ${OLLAMA_IMAGE:?Run ./dev stack-prepare first}
+    depends_on:
+      ollama-model-init: {condition: service_completed_successfully, required: false}
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes: [ollama-model-cache:/root/.ollama/models]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  agent-control-data-init:
+    image: oa-agent-control-service:local
+    restart: "no"
+    user: "0:0"
+    networks: [oa-internal]
+    entrypoint: ["/bin/sh", "-eu", "-c"]
+    command: ["chown -R 10001:10001 /var/lib/oa-agent-control"]
+    volumes: [agent-control-data:/var/lib/oa-agent-control]
+
+  llm-gateway-data-init:
+    image: oa-llm-gateway-service:local
+    restart: "no"
+    user: "0:0"
+    networks: [oa-internal]
+    entrypoint: ["/bin/sh", "-eu", "-c"]
+    command: ["chown -R 10001:10001 /var/lib/oa-llm-gateway"]
+    volumes: [llm-gateway-data:/var/lib/oa-llm-gateway]
+
+  agent-control:
+    <<: *common
+    image: oa-agent-control-service:local
+    build:
+      context: ./services/agent_control_service
+      dockerfile: Dockerfile
+    depends_on:
+      keycloak: {condition: service_healthy}
+      integration: {condition: service_healthy}
+      agent-control-data-init: {condition: service_completed_successfully}
+    environment:
+      OA_ENVIRONMENT: development
+      OA_KEYCLOAK_ISSUER: http://auth.example.test:9080/realms/oa
+      OA_JWT_AUDIENCE: oa-apisix-api
+      OA_AGENT_POLICY_FILE: /etc/oa/llm/agent-policy.yaml
+      OA_TOOL_CATALOG_FILE: /etc/oa/llm/tools.yaml
+      OA_POLICY_LOCK_FILE: /etc/oa/llm/policy.lock.yaml
+      OA_SERVICE_DELEGATION_SECRET: ${OA_SERVICE_DELEGATION_SECRET}
+      OA_RABBITMQ_URL: amqp://oa:${OA_RABBITMQ_PASSWORD}@rabbitmq:5672/oa
+      OA_INTEGRATION_URL: http://integration:8080
+      OA_VERSION_PROFILE_ID: ${OA_VERSION_PROFILE_ID}
+      OA_OTEL_ENABLED: "true"
+      OA_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://otel-collector:4318/v1/traces
+    volumes:
+      - ./deploy/config/llm:/etc/oa/llm:ro
+      - agent-control-data:/var/lib/oa-agent-control
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8080/health/ready',timeout=3).status == 200"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  llm-gateway:
+    <<: *common
+    image: oa-llm-gateway-service:local
+    build:
+      context: ./services/llm_gateway_service
+      dockerfile: Dockerfile
+    depends_on:
+      keycloak: {condition: service_healthy}
+      agent-control: {condition: service_healthy}
+      ollama: {condition: service_healthy}
+      llm-gateway-data-init: {condition: service_completed_successfully}
+    environment:
+      OA_ENVIRONMENT: development
+      OA_KEYCLOAK_ISSUER: http://auth.example.test:9080/realms/oa
+      OA_JWT_AUDIENCE: oa-apisix-api
+      OA_LLM_APPLICATION_ALLOWLIST_FILE: /etc/oa/llm/applications.yaml
+      OA_LLM_DEFAULT_APPLICATION: ${OA_LLM_DEFAULT_APPLICATION}
+      OA_LLM_ACTIVE_APPLICATION: ${OA_LLM_ACTIVE_APPLICATION}
+      OA_MODEL_LOCK_FILE: /etc/oa/third-party/models.lock.yaml
+      OA_COMPONENT_LOCK_FILE: /etc/oa/third-party/versions.lock.yaml
+      OA_PROMPT_REGISTRY_FILE: /etc/oa/prompts/registry.yaml
+      OA_PROMPT_BUNDLE_DIGEST: ${OA_PROMPT_BUNDLE_DIGEST}
+      OA_AGENT_POLICY_FILE: /etc/oa/llm/agent-policy.yaml
+      OA_TOOL_CATALOG_FILE: /etc/oa/llm/tools.yaml
+      OA_EGRESS_POLICY_FILE: /etc/oa/llm/egress-policy.yaml
+      OA_REDACTION_POLICY_FILE: /etc/oa/llm/redaction-policy.yaml
+      OA_POLICY_LOCK_FILE: /etc/oa/llm/policy.lock.yaml
+      OA_KNOWLEDGE_SNAPSHOT_ROOT: /var/lib/oa-llm-gateway/knowledge
+      OA_LLM_PROVIDER: ${OA_LLM_PROVIDER}
+      OA_LLM_API_BASE_URL: ${OA_LLM_API_BASE_URL}
+      OA_LLM_API_KEY: ${OA_LLM_API_KEY:-}
+      OA_LLM_MODEL: ${OA_LLM_MODEL}
+      OA_AGENT_CONTROL_URL: http://agent-control:8080
+      OA_SERVICE_DELEGATION_SECRET: ${OA_SERVICE_DELEGATION_SECRET}
+      OA_RABBITMQ_URL: amqp://oa:${OA_RABBITMQ_PASSWORD}@rabbitmq:5672/oa
+      OA_VERSION_PROFILE_ID: ${OA_VERSION_PROFILE_ID}
+      OA_OTEL_ENABLED: "true"
+      OA_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://otel-collector:4318/v1/traces
+      OA_MAX_INPUT_TOKENS: ${OA_MAX_INPUT_TOKENS:-4096}
+      OA_MAX_OUTPUT_TOKENS: ${OA_MAX_OUTPUT_TOKENS:-1024}
+      OA_MAX_AGENT_STEPS: ${OA_MAX_AGENT_STEPS:-8}
+      OA_MAX_AGENT_DEPTH: ${OA_MAX_AGENT_DEPTH:-3}
+      OA_MAX_CONCURRENT_RUNS: ${OA_MAX_CONCURRENT_RUNS:-4}
+      OA_RUN_TIMEOUT_SECONDS: ${OA_RUN_TIMEOUT_SECONDS:-120}
+      OA_DISABLE_UPSTREAM_TELEMETRY: ${OA_DISABLE_UPSTREAM_TELEMETRY:-true}
+    volumes:
+      - ./deploy/config/llm:/etc/oa/llm:ro
+      - ./third_party/models.lock.yaml:/etc/oa/third-party/models.lock.yaml:ro
+      - ./third_party/versions.lock.yaml:/etc/oa/third-party/versions.lock.yaml:ro
+      - ./prompts:/etc/oa/prompts:ro
+      - llm-gateway-data:/var/lib/oa-llm-gateway
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8080/health/live',timeout=3).status == 200"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  apisix:
+    <<: *common
+    image: ${APACHE_APISIX_IMAGE:?Run ./dev stack-prepare first}
+    depends_on:
+      etcd: {condition: service_healthy}
+      frappe: {condition: service_healthy}
+      nextcloud: {condition: service_healthy}
+      keycloak: {condition: service_healthy}
+    volumes:
+      - ./${OA_STACK_RUNTIME_DIR:-.runtime/stack}/apisix-config.yaml:/usr/local/apisix/conf/config.yaml:ro
+    networks:
+      oa-internal:
+        aliases: [auth.example.test]
+      oa-management: {}
+      oa-loopback: {}
+    ports:
+      - 127.0.0.1:9080:9080
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /usr/local/apisix/logs/nginx.pid && kill -0 $$(cat /usr/local/apisix/logs/nginx.pid)"]
+      # the 2.12 pair's init emits a burst of worker-restart alerts while the
+      # whole core stack boots concurrently, so the check gets a grace period
+      # before its retry count starts consuming failures
+      start_period: 120s
+      interval: 10s
+      timeout: 5s
+      retries: 60
+
+  otel-collector:
+    <<: *common
+    image: ${OPENTELEMETRY_COLLECTOR_CONTRIB_IMAGE:?Run ./dev stack-prepare first}
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes:
+      - ./deploy/config/observability/otel-collector.yaml:/etc/otelcol-contrib/config.yaml:ro
+
+  prometheus:
+    <<: *common
+    image: ${PROMETHEUS_IMAGE:?Run ./dev stack-prepare first}
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    volumes:
+      - ./deploy/config/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/config/observability/oa-alerts.yml:/etc/prometheus/oa-alerts.yml:ro
+      - prometheus-data:/prometheus
+
+  # grafana-public-dash-memory (CVE-2024-9264 lineage, second-wave scenario
+  # CVE-2026-42127): a traditional-supporting component, so like prometheus
+  # its service is always-on (compose profiles gate only LLM applications)
+  # and the target rendering activates it through GRAFANA_IMAGE from the
+  # profile lock. The public-dashboard query endpoint must be reachable for
+  # the pre-auth DoS scenario; anonymous access stays disabled and the probe
+  # uses a deliberately invalid access token.
+  grafana:
+    <<: *common
+    image: ${GRAFANA_IMAGE:?Run ./dev stack-prepare first}
+    environment:
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_NEWS_FEED_ENABLED: "false"
+    volumes: [grafana-data:/var/lib/grafana]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  # dify-provider-credential-scope (CVE-2025-67732): the console
+  # model-provider endpoint only lists credentials once the
+  # openai_api_compatible plugin is installed through the plugin daemon, so
+  # the single-container form cannot reach the defect. The profile therefore
+  # runs the product's own provider stack (db/cache/vector store/sandbox/plugin
+  # daemon) exactly as the upstream docker-compose defines it. The plugin
+  # daemon image differs per channel (0.4.1-local for 1.10.1-fix.1,
+  # 0.5.1-local for 1.11.0) and is rendered per channel by profilectl from the
+  # component's runtime closure (${DIFY_PLUGIN_DAEMON_IMAGE}); the same
+  # applies to the db/cache/vector-store/sandbox addons. Secrets are fixed
+  # synthetic strings: the experiment project is per-run isolated with no
+  # shared state and no external ingress.
+  dify:
+    profiles: [llm-app-dify]
+    <<: *common
+    image: ${DIFY_IMAGE:?Run ./dev stack-prepare first}
+    depends_on:
+      dify-db: {condition: service_healthy}
+      dify-redis: {condition: service_healthy}
+      dify-sandbox: {condition: service_healthy}
+      dify-plugin-daemon: {condition: service_started}
+      dify-weaviate: {condition: service_started}
+    environment:
+      MODE: api
+      TELEMETRY_ENABLED: "false"
+      EDITION: SELF_HOSTED
+      STORAGE_TYPE: opendal
+      OPENDAL_SCHEME: fs
+      OPENDAL_FS_ROOT: storage
+      SECRET_KEY: oa-lab-synthetic-dify-secret-key
+      MIGRATION_ENABLED: "true"
+      DB_USERNAME: postgres
+      DB_PASSWORD: oa-lab-synthetic-dify-db-password
+      DB_HOST: dify-db
+      DB_PORT: "5432"
+      DB_DATABASE: dify
+      REDIS_HOST: dify-redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: oa-lab-synthetic-dify-redis-password
+      REDIS_DB: 0
+      CODE_EXECUTION_ENDPOINT: http://dify-sandbox:8194
+      CODE_EXECUTION_API_KEY: oa-lab-synthetic-dify-sandbox-key
+      PLUGIN_DAEMON_URL: http://dify-plugin-daemon:5002
+      PLUGIN_DAEMON_KEY: oa-lab-synthetic-dify-plugin-key
+      INNER_API_KEY_FOR_PLUGIN: oa-lab-synthetic-dify-plugin-key
+      PLUGIN_DIFY_INNER_API_URL: http://dify:5001
+      PLUGIN_MAX_PACKAGE_SIZE: 52428800
+      VECTOR_STORE: weaviate
+      WEAVIATE_ENDPOINT: http://dify-weaviate:8080
+      WEAVIATE_API_KEY: oa-lab-synthetic-dify-weaviate-key
+      WEAVIATE_GRPC_ENDPOINT: grpc://dify-weaviate:50051
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 60s
+
+  dify-db:
+    profiles: [llm-app-dify]
+    <<: *common
+    image: ${DIFY_DATABASE_IMAGE:?Run ./dev stack-prepare first}
+    environment:
+      POSTGRES_PASSWORD: oa-lab-synthetic-dify-db-password
+      POSTGRES_DB: dify
+      PGDATA: /var/lib/postgresql/data/pgdata
+    command: >
+      postgres -c 'max_connections=100' -c 'shared_buffers=128MB' -c 'work_mem=4MB'
+    volumes: [dify-db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d dify"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  dify-redis:
+    profiles: [llm-app-dify]
+    <<: *common
+    image: ${DIFY_CACHE_IMAGE:?Run ./dev stack-prepare first}
+    command: ["redis-server", "--requirepass", "oa-lab-synthetic-dify-redis-password"]
+    volumes: [dify-redis-data:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a oa-lab-synthetic-dify-redis-password ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  dify-weaviate:
+    profiles: [llm-app-dify]
+    <<: *common
+    image: ${DIFY_VECTOR_STORE_IMAGE:?Run ./dev stack-prepare first}
+    environment:
+      PERSISTENCE_DATA_PATH: /var/lib/weaviate
+      QUERY_DEFAULTS_LIMIT: 25
+      DEFAULT_VECTORIZER_MODULE: none
+      CLUSTER_HOSTNAME: node1
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+    volumes: [dify-weaviate-data:/var/lib/weaviate]
+
+  dify-sandbox:
+    profiles: [llm-app-dify]
+    <<: *common
+    image: ${DIFY_SANDBOX_IMAGE:?Run ./dev stack-prepare first}
+    environment:
+      API_KEY: oa-lab-synthetic-dify-sandbox-key
+      GIN_MODE: release
+      WORKER_TIMEOUT: 15
+      ENABLE_NETWORK: "true"
+      SANDBOX_PORT: 8194
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8194/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  dify-plugin-daemon:
+    profiles: [llm-app-dify]
+    <<: *common
+    image: ${DIFY_PLUGIN_DAEMON_IMAGE:?Run ./dev stack-prepare first}
+    # oa-internal (internal:true) carries all product traffic, including the
+    # plugin runtime's validation calls to the probe listener; oa-loopback
+    # (egress bridge) exists solely so the daemon can run the product's
+    # documented PIP_MIRROR_URL knob and build the plugin's python environment
+    # at install time (the oa-internal network itself has no egress).
+    networks: [oa-internal, oa-loopback]
+    depends_on:
+      dify-db: {condition: service_healthy}
+      dify-redis: {condition: service_healthy}
+    environment:
+      DB_DATABASE: dify_plugin
+      DB_USERNAME: postgres
+      DB_PASSWORD: oa-lab-synthetic-dify-db-password
+      DB_HOST: dify-db
+      DB_PORT: 5432
+      REDIS_HOST: dify-redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: oa-lab-synthetic-dify-redis-password
+      SERVER_PORT: 5002
+      SERVER_KEY: oa-lab-synthetic-dify-plugin-key
+      DIFY_INNER_API_URL: http://dify:5001
+      DIFY_INNER_API_KEY: oa-lab-synthetic-dify-plugin-key
+      PLUGIN_REMOTE_INSTALLING_HOST: 0.0.0.0
+      PLUGIN_REMOTE_INSTALLING_PORT: 5003
+      PLUGIN_WORKING_PATH: /app/storage/cwd
+      PYTHON_ENV_INIT_TIMEOUT: 300
+      PLUGIN_MAX_EXECUTION_TIMEOUT: 600
+      # the lab networks have no pypi egress at useful speed; the plugin
+      # daemon builds the plugin runtime env through the documented
+      # PIP_MIRROR_URL deployment knob, pointed at the lab's fast mirror
+      PIP_MIRROR_URL: https://pypi.org/simple/
+      PLUGIN_STORAGE_TYPE: local
+      PLUGIN_STORAGE_LOCAL_ROOT: /app/storage
+      PLUGIN_INSTALLED_PATH: plugin
+      PLUGIN_PACKAGE_CACHE_PATH: plugin_packages
+      PLUGIN_MEDIA_CACHE_PATH: assets
+      THIRD_PARTY_SIGNATURE_VERIFICATION_ENABLED: "true"
+      THIRD_PARTY_SIGNATURE_VERIFICATION_PUBLIC_KEYS: /app/keys/publickey.pem
+      FORCE_VERIFYING_SIGNATURE: "false"
+    volumes: [dify-plugin-storage:/app/storage]
+
+  langflow:
+    profiles: [llm-app-langflow]
+    <<: *common
+    image: ${LANGFLOW_IMAGE:?Run ./dev stack-prepare first}
+    environment:
+      LANGFLOW_TELEMETRY_ENABLED: "false"
+      LANGFLOW_HOST: 0.0.0.0
+    volumes: [langflow-data:/app/langflow]
+
+  open-webui:
+    profiles: [llm-app-open-webui]
+    <<: *common
+    image: ${OPEN_WEBUI_IMAGE:?Run ./dev stack-prepare first}
+    depends_on:
+      open-webui-redis: {condition: service_healthy}
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      ENABLE_SIGNUP: "false"
+      ENABLE_COMMUNITY_SHARING: "false"
+      SCARF_NO_ANALYTICS: "true"
+      DO_NOT_TRACK: "true"
+      REDIS_URL: redis://open-webui-redis:6379/0
+      WEBSOCKET_REDIS_URL: redis://open-webui-redis:6379/0
+      # open-webui-session-ownership (CVE-2026-59216): WEBSOCKET_MANAGER (the
+      # variable the product actually reads) moves the socket SESSION_POOL into
+      # the already-deployed open-webui-redis so the probe can observe session
+      # pool membership across processes. ENABLE_WEBSOCKET_MANAGER is a no-op
+      # name kept for the earlier study; the product never reads it.
+      WEBSOCKET_MANAGER: redis
+      ENABLE_WEBSOCKET_MANAGER: "true"
+      # open-webui-oidc-backchannel-stall (CVE-2026-87011): the defect lives on
+      # the unauthenticated /oauth/backchannel-logout route, which only exists
+      # when ENABLE_OAUTH_BACKCHANNEL_LOGOUT is on; the handler resolves the
+      # provider via OPENID_PROVIDER_URL and matches the token audience against
+      # OAUTH_CLIENT_ID, so the scenario points discovery at a probe-hosted lab
+      # IdP inside the integration container (fixed synthetic strings). The
+      # other open-webui scenarios never call the route and authlib fetches
+      # provider metadata lazily, so the env is inert for them.
+      ENABLE_OAUTH_BACKCHANNEL_LOGOUT: "true"
+      OPENID_PROVIDER_URL: http://integration:9500/.well-known/openid-configuration
+      OAUTH_CLIENT_ID: oa-lab
+      OAUTH_CLIENT_SECRET: oa-lab-secret
+    volumes: [open-webui-data:/app/backend/data]
+
+  open-webui-redis:
+    profiles: [llm-app-open-webui]
+    <<: *common
+    image: ${REDIS_IMAGE:?Run ./dev stack-prepare first}
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    volumes: [open-webui-redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  anythingllm:
+    profiles: [llm-app-anythingllm]
+    <<: *common
+    image: ${ANYTHINGLLM_IMAGE:?Run ./dev stack-prepare first}
+    environment:
+      DISABLE_TELEMETRY: "true"
+      STORAGE_DIR: /app/server/storage
+    volumes: [anythingllm-data:/app/server/storage]
+
+  # librechat-oidc-cookie-tokens (PR #11236): the OIDC token-storage defect
+  # needs the product's OpenID login flow, which openid-client only allows
+  # against an HTTPS issuer. The profile therefore runs its own dedicated
+  # keycloak with the lab TLS certificate (SAN: keycloak) and a synthetic
+  # realm (deploy/config/librechat/oidc-realm.json) instead of touching the
+  # core platform keycloak; secrets are fixed synthetic strings and the
+  # project is per-run isolated. The core keycloak and the auth.example.test
+  # route stay untouched.
+  librechat-keycloak:
+    profiles: [llm-app-librechat]
+    <<: *common
+    image: ${KEYCLOAK_IMAGE:?Run ./dev stack-prepare first}
+    command: ["start-dev", "--import-realm", "--https-certificate-file=/certs/keycloak.crt", "--https-certificate-key-file=/certs/keycloak.key"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: oa-lab-synthetic-admin-password
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./deploy/config/librechat/oidc-realm.json:/opt/keycloak/data/import/oa-realm.json:ro
+      - ./${OA_STACK_RUNTIME_DIR:-.runtime/stack}/librechat-tls/server:/certs:ro
+
+  librechat:
+    profiles: [llm-app-librechat]
+    <<: *common
+    image: ${LIBRECHAT_IMAGE:?Run ./dev stack-prepare first}
+    depends_on:
+      librechat-mongo: {condition: service_healthy}
+      librechat-keycloak: {condition: service_started}
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3080"
+      # Registration follows the official .env.example default; the profile is
+      # per-run isolated with no public ingress, so only the scenario probe can
+      # register into it.
+      ALLOW_REGISTRATION: "true"
+      # ALLOW_SOCIAL_LOGIN mounts the social strategy middleware (including
+      # OpenID) — required by librechat-oidc-cookie-tokens; local
+      # registration (ALLOW_REGISTRATION) stays enabled and the other
+      # librechat scenarios are unaffected.
+      ALLOW_SOCIAL_LOGIN: "true"
+      MONGO_URI: mongodb://librechat-mongo:27017/LibreChat
+      JWT_SECRET: oa-lab-synthetic-jwt-secret
+      JWT_REFRESH_SECRET: oa-lab-synthetic-jwt-refresh-secret
+      CREDS_KEY: oa-lab-creds-key-32-bytes-long-0123456
+      CREDS_IV: oa-lab-creds-iv-16-bytes-0123
+      CONFIG_PATH: /app/librechat.yaml
+      # librechat-oidc-cookie-tokens (PR #11236): the product's own OpenID
+      # login flow against the profile-local TLS keycloak; REUSE_TOKENS is the
+      # documented flag that hands the OpenID tokens to the login flow
+      # (cookies on 0.8.2-rc1, server-side session on 0.8.2-rc2). The probe
+      # restarts nothing here: the librechat healthcheck start_period covers
+      # keycloak boot, and the probe polls issuer discovery before driving the
+      # flow — but the strategy registers at startup, so the container also
+      # retries via compose restart policy if discovery initially failed.
+      OPENID_CLIENT_ID: oa-librechat
+      OPENID_CLIENT_SECRET: oa-lab-synthetic-librechat-oidc-secret
+      OPENID_ISSUER: https://librechat-keycloak:8443/realms/oa
+      OPENID_SCOPE: "openid profile email"
+      OPENID_SESSION_SECRET: oa-lab-synthetic-openid-session-secret
+      OPENID_CALLBACK_URL: "/oauth/openid/callback"
+      OPENID_REUSE_TOKENS: "true"
+      DOMAIN_SERVER: http://librechat:3080
+      DOMAIN_CLIENT: http://librechat:3080
+      NODE_EXTRA_CA_CERTS: /etc/oa/librechat-certs/lab-ca.crt
+    # the OpenID strategy registers once at startup, so the container waits
+    # for the profile-local keycloak's issuer discovery before booting the
+    # app (startup orchestration only — no upstream change)
+    command: >
+      /bin/sh -c 'until wget -q -O /dev/null --no-check-certificate
+      https://librechat-keycloak:8443/realms/oa/.well-known/openid-configuration; do
+      sleep 3; done; exec docker-entrypoint.sh npm run backend'
+    volumes:
+      - librechat-data:/app/data
+      - ./deploy/config/librechat/librechat.yaml:/app/librechat.yaml:ro
+      - ./${OA_STACK_RUNTIME_DIR:-.runtime/stack}/librechat-tls/trust:/etc/oa/librechat-certs:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -T 5 -O /dev/null http://127.0.0.1:3080/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  # LibreChat's hard MongoDB dependency (the official compose default form);
+  # it belongs to the llm-app-librechat profile only.
+  librechat-mongo:
+    profiles: [llm-app-librechat]
+    <<: *common
+    image: docker.io/library/mongo:7
+    command: ["--quiet"]
+    volumes: [librechat-mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.runCommand({ ping: 1 })' >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+  ragflow:
+    profiles: [llm-app-ragflow]
+    <<: *common
+    image: ${RAGFLOW_IMAGE:?Run ./dev stack-prepare first}
+    depends_on:
+      ragflow-mysql: {condition: service_healthy}
+      ragflow-es01: {condition: service_healthy}
+      ragflow-minio: {condition: service_healthy}
+    environment:
+      TZ: UTC
+    volumes:
+      - ragflow-data:/ragflow
+      - ${OA_STACK_RUNTIME_DIR:-.runtime/stack}/ragflow-service-conf.yaml:/ragflow/docker/service_conf.yaml:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://127.0.0.1:9380/v1/user/info >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 60
+      start_period: 120s
+
+  # RAGFlow runtime dependencies (the product requires MySQL, Elasticsearch,
+  # and MinIO; Redis is shared with the core stack on db 1). Versions and
+  # credentials follow the ragflow 0.13.0 reference deployment. These
+  # services belong to the llm-app-ragflow profile only.
+  ragflow-mysql:
+    profiles: [llm-app-ragflow]
+    <<: *common
+    # 0.14.x images also resolve their hardcoded internal default hosts
+    # (es01/mysql/minio) beside the rendered service_conf hostnames
+    # (ragflow-*), so both channels boot in the lab deployment form.
+    networks:
+      oa-internal:
+        aliases: [mysql]
+    image: docker.io/library/mysql:8.0.39
+    environment:
+      MYSQL_ROOT_PASSWORD: infini_rag_flow
+      TZ: UTC
+    volumes:
+      - ragflow-mysql-data:/var/lib/mysql
+      - ./deploy/config/ragflow/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uroot", "-pinfini_rag_flow"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  ragflow-es01:
+    profiles: [llm-app-ragflow]
+    <<: *common
+    # 0.14.x images also resolve their hardcoded internal default hosts
+    # (es01/mysql/minio) beside the rendered service_conf hostnames
+    # (ragflow-*), so both channels boot in the lab deployment form.
+    networks:
+      oa-internal:
+        aliases: [es01]
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.3
+    environment:
+      node.name: es01
+      ELASTIC_PASSWORD: infini_rag_flow
+      bootstrap.memory_lock: "false"
+      discovery.type: single-node
+      xpack.security.enabled: "true"
+      xpack.security.http.ssl.enabled: "false"
+      xpack.security.transport.ssl.enabled: "false"
+      ES_JAVA_OPTS: -Xms1g -Xmx1g
+      TZ: UTC
+    volumes:
+      - ragflow-es-data:/usr/share/elasticsearch/data
+    ulimits:
+      memlock: {soft: -1, hard: -1}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -u elastic:infini_rag_flow http://localhost:9200 >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+
+  ragflow-minio:
+    profiles: [llm-app-ragflow]
+    <<: *common
+    # 0.14.x images also resolve their hardcoded internal default hosts
+    # (es01/mysql/minio) beside the rendered service_conf hostnames
+    # (ragflow-*), so both channels boot in the lab deployment form.
+    networks:
+      oa-internal:
+        aliases: [minio]
+    image: quay.io/minio/minio:RELEASE.2023-12-20T01-00-02Z
+    command: minio server /minio/data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: rag_flow
+      MINIO_ROOT_PASSWORD: infini_rag_flow
+      TZ: UTC
+    volumes:
+      - ragflow-minio-data:/minio/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  onyx:
+    profiles: [llm-app-onyx]
+    <<: *common
+    image: ${ONYX_IMAGE:?Run ./dev stack-prepare first}
+    # Onyx 0.3.x needs PostgreSQL, an inference model server, and (for search,
+    # which this deployment form does not exercise) Vespa. The lab provides
+    # PostgreSQL and the startup-only encoder stub below; Vespa is pointed at
+    # the stub so index-creation retries are exhausted without failing boot,
+    # exactly as verified in the standalone differential experiment.
+    depends_on:
+      onyx-postgres: {condition: service_healthy}
+      onyx-model-stub: {condition: service_started}
+      onyx-hf-init: {condition: service_completed_successfully}
+    command: >
+      /bin/sh -c "alembic upgrade head &&
+      uvicorn danswer.main:app --host 0.0.0.0 --port 8080"
+    environment:
+      DISABLE_TELEMETRY: "true"
+      AUTH_TYPE: basic
+      SECRET: oa-lab-synthetic-session-secret
+      POSTGRES_HOST: onyx-postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${OA_ONYX_DB_PASSWORD}
+      POSTGRES_DB: danswer
+      MODEL_SERVER_HOST: onyx-model-stub
+      MODEL_SERVER_PORT: "9000"
+      VESPA_HOST: onyx-model-stub
+      HF_HOME: /opt/hf
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - onyx-hf-cache:/opt/hf
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/openapi.json')"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 180s
+
+  # Startup-only dependency services of the llm-app-onyx profile. Versions
+  # follow the onyx 0.3.62 reference deployment; they belong to this profile
+  # only.
+  onyx-postgres:
+    profiles: [llm-app-onyx]
+    <<: *common
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${OA_ONYX_DB_PASSWORD}
+      POSTGRES_DB: danswer
+      TZ: UTC
+    volumes: [onyx-postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d danswer"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  onyx-model-stub:
+    profiles: [llm-app-onyx]
+    <<: *common
+    image: docker.io/library/python:3.11-alpine
+    command: ["python", "/srv/model_stub.py"]
+    volumes:
+      - ./deploy/config/onyx/model_stub.py:/srv/model_stub.py:ro
+
+  # The lab networks have no egress, so the gte-small tokenizer cache that
+  # onyx's startup warm-up needs is materialized from the repository snapshot
+  # into a read-only volume instead of being downloaded at runtime.
+  onyx-hf-init:
+    profiles: [llm-app-onyx]
+    image: docker.io/library/python:3.11-alpine
+    restart: "no"
+    networks: [oa-internal]
+    command: ["tar", "-xzf", "/srv/hf-cache.tar.gz", "-C", "/opt/hf"]
+    volumes:
+      - ./deploy/config/onyx/hf-cache.tar.gz:/srv/hf-cache.tar.gz:ro
+      - onyx-hf-cache:/opt/hf
+
+  lobehub:
+    profiles: [llm-app-lobehub]
+    <<: *common
+    image: ${LOBEHUB_IMAGE:?Run ./dev stack-prepare first}
+    depends_on:
+      keycloak: {condition: service_healthy}
+      lobehub-postgres: {condition: service_healthy}
+      lobehub-migrate: {condition: service_completed_successfully}
+    environment:
+      NEXT_PUBLIC_SERVICE_MODE: server
+      TELEMETRY_DISABLED: "1"
+      APP_URL: http://lobehub:3210
+      NEXTAUTH_URL: http://lobehub:3210
+      DATABASE_DRIVER: node
+      DATABASE_URL: postgres://postgres:${OA_LOBEHUB_DB_PASSWORD}@lobehub-postgres:5432/lobechat
+      KEY_VAULTS_SECRET: oa-lab-synthetic-key-vaults-secret
+      NEXT_AUTH_SECRET: oa-lab-synthetic-next-auth-secret
+      NEXT_PUBLIC_ENABLE_NEXT_AUTH: "1"
+      NEXT_AUTH_SSO_PROVIDERS: keycloak
+      AUTH_KEYCLOAK_ID: oa-lobehub
+      AUTH_KEYCLOAK_SECRET: ${OA_LOBEHUB_OIDC_CLIENT_SECRET}
+      AUTH_KEYCLOAK_ISSUER: http://auth.example.test:9080/realms/oa
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -T 5 -O /dev/null http://127.0.0.1:3210/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
+
+  # LobeChat server-mode dependencies. The server image carries no schema
+  # migration entry, so the one-shot migrate service runs the database image's
+  # migration script against the per-run PostgreSQL (which includes the
+  # pgvector extension the schema requires). They belong to this profile only.
+  lobehub-postgres:
+    profiles: [llm-app-lobehub]
+    <<: *common
+    image: docker.io/pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${OA_LOBEHUB_DB_PASSWORD}
+      POSTGRES_DB: lobechat
+      TZ: UTC
+    volumes: [lobehub-postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lobechat"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  lobehub-migrate:
+    profiles: [llm-app-lobehub]
+    image: docker.io/lobehub/lobe-chat-database:1.136.1
+    restart: "no"
+    networks: [oa-internal]
+    command: ["/app/docker.cjs"]
+    environment:
+      DATABASE_URL: postgres://postgres:${OA_LOBEHUB_DB_PASSWORD}@lobehub-postgres:5432/lobechat
+    depends_on:
+      lobehub-postgres: {condition: service_healthy}
+
+  langgraph:
+    profiles: [llm-app-langgraph]
+    <<: *common
+    image: ${LANGGRAPH_IMAGE:?Run ./dev stack-prepare first}
+
+  praisonai:
+    profiles: [llm-app-praisonai]
+    <<: *common
+    image: ${PRAISONAI_IMAGE:?Run ./dev stack-prepare first}
+
+  langroid:
+    profiles: [llm-app-langroid]
+    <<: *common
+    image: ${LANGROID_IMAGE:?Run ./dev stack-prepare first}
+
+  n8n:
+    profiles: [llm-app-n8n]
+    <<: *common
+    image: ${N8N_IMAGE:?Run ./dev stack-prepare first}
+    environment:
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_SECURE_COOKIE: "false"
+    volumes: [n8n-data:/home/node/.n8n]
+
+  autogen-studio:
+    profiles: [llm-app-autogen-studio]
+    <<: *common
+    image: ${AUTOGEN_STUDIO_IMAGE:?Run ./dev stack-prepare first}
+    volumes: [autogen-studio-data:/home/oa/.autogenstudio]
+
+  toolbox:
+    profiles: [tools]
+    image: oa-platform-dev:local
+    restart: "no"
+    networks: [oa-management]
+    entrypoint: ["/usr/bin/tini", "--"]
+    command: ["true"]
+
+networks:
+  oa-internal:
+    internal: true
+  oa-management:
+    internal: true
+    ipam:
+      config:
+        # Interpolated so concurrent single-target experiment profiles each
+        # get a distinct subnet (profilectl derives one per run id). Unset —
+        # direct stackctl platform/dev use — keeps the original pinned value.
+        - subnet: ${OA_MGMT_SUBNET:-172.30.11.0/24}
+  oa-loopback:
+    driver: bridge
+
+volumes:
+  mariadb-data:
+  redis-data:
+  rabbitmq-data:
+  opensearch-data:
+  opensearch-config:
+  opensearch-snapshots:
+  etcd-data:
+  keycloak-data:
+  dify-db-data:
+  dify-redis-data:
+  dify-weaviate-data:
+  dify-plugin-storage:
+  frappe-sites:
+  nextcloud-data:
+  nextcloud-apps:
+  prometheus-data:
+  grafana-data:
+  ollama-model-cache:
+  llm-gateway-data:
+  agent-control-data:
+  langflow-data:
+  open-webui-data:
+  open-webui-redis-data:
+  anythingllm-data:
+  librechat-data:
+  librechat-mongo-data:
+  ragflow-data:
+  ragflow-mysql-data:
+  ragflow-es-data:
+  ragflow-minio-data:
+  onyx-postgres-data:
+  onyx-hf-cache:
+  lobehub-postgres-data:
+  n8n-data:
+  autogen-studio-data:
+
+configs:
+  rabbitmq-enabled-plugins:
+    file: ./deploy/config/rabbitmq/enabled_plugins

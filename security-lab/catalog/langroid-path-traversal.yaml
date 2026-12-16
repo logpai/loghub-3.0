@@ -1,0 +1,74 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: langroid-path-traversal
+  labels:
+    purpose: product-defect
+spec:
+  component: langroid
+  versionPair:
+    vulnerable: 0.62.0
+    fixed: 0.64.0
+  defectRefs: [CVE-2026-50181]
+  capability: Database Assistant Experiment
+  executor: langroid_path_traversal_v1
+  safetyClass: read-only
+  interface: native-library-worker
+  executionPath: native-library-worker
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Single-target langroid profile on the scenario 0.62 pair; the probe
+    stages its own sandbox and escape files under /tmp inside the per-run
+    container and drives the library tool handler in process.
+  fixture:
+    synthetic: true
+    description: A probe-staged current directory and an escape directory
+      one level above it, each under /tmp in the per-run container; the
+      escape file carries an OA-LAB marker the vulnerable handler returns.
+    credentialScope: scenario-scoped
+    data:
+      sandboxDir: /tmp/oa-lab-cwd
+      escapeDir: /tmp/oa-lab-escape
+      traversalPath: ../oa-lab-escape/oa-lab-marker.txt
+  trigger:
+    operation: probe_path_traversal
+    input: Build the product ReadFileTool with a relative ../ path, chdir
+      into the sandbox directory, and invoke the handler to observe whether
+      the marker outside the sandbox is returned.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: traversal_read_succeeded
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: traversal_read_succeeded
+      condition: equals
+      value: 'false'
+  observables: [traversal_read_succeeded]
+  accessPolicy:
+    allowedHosts: []
+    allowedPaths: []
+    allowedMethods: []
+    maxRequests: 1
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

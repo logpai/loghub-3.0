@@ -1,0 +1,123 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: rabbitmq
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/rabbitmq/rabbitmq-server
+    license: MPL-2.0
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - file-level-source
+    - notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 4.2.8
+    sourceRef: v4.2.8
+    bugRefs:
+    - CVE-2026-67410
+    - GHSA-f9f2-q3jf-wfj3
+    fixedIn:
+    - 4.2.9
+    evidence: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+    image: docker.io/library/rabbitmq:4.2.8-management
+    sourceCommit: 8b611c9f4bd2d1615ef855cdf1459da3196d4d3c
+    digest: sha256:2f5f2d5551a7c11e09c57b00ff6a86f363ddd424e3bde3a54c88a75c742a81e8
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:35:47Z'
+      resultLog: docs/component-notes/compatibility/rabbitmq/4.2.8.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/rabbitmq/checkouts/4.2.8
+      treeSha256: sha256:ed868af8ebac22ef6cf57079a2f3039d41daada093c2edb8cb94a735c1ca6962
+    evidenceSnapshot:
+      source: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+      finalUrl: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+      contentType: text/html; charset=utf-8
+      sha256: sha256:e03dc6954510118bd12a35737fc578588ab883c2d4792b738fdfeadf7fa25230
+      size: 220124
+      acquiredAt: '2026-08-18T13:54:35Z'
+      file: third_party/components/rabbitmq/evidence/4.2.8/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 8b611c9f4bd2d1615ef855cdf1459da3196d4d3c
+      sourcePath: LICENSE
+      sha256: sha256:02a4e44df118d5ff8cd873463f4e4828833261e5e2678b87871515286a8de0f0
+      file: third_party/components/rabbitmq/evidence/4.2.8/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:28Z'
+    runtimeClosure: third_party/runtime-closures/rabbitmq/4.2.8.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+    reproductionTest: tests/component-compatibility/rabbitmq/oauth_client_secret.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/rabbitmq/4.2.8.json
+      resultLogSha256: sha256:eb8fe70be5ef3a9863abffc8176a84b082692ffc3774759a817cb69790c59446
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 4.3.4
+    source: https://github.com/rabbitmq/rabbitmq-server/releases
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 4.2.9
+    sourceRef: v4.2.9
+    image: docker.io/library/rabbitmq:4.2.9-management
+    sourceCommit: 47d6d6457c7d1a440daed643cb7d76bba313e79c
+    digest: sha256:a2751b3b5eed89e47ebbd5e776de0d6d85d924002773933ab881da49c073b85d
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:35:49Z'
+      resultLog: docs/component-notes/compatibility/rabbitmq/4.2.9.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/rabbitmq/checkouts/4.2.9
+      treeSha256: sha256:1e88260c746580c14d7f497aba94ba14d630d3db8a55bae086c8681326a96d6b
+    evidenceSnapshot:
+      source: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+      finalUrl: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+      contentType: text/html; charset=utf-8
+      sha256: sha256:65872a825d39b0492d9e8dc387f67b7e38f62c236248474af387c68d4a604ba8
+      size: 220124
+      acquiredAt: '2026-08-18T13:54:35Z'
+      file: third_party/components/rabbitmq/evidence/4.2.9/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 47d6d6457c7d1a440daed643cb7d76bba313e79c
+      sourcePath: LICENSE
+      sha256: sha256:02a4e44df118d5ff8cd873463f4e4828833261e5e2678b87871515286a8de0f0
+      file: third_party/components/rabbitmq/evidence/4.2.9/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:28Z'
+    fixesBugRefs:
+    - CVE-2026-67410
+    - GHSA-f9f2-q3jf-wfj3
+    fixEvidence: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+    fixRefs:
+    - https://github.com/rabbitmq/rabbitmq-server/pull/16900
+    - https://github.com/rabbitmq/rabbitmq-server/commit/869f800998334bb363f2ad046f58de9caedc409e
+    fixCommit: 869f800998334bb363f2ad046f58de9caedc409e
+    runtimeClosure: third_party/runtime-closures/rabbitmq/4.2.9.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/rabbitmq/oauth_client_secret.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/rabbitmq/4.2.9.json
+      resultLogSha256: sha256:3ff71a63ae56cee4b6f09a347bf956963fbe76148f13607e91ba52d68199eec9
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

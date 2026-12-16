@@ -1,0 +1,1 @@
+"""OA Idempotency Record DocType."""

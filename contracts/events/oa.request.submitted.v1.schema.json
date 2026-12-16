@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/oa.request.submitted.v1.schema.json",
+  "title": "OA request submitted v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["specversion", "id", "type", "source", "subject", "time", "trace_id", "data"],
+  "properties": {
+    "specversion": {"const": "1.0"},
+    "id": {"type": "string", "format": "uuid"},
+    "type": {"const": "oa.request.submitted.v1"},
+    "source": {"const": "oa_hub"},
+    "subject": {"type": "string", "minLength": 1},
+    "time": {"type": "string", "format": "date-time"},
+    "trace_id": {"type": "string", "minLength": 16},
+    "run_id": {"type": ["string", "null"]},
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_id", "request_type", "status", "version"],
+      "properties": {
+        "request_id": {"type": "string", "format": "uuid"},
+        "request_type": {"type": "string"},
+        "status": {"const": "SUBMITTED"},
+        "version": {"type": "integer", "minimum": 2}
+      }
+    }
+  }
+}

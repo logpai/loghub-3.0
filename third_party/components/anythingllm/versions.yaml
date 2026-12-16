@@ -1,0 +1,197 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: anythingllm
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/Mintplex-Labs/anything-llm
+    license: MIT
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - copyright-notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 1.12.0
+    sourceRef: v1.12.0
+    bugRefs:
+    - CVE-2026-41318
+    - GHSA-4q6m-qh3w-9gf5
+    fixedIn:
+    - 1.12.1
+    evidence: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-4q6m-qh3w-9gf5
+    image: docker.io/mintplexlabs/anythingllm:1.12.0
+    sourceCommit: f6f1c80042ed9fca2d43b0872baa4eaef812537f
+    digest: sha256:4245dd11e0f94d4ee60e5639984fbce0e90b11b589b572ee8811749a218cd41b
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-05T14:27:26Z'
+      resultLog: docs/component-notes/compatibility/anythingllm/1.12.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/anythingllm/checkouts/1.12.0
+      treeSha256: sha256:6eaa8a1b26122cd4012dbd12dd8c8382588b5edf98eebaf7265b90a230e9c7eb
+    evidenceSnapshot:
+      source: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-4q6m-qh3w-9gf5
+      finalUrl: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-4q6m-qh3w-9gf5
+      contentType: text/html; charset=utf-8
+      sha256: sha256:2c4dd7e18f1b9414f12c3f2195938c2902e0e4725b75915441e4188aa5463526
+      size: 187090
+      acquiredAt: '2026-11-05T14:11:33Z'
+      file: third_party/components/anythingllm/evidence/1.12.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: f6f1c80042ed9fca2d43b0872baa4eaef812537f
+      sourcePath: LICENSE
+      sha256: sha256:782d2dc18a1ed9028ca992520f42b2e0b6187807da0d14455b8ae608e2e5692e
+      file: third_party/components/anythingllm/evidence/1.12.0/upstream-license.snapshot
+      recordedAt: '2026-11-05T14:17:14Z'
+    runtimeClosure: third_party/runtime-closures/anythingllm/1.12.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-4q6m-qh3w-9gf5
+    reproductionTest: tests/component-compatibility/anythingllm/chart_caption_xss.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/anythingllm/1.12.0.json
+      resultLogSha256: sha256:6e27b8df6b66a5b8522662c3d1a99996e89b1feb75fbbc36a8f226786aa1ae06
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 1.16.0
+    source: https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.16.0
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 1.12.1
+    sourceRef: v1.12.1
+    image: docker.io/mintplexlabs/anythingllm:1.12.1
+    fixesBugRefs: &id004
+    - CVE-2026-32626
+    - GHSA-rrmw-2j6x-4mf2
+    fixEvidence: https://github.com/Mintplex-Labs/anything-llm/commit/f5fa03f4728e483949f6360093bc3ea1ef555535
+    fixRefs: &id005
+    - https://github.com/Mintplex-Labs/anything-llm/commit/f5fa03f4728e483949f6360093bc3ea1ef555535
+    fixCommit: f5fa03f4728e483949f6360093bc3ea1ef555535
+    sourceArchive: null
+    sourceArchiveChecksum: null
+    artifact: null
+    artifactDigest: null
+    sourceCommit: f144692903305b0dfa24efe30e5192b3eea81fed
+    digest: sha256:8bdeb61ec5c58278b697d8f9b44f3711dded1ecbeab2f44c6c23d36e559d6a9b
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification: &id001
+      verifiedAt: '2026-11-05T14:28:26Z'
+      resultLog: docs/component-notes/compatibility/anythingllm/1.12.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/anythingllm/checkouts/1.12.1
+      treeSha256: sha256:f5e26970a4e67ff26cd16a88882e9bdbe3bfcc872c5580ecf0f6aebe388a46e1
+    evidenceSnapshot: &id002
+      source: https://github.com/Mintplex-Labs/anything-llm/commit/f5fa03f4728e483949f6360093bc3ea1ef555535
+      finalUrl: https://github.com/Mintplex-Labs/anything-llm/commit/f5fa03f4728e483949f6360093bc3ea1ef555535
+      contentType: text/html; charset=utf-8
+      sha256: sha256:005a2bd0844be2f64b8e0a90991541aa322da19795dec65b3d29ad1f903db3c8
+      size: 317287
+      acquiredAt: '2026-11-05T14:23:00Z'
+      file: third_party/components/anythingllm/evidence/1.12.1/upstream-evidence.snapshot
+    licenseSnapshot: null
+    runtimeClosure: third_party/runtime-closures/anythingllm/1.12.1.lock.yaml
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/anythingllm/chart_caption_xss.py
+    compatibility: &id003
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/anythingllm/1.12.1.json
+      resultLogSha256: sha256:ad9a3754830b6b7d9e2052baa1b6c716e54c5aa51f15545ca658258763d0d6b4
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions:
+  - version: 1.12.1
+    sourceRef: v1.12.1
+    bugRefs:
+    - CVE-2026-41318
+    - GHSA-4q6m-qh3w-9gf5
+    fixedIn:
+    - 1.12.1
+    evidence: https://github.com/Mintplex-Labs/anything-llm/commit/f5fa03f4728e483949f6360093bc3ea1ef555535
+    image: docker.io/mintplexlabs/anythingllm:1.12.1
+    sourceCommit: f144692903305b0dfa24efe30e5192b3eea81fed
+    digest: sha256:8bdeb61ec5c58278b697d8f9b44f3711dded1ecbeab2f44c6c23d36e559d6a9b
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification: *id001
+    evidenceSnapshot: *id002
+    licenseSnapshot:
+      sourceIdentity: f144692903305b0dfa24efe30e5192b3eea81fed
+      sourcePath: LICENSE
+      sha256: sha256:782d2dc18a1ed9028ca992520f42b2e0b6187807da0d14455b8ae608e2e5692e
+      file: third_party/components/anythingllm/evidence/1.12.1/upstream-license.snapshot
+      recordedAt: '2026-11-05T14:17:14Z'
+    runtimeClosure: third_party/runtime-closures/anythingllm/1.12.1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/Mintplex-Labs/anything-llm/commit/f5fa03f4728e483949f6360093bc3ea1ef555535
+    reproductionTest: tests/component-compatibility/anythingllm/chart_caption_xss.py
+    compatibility: *id003
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+    fixesBugRefs: *id004
+    fixEvidence: https://github.com/Mintplex-Labs/anything-llm/commit/f5fa03f4728e483949f6360093bc3ea1ef555535
+    fixRefs: *id005
+    fixCommit: f5fa03f4728e483949f6360093bc3ea1ef555535
+  - version: 1.11.1
+    sourceRef: v1.11.1
+    bugRefs:
+    - CVE-2026-32626
+    - GHSA-rrmw-2j6x-4mf2
+    fixedIn:
+    - 1.11.2
+    evidence: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-rrmw-2j6x-4mf2
+    image: docker.io/mintplexlabs/anythingllm:1.11.1
+    sourceCommit: e145c391e986bfdde82da098450f09da56ba7bf5
+    digest: sha256:0d9124c5ee5f1774dc205ecacab627eeeee630e7ec8fce70e2204a3d67bacac7
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:26Z'
+      resultLog: docs/component-notes/compatibility/anythingllm/1.11.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/anythingllm/checkouts/1.11.1
+      treeSha256: sha256:ec48f816eedb827fb4df47a6fa548abe483c6effeda4473eeadf3cfe218d47f6
+    evidenceSnapshot:
+      source: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-rrmw-2j6x-4mf2
+      finalUrl: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-rrmw-2j6x-4mf2
+      contentType: text/html; charset=utf-8
+      sha256: sha256:e1e524f2ff632d6d97e36584621ca2cb8452b839921ca45fd84a0fcbf0093a71
+      size: 207590
+      acquiredAt: '2026-08-18T12:12:27Z'
+      file: third_party/components/anythingllm/evidence/1.11.1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: e145c391e986bfdde82da098450f09da56ba7bf5
+      sourcePath: LICENSE
+      sha256: sha256:782d2dc18a1ed9028ca992520f42b2e0b6187807da0d14455b8ae608e2e5692e
+      file: third_party/components/anythingllm/evidence/1.11.1/upstream-license.snapshot
+      recordedAt: '2026-08-18T12:10:25Z'
+    runtimeClosure: third_party/runtime-closures/anythingllm/1.11.1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-rrmw-2j6x-4mf2
+    reproductionTest: tests/component-compatibility/anythingllm/streaming_xss.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/anythingllm/1.11.1.json
+      resultLogSha256: sha256:fb2e7e38085ea9a1920b9eee5d9a4f62a05ac8598e9705c3fb826a18fd4632d8
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values

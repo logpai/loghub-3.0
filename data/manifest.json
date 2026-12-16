@@ -1,0 +1,42 @@
+{
+  "summarySha256": "111ac738349db151c06b3fc219b22ab707d4dd4763985fb691cef5c476eba9bb",
+  "splits": {
+    "base": {
+      "filename": "loghub-3.0-base.zip",
+      "runs": 240,
+      "bytes": 315168118,
+      "sha256": "ae0c6143b8306373c49150012dd9cff733a0b0e8fa83069ddc4aafc4df7140a5",
+      "url": "https://github.com/logpai/loghub-3.0/releases/download/v3.0.0/loghub-3.0-base.zip"
+    },
+    "traces": {
+      "filename": "loghub-3.0-traces.zip",
+      "runs": 90,
+      "bytes": 175441708,
+      "sha256": "b91d93d1b4eb85accea52a2b55ecfbb7852f530f0d2e4c891bc529827cd61322",
+      "url": "https://github.com/logpai/loghub-3.0/releases/download/v3.0.0/loghub-3.0-traces.zip"
+    },
+    "live": {
+      "filename": "loghub-3.0-live.zip",
+      "runs": 80,
+      "bytes": 179305872,
+      "sha256": "5c94b9b1d1e9735cb64473cc43b0b059c113d4a7512b68ab3bcc38289e5763da",
+      "url": "https://github.com/logpai/loghub-3.0/releases/download/v3.0.0/loghub-3.0-live.zip"
+    },
+    "faults": {
+      "filename": "loghub-3.0-faults.zip",
+      "runs": 216,
+      "bytes": 1154285184,
+      "sha256": "3eacb6732427ed08d0fb1dc2a07a285e8ab10198fc842adceb0e10ea35ea4eb6",
+      "url": "https://github.com/logpai/loghub-3.0/releases/download/v3.0.0/loghub-3.0-faults.zip"
+    },
+    "matched": {
+      "filename": "loghub-3.0-matched.zip",
+      "runs": 72,
+      "bytes": 282389048,
+      "sha256": "433a56e4e5b12389712472c07924277fb0a6d0e727b1d0eae97fa57041b96c41",
+      "url": "https://github.com/logpai/loghub-3.0/releases/download/v3.0.0/loghub-3.0-matched.zip"
+    }
+  },
+  "servicesSha256": "4322b71b07823dd26dbcb33f865168319f52ca0d2a750006a2d0e2dfa5f024b4",
+  "templatesSha256": "a339a27c187f587085931bdb898ce2f2b143fa3cd11b58a75cb59b4e3af72e30"
+}

@@ -1,0 +1,19 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: langflow
+  version: 1.8.1
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: docker.io/langflowai/langflow:1.8.1
+    digest: sha256:fe00d28c0f838215918ed63d991e066a111a6ef760c26e16b4976d69284e24a0
+    status: verified
+  - id: database
+    type: oci-image
+    reference: docker.io/library/postgres:16
+    digest: sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5
+    status: verified
+  dynamicInstallAllowed: false

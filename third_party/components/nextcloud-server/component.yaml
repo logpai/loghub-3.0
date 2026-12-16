@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: nextcloud-server
+  displayName: Nextcloud Server
+spec:
+  repository: https://github.com/nextcloud/server
+  license: AGPL-3.0-or-later
+  category: traditional-supporting
+  ratioCount: true
+  compatibilityGroup: collaboration
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - nextcloud-server
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/nextcloud-server/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

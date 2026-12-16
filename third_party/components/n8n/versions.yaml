@@ -1,0 +1,220 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: n8n
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/n8n-io/n8n
+    license: Sustainable-Use-License-1.0
+  governance:
+    licenseClass: source-available/custom-license
+    licenseObligations:
+    - internal-use-only
+    - license-text
+    - copyright-notice
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 2.29.7
+    sourceRef: n8n@2.29.7
+    bugRefs:
+    - GHSA-gq66-9cw5-j5jm
+    fixedIn:
+    - 2.29.8
+    evidence: https://github.com/n8n-io/n8n/security/advisories/GHSA-gq66-9cw5-j5jm
+    fixRefs:
+    - https://api.github.com/advisories/GHSA-gq66-9cw5-j5jm
+    image: docker.n8n.io/n8nio/n8n:2.29.7
+    sourceCommit: 60109bba8cae51bdb60615a41552cebf397b7438
+    digest: sha256:6db59d74350a4fd627e120098b02b909d6f521feb75ac465b00bac1970520033
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:38:12Z'
+      resultLog: docs/component-notes/compatibility/n8n/2.29.7.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/n8n/checkouts/2.29.7
+      treeSha256: sha256:3f325dca6468cc84ea2e53db32e7002d0304c54ac071cfcaf08edb5e24894447
+    evidenceSnapshot:
+      source: https://api.github.com/advisories/GHSA-gq66-9cw5-j5jm
+      finalUrl: https://api.github.com/advisories/GHSA-gq66-9cw5-j5jm
+      contentType: application/json; charset=utf-8
+      sha256: sha256:6318ce7a0f49a4e63a6fbf2ca128190f6a36a18138547b000fd5d2948bb0058c
+      size: 4111
+      acquiredAt: '2026-11-09T07:36:59Z'
+      file: third_party/components/n8n/evidence/2.29.7/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 60109bba8cae51bdb60615a41552cebf397b7438
+      sourcePath: LICENSE.md
+      sha256: sha256:d2f621f59aa4c10eab79b6333e59d9d3d5b53307dcfd16dbd75e40e679e84965
+      file: third_party/components/n8n/evidence/2.29.7/upstream-license.snapshot
+      recordedAt: '2026-08-18T12:30:36Z'
+    runtimeClosure: third_party/runtime-closures/n8n/2.29.7.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/n8n-io/n8n/security/advisories/GHSA-x5vx-c2c8-m3w9
+    reproductionTest: tests/component-compatibility/n8n/agent_tool_authorization.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/n8n/2.29.7.json
+      resultLogSha256: sha256:25623dfe9c0179ec0a2561a675333ac28b9fdcfb5e586f526be5714df6e7056b
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 2.35.3
+    source: https://github.com/n8n-io/n8n/releases/tag/n8n%402.35.3
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 2.29.8
+    sourceRef: n8n@2.29.8
+    image: docker.n8n.io/n8nio/n8n:2.29.8
+    sourceCommit: 7786117e976664b67288f13d6cfcd1fcf1b1289b
+    digest: sha256:49a4ba6f2a7cf340a46f2b33c38254ebfde20449ceb657d1e42aad7203151d74
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:38:26Z'
+      resultLog: docs/component-notes/compatibility/n8n/2.29.8.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/n8n/checkouts/2.29.8
+      treeSha256: sha256:43bb7cd46ef92a5861266146c37146d7cc1ff8df6f4b6fd22a3945f156936334
+    evidenceSnapshot:
+      source: https://github.com/n8n-io/n8n/releases/tag/n8n%402.29.8
+      finalUrl: https://github.com/n8n-io/n8n/releases/tag/n8n%402.29.8
+      contentType: text/html; charset=utf-8
+      sha256: sha256:373ebc077c6706e9d5a2d59b690d15452fd993931981cbd6977eb8e51f2db2d9
+      size: 205496
+      acquiredAt: '2026-08-18T12:30:44Z'
+      file: third_party/components/n8n/evidence/2.29.8/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 7786117e976664b67288f13d6cfcd1fcf1b1289b
+      sourcePath: LICENSE.md
+      sha256: sha256:d2f621f59aa4c10eab79b6333e59d9d3d5b53307dcfd16dbd75e40e679e84965
+      file: third_party/components/n8n/evidence/2.29.8/upstream-license.snapshot
+      recordedAt: '2026-08-18T12:30:36Z'
+    fixesBugRefs:
+    - CVE-2026-65015
+    - GHSA-x5vx-c2c8-m3w9
+    fixEvidence: https://github.com/n8n-io/n8n/releases/tag/n8n%402.29.8
+    fixRefs:
+    - https://github.com/n8n-io/n8n/security/advisories/GHSA-x5vx-c2c8-m3w9
+    - https://github.com/n8n-io/n8n/commit/5e32b80df816334007d233da64bb6020e623d220
+    fixCommit: 5e32b80df816334007d233da64bb6020e623d220
+    runtimeClosure: third_party/runtime-closures/n8n/2.29.8.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/n8n/agent_tool_authorization.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/n8n/2.29.8.json
+      resultLogSha256: sha256:d10a90740a6252c2adea5405d3b37751331910a78bd0b67de5c42c211edc4010
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions:
+  - version: 2.37.6
+    sourceRef: n8n@2.37.6
+    bugRefs:
+    - CVE-2026-86075
+    fixedIn:
+    - 2.37.7
+    evidence: https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+    image: docker.n8n.io/n8nio/n8n:2.37.6
+    sourceCommit: 455dae49f98093929d770285524dce0726e47f14
+    digest: sha256:97ce2e6bd5d7e4ff7c38620dde28f9465d8af3970463dd65f2546b56f1a3df25
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T10:59:08Z'
+      resultLog: docs/component-notes/compatibility/n8n/2.37.6.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/n8n/checkouts/2.37.6
+      treeSha256: sha256:0df9da6dbd1b98c69ae84888b1e7229d06faad60cacd3c9df6d9eed6e3312fe9
+    evidenceSnapshot:
+      source: https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+      finalUrl: https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+      contentType: text/html; charset=utf-8
+      sha256: sha256:952149d75e44a3e93ab96e64da553540acae254fa39e85f74a7986c15e41c760
+      size: 148498
+      acquiredAt: '2026-11-17T10:54:58Z'
+      file: third_party/components/n8n/evidence/2.37.6/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 455dae49f98093929d770285524dce0726e47f14
+      sourcePath: LICENSE.md
+      sha256: sha256:d2f621f59aa4c10eab79b6333e59d9d3d5b53307dcfd16dbd75e40e679e84965
+      file: third_party/components/n8n/evidence/2.37.6/upstream-license.snapshot
+      recordedAt: '2026-11-17T10:55:00Z'
+    runtimeClosure: third_party/runtime-closures/n8n/2.37.6.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+    reproductionTest: tests/component-compatibility/n8n/oauth_dcr_field_caps.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/n8n/2.37.6.json
+      resultLogSha256: sha256:fe61a2fb01b6ecd73b91ecbc93575612a55d0230bfecb5b6a94995308831c421
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latestVerifiedCompatible:
+    version: 2.37.7
+    sourceRef: n8n@2.37.7
+    bugRefs: []
+    fixedIn: []
+    evidence: https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+    image: docker.n8n.io/n8nio/n8n:2.37.7
+    fixesBugRefs:
+    - CVE-2026-86075
+    fixEvidence: https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+    fixRefs:
+    - https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+    - https://github.com/n8n-io/n8n/releases/tag/n8n@2.37.7
+    fixCommit: 2a4ca7868dc75edca4c575d6507021e1e6b0ec90
+    sourceCommit: 2a4ca7868dc75edca4c575d6507021e1e6b0ec90
+    digest: sha256:4fed2bb0f79c98a6c677b106cf91923c8b5898f0ce81d56061159f31db5b6da8
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T10:59:34Z'
+      resultLog: docs/component-notes/compatibility/n8n/2.37.7.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/n8n/checkouts/2.37.7
+      treeSha256: sha256:8258808aa718de0609d509aac53a234a2c8b08ff10e0f9a9a9ee929ffcbb8ee2
+    evidenceSnapshot:
+      source: https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+      finalUrl: https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+      contentType: text/html; charset=utf-8
+      sha256: sha256:79bda2037383e499a8c8673705f93ed8a3a6fb45010f9276161995230b296a37
+      size: 148492
+      acquiredAt: '2026-11-17T10:55:00Z'
+      file: third_party/components/n8n/evidence/2.37.7/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 2a4ca7868dc75edca4c575d6507021e1e6b0ec90
+      sourcePath: LICENSE.md
+      sha256: sha256:d2f621f59aa4c10eab79b6333e59d9d3d5b53307dcfd16dbd75e40e679e84965
+      file: third_party/components/n8n/evidence/2.37.7/upstream-license.snapshot
+      recordedAt: '2026-11-17T10:55:00Z'
+    runtimeClosure: third_party/runtime-closures/n8n/2.37.7.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+    reproductionTest: tests/component-compatibility/n8n/oauth_dcr_field_caps.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/n8n/2.37.7.json
+      resultLogSha256: sha256:bb8bdb0ae026897e521a92ead44ca9a623db0465d16152bef33eaa35aa8eccb7
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values

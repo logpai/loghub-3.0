@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="122" height="30" viewBox="0 -2 122 30" role="img" aria-label="7.8M log lines">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #0c302d; stroke: #18554c; }
+      g { stroke: #67e7c1; }
+      text { fill: #67e7c1; }
+    }
+  </style>
+  <rect x=".5" y=".5" width="121" height="25" rx="7" fill="#ddf8f0" stroke="#b4eddd"/>
+  <g transform="translate(9 5)" stroke="#006a57" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+    <path d="M5.8 3.5H14M5.8 8H11.6M5.8 12.5H14M2 3.5H2.4M2 8H2.4M2 12.5H2.4"/>
+  </g>
+  <text x="70.5" y="17.3" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="12.5" font-weight="700" fill="#006a57">7.8M log lines</text>
+</svg>

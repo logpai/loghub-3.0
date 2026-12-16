@@ -1,0 +1,92 @@
+apiVersion: oa.atrium/v1
+kind: PackageRuntimeBuildManifest
+spec:
+  builds:
+  - component: langgraph
+    version: 2.1.1
+    context: third_party/runtime-builds/langgraph/2.1.1
+    image: localhost:5001/oa/langgraph-checkpoint:2.1.1
+    platform: linux/amd64
+    distribution: langgraph-checkpoint
+    distributionVersion: 2.1.1
+    importModule: langgraph.checkpoint
+  - component: langgraph
+    version: 3.0.0
+    context: third_party/runtime-builds/langgraph/3.0.0
+    image: localhost:5001/oa/langgraph-checkpoint:3.0.0
+    platform: linux/amd64
+    distribution: langgraph-checkpoint
+    distributionVersion: 3.0.0
+    importModule: langgraph.checkpoint
+  - component: praisonai
+    version: v4.6.33
+    context: third_party/runtime-builds/praisonai/v4.6.33
+    image: localhost:5001/oa/praisonai:4.6.33
+    platform: linux/amd64
+    distribution: praisonai
+    distributionVersion: 4.6.33
+    importModule: praisonai
+  - component: praisonai
+    version: v4.6.40
+    context: third_party/runtime-builds/praisonai/v4.6.40
+    image: localhost:5001/oa/praisonai:4.6.40
+    platform: linux/amd64
+    distribution: praisonai
+    distributionVersion: 4.6.40
+    importModule: praisonai
+  - component: langroid
+    version: 0.62.0
+    context: third_party/runtime-builds/langroid/0.62.0
+    image: localhost:5001/oa/langroid:0.62.0
+    platform: linux/amd64
+    distribution: langroid
+    distributionVersion: 0.62.0
+    importModule: langroid
+  - component: langroid
+    version: 0.63.0
+    context: third_party/runtime-builds/langroid/0.63.0
+    image: localhost:5001/oa/langroid:0.63.0
+    platform: linux/amd64
+    distribution: langroid
+    distributionVersion: 0.63.0
+    importModule: langroid
+  - component: langroid
+    version: 0.64.0
+    context: third_party/runtime-builds/langroid/0.64.0
+    image: localhost:5001/oa/langroid:0.64.0
+    platform: linux/amd64
+    distribution: langroid
+    distributionVersion: 0.64.0
+    importModule: langroid
+  - component: autogen-studio
+    version: 0.4.2.1
+    context: third_party/runtime-builds/autogen-studio/0.4.2.1
+    image: localhost:5001/oa/autogen-studio:0.4.2.1
+    platform: linux/amd64
+    distribution: autogenstudio
+    distributionVersion: 0.4.2.1
+    importModule: autogenstudio
+  - component: autogen-studio
+    version: 0.4.2.2
+    context: third_party/runtime-builds/autogen-studio/0.4.2.2
+    image: localhost:5001/oa/autogen-studio:0.4.2.2
+    platform: linux/amd64
+    distribution: autogenstudio
+    distributionVersion: 0.4.2.2
+    importModule: autogenstudio
+  - component: praisonai
+    version: 4.6.57
+    context: third_party/runtime-builds/praisonai/4.6.57
+    image: localhost:5001/oa/praisonai:4.6.57
+    platform: linux/amd64
+    distribution: praisonai
+    distributionVersion: 4.6.57
+    importModule: praisonai
+  - component: praisonai
+    version: 4.6.58
+    context: third_party/runtime-builds/praisonai/4.6.58
+    image: localhost:5001/oa/praisonai:4.6.58
+    platform: linux/amd64
+    distribution: praisonai
+    distributionVersion: 4.6.58
+    importModule: praisonai

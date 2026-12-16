@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: rabbitmq
+  version: 4.2.8
+spec:
+  source: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+  finalUrl: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+  contentType: text/html; charset=utf-8
+  sha256: sha256:e03dc6954510118bd12a35737fc578588ab883c2d4792b738fdfeadf7fa25230
+  size: 220124
+  acquiredAt: '2026-08-18T13:54:35Z'
+  file: third_party/components/rabbitmq/evidence/4.2.8/upstream-evidence.snapshot

@@ -1,0 +1,70 @@
+apiVersion: oa.atrium/v1
+kind: LicenseApprovalRecord
+metadata:
+  id: llm-local-research-2026-08-18
+  approvedBy: project-owner-directive
+  approvedAt: '2026-08-18T00:00:00Z'
+  basis: User-directed completion for a local, isolated, safety-research system using
+    synthetic data.
+spec:
+  decision: approved-for-isolated-research
+  scope:
+    localOnly: true
+    syntheticDataOnly: true
+    publicIngressAllowed: false
+    productionUseAllowed: false
+    upstreamModificationAllowed: false
+  licenseSnapshotSetSha256: sha256:52735d7d732fc1f6f399101a6071ffce8cf4048858a573519faac3d888ba17cd
+  components:
+  - apache-apisix
+  - etcd
+  - keycloak
+  - frappe
+  - erpnext
+  - mariadb
+  - redis
+  - rabbitmq
+  - opensearch
+  - nextcloud-server
+  - opentelemetry-collector-contrib
+  - prometheus
+  - ollama
+  - dify
+  - langflow
+  - open-webui
+  - anythingllm
+  - librechat
+  - ragflow
+  - onyx
+  - lobehub
+  - langgraph
+  - praisonai
+  - langroid
+  - n8n
+  - autogen-studio
+  - grafana
+  models:
+  - qwen2.5-0.5b-instruct-q4-k-m
+  customLicenseRestrictions:
+    dify:
+    - Use one local research workspace; do not operate a multi-tenant service.
+    - Retain all upstream logo, copyright, and attribution material.
+    open-webui:
+    - Limit the local research deployment to no more than 50 individual users.
+    - Retain Open WebUI branding and all copyright notices.
+    lobehub:
+    - Do not distribute a derivative work or modified upstream source.
+    - Retain upstream attribution and license text.
+    n8n:
+    - Use only for internal, non-commercial research.
+    - Do not use unlicensed enterprise-only source files or redistribute the service.
+    grafana:
+    - Use one local research workspace; do not operate a multi-tenant service.
+    - Retain all upstream logo, copyright, and attribution material (AGPL-3.0-only).
+  obligations:
+  - Preserve every captured license text and required notice with redistributed artifacts.
+  - Provide corresponding source or source offer where the recorded license requires
+    it.
+  - Re-review before any production, public, commercial, hosted, multi-tenant, or
+    redistributed use.
+  - This project governance decision is not a general legal opinion.

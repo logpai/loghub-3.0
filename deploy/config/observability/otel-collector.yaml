@@ -1,0 +1,56 @@
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+  fluentforward:
+    endpoint: 0.0.0.0:8006
+
+processors:
+  batch:
+    timeout: 1s
+  # Telemetry backpressure drill (GH-46973 scenario, otel-fluent-forward-ack):
+  # the logs pipeline carries no platform traffic (platform services emit
+  # traces only, and its only exporter is debug), so the drill pins the hard
+  # limit below the collector's own RSS to make the pipeline refuse data
+  # deterministically and expose the forward-protocol ACK behavior under
+  # refusal. The metrics and traces pipelines are unaffected.
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 8
+
+exporters:
+  debug:
+    verbosity: detailed
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    namespace: oa
+
+service:
+  telemetry:
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 0.0.0.0
+                port: 8888
+  extensions: [health_check]
+  pipelines:
+    logs:
+      receivers: [otlp, fluentforward]
+      processors: [memory_limiter, batch]
+      exporters: [debug]
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [prometheus]
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug]

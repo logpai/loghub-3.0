@@ -1,0 +1,25 @@
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+receivers:
+  fluentforward:
+    endpoint: 0.0.0.0:8006
+
+exporters:
+  otlp:
+    endpoint: 127.0.0.1:4317
+    tls:
+      insecure: true
+    retry_on_failure:
+      enabled: false
+    sending_queue:
+      enabled: false
+    timeout: 1s
+
+service:
+  extensions: [health_check]
+  pipelines:
+    logs:
+      receivers: [fluentforward]
+      exporters: [otlp]

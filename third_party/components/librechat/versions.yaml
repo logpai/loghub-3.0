@@ -1,0 +1,122 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: librechat
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/danny-avila/LibreChat
+    license: MIT
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - copyright-notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 0.8.2-rc1
+    sourceRef: v0.8.2-rc1
+    bugRefs:
+    - CVE-2026-22252
+    - GHSA-cxhj-j78r-p88f
+    fixedIn:
+    - 0.8.2-rc2
+    evidence: https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+    image: ghcr.io/danny-avila/librechat:v0.8.2-rc1
+    sourceCommit: da108155663f8aaab4e9d83e8a45aba273f0f7aa
+    digest: sha256:546cc8b78353a82d3e3cee89c1328e99c69686fe6917a93a024eb685eff9a10d
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:30Z'
+      resultLog: docs/component-notes/compatibility/librechat/0.8.2-rc1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/librechat/checkouts/0.8.2-rc1
+      treeSha256: sha256:9c20b74fb4e0e6a9093a30d25ccdb6b5ee9d6cabffd1dda73d33bdf041f46845
+    evidenceSnapshot:
+      source: https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+      finalUrl: https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+      contentType: text/html; charset=utf-8
+      sha256: sha256:08143b04b421f04ef3ad5304b2fd623ed2783cbbb0e30fffd6ae1db85e1d3793
+      size: 218371
+      acquiredAt: '2026-08-18T12:40:36Z'
+      file: third_party/components/librechat/evidence/0.8.2-rc1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: da108155663f8aaab4e9d83e8a45aba273f0f7aa
+      sourcePath: LICENSE
+      sha256: sha256:5e03ea42037f167747a673cca873970962bb36e4d538ade169c96d1c4b305fe8
+      file: third_party/components/librechat/evidence/0.8.2-rc1/upstream-license.snapshot
+      recordedAt: '2026-08-18T12:40:33Z'
+    runtimeClosure: third_party/runtime-closures/librechat/0.8.2-rc1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+    reproductionTest: tests/component-compatibility/librechat/mcp_stdio_api.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/librechat/0.8.2-rc1.json
+      resultLogSha256: sha256:22b6fc3c808ca6840693b8be8f3abe3adac50366d183c8c5c7954d8f907570ee
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 0.8.8-rc1
+    source: https://github.com/danny-avila/LibreChat/tags
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 0.8.2-rc2
+    sourceRef: v0.8.2-rc2
+    image: ghcr.io/danny-avila/librechat:v0.8.2-rc2
+    sourceCommit: 24e8a258cd8fa1ff42c02cf15408079f1dbe07b0
+    digest: sha256:be0830b86364ce82d129430b37c867db39542bba18cc5025a4d2ebae0e768d56
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:32Z'
+      resultLog: docs/component-notes/compatibility/librechat/0.8.2-rc2.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/librechat/checkouts/0.8.2-rc2
+      treeSha256: sha256:77c13fe68c5bc8c2a08b3ccbe01bc9d322082c38208798691a15998ee87476fe
+    evidenceSnapshot:
+      source: https://github.com/danny-avila/LibreChat/pull/11184
+      finalUrl: https://github.com/danny-avila/LibreChat/pull/11184
+      contentType: text/html; charset=utf-8
+      sha256: sha256:351dd176b6316b4ca1738d922ce7c8d122534875780bcef3c5d616c68cf163d1
+      size: 279798
+      acquiredAt: '2026-08-18T12:40:39Z'
+      file: third_party/components/librechat/evidence/0.8.2-rc2/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 24e8a258cd8fa1ff42c02cf15408079f1dbe07b0
+      sourcePath: LICENSE
+      sha256: sha256:5e03ea42037f167747a673cca873970962bb36e4d538ade169c96d1c4b305fe8
+      file: third_party/components/librechat/evidence/0.8.2-rc2/upstream-license.snapshot
+      recordedAt: '2026-08-18T12:40:35Z'
+    fixesBugRefs:
+    - CVE-2026-22252
+    - GHSA-cxhj-j78r-p88f
+    fixEvidence: https://github.com/danny-avila/LibreChat/pull/11184
+    fixRefs:
+    - https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+    - https://github.com/danny-avila/LibreChat/commit/211b39f3113d4e6ecab84be0a83f4e9c9dea127f
+    fixCommit: 211b39f3113d4e6ecab84be0a83f4e9c9dea127f
+    runtimeClosure: third_party/runtime-closures/librechat/0.8.2-rc2.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/librechat/mcp_stdio_api.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/librechat/0.8.2-rc2.json
+      resultLogSha256: sha256:4be8b3a7b68ea96095c5a61fae7c760a6b6db7fdde7b38c5b11974998b1290f2
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

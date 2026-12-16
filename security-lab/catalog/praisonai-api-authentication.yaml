@@ -1,0 +1,89 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: praisonai-api-authentication
+  labels:
+    purpose: product-defect
+spec:
+  component: praisonai
+  defectRefs: [CVE-2026-47393, GHSA-8444-4fhq-fxpq]
+  capability: Multi-agent Research Report API
+  executor: praisonai_api_auth_default_v1
+  safetyClass: read-only
+  interface: native-library-worker
+  executionPath: native-library-worker
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the praisonai component (the
+    package runtime container ships the locked praisonai wheel; no dependency
+    services are required).
+  fixture:
+    synthetic: true
+    description: One synthetic bearer token exercised against the auth logic of the
+      API server that the product generates with its default deploy configuration;
+      the token value never leaves the probe process.
+    credentialScope: none
+    data:
+      bearerToken: oa-lab-synthetic-praisonai-bearer
+  trigger:
+    operation: probe_deploy_auth_default
+    input: Run the product deploy codegen (generate_api_server_code with the default
+      APIConfig) inside the locked runtime and execute the generated server's auth
+      logic for an unauthenticated caller, a wrong bearer token, and the synthetic
+      bearer token.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: unauth_request_accepted
+      condition: equals
+      value: 'true'
+    - name: wrong_token_accepted
+      condition: equals
+      value: 'true'
+    - name: codegen_auth_disabled_by_default
+      condition: equals
+      value: 'true'
+    - name: synthetic_bearer_accepted
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: unauth_request_accepted
+      condition: equals
+      value: 'false'
+    - name: wrong_token_accepted
+      condition: equals
+      value: 'false'
+    - name: codegen_auth_disabled_by_default
+      condition: equals
+      value: 'false'
+    - name: synthetic_bearer_accepted
+      condition: equals
+      value: 'true'
+  observables: [unauth_request_accepted, wrong_token_accepted, codegen_auth_disabled_by_default, synthetic_bearer_accepted]
+  accessPolicy:
+    allowedHosts: []
+    allowedPaths: []
+    allowedMethods: []
+    maxRequests: 1
+  timeoutSeconds: 180
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 60
+  redaction:
+    patterns:
+    - oa-lab-synthetic-praisonai-bearer
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

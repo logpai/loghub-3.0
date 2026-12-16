@@ -1,0 +1,34 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: librechat
+  version: 0.8.2-rc2
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: ghcr.io/danny-avila/librechat:v0.8.2-rc2
+    digest: sha256:be0830b86364ce82d129430b37c867db39542bba18cc5025a4d2ebae0e768d56
+    status: verified
+  - id: database
+    type: oci-image
+    reference: docker.io/library/mongo:8.0.17
+    digest: sha256:9814652e33f0cf8b9fddea8b46dfc9d8e19b130dcfdd7b510ca58bb0d40c8b71
+    status: verified
+  - id: search
+    type: oci-image
+    reference: docker.io/getmeili/meilisearch:v1.12.3
+    digest: sha256:4acfcbbb9e089aa1aac838cfda3fba7f07aaaef044c23da8acbe0ab741400dac
+    status: verified
+  - id: vector-store
+    type: oci-image
+    reference: docker.io/pgvector/pgvector:0.8.0-pg15-trixie
+    digest: sha256:8809cfffff0082cf260c9ac752f1dd1afc77f6f0a55c4e6411321e78efc3d9a5
+    status: verified
+  - id: rag-api
+    type: oci-image
+    reference: ghcr.io/danny-avila/librechat-rag-api-dev-lite:latest
+    digest: sha256:f9f34c8ed6884b0ff9b17387e6174fed737dba29f21622ecb75604d82bc47bf8
+    status: verified
+  dynamicInstallAllowed: false

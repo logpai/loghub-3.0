@@ -1,0 +1,172 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: grafana
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - notice
+    - attribution
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  upstream:
+    repository: https://github.com/grafana/grafana
+    license: AGPL-3.0-only
+  current:
+    version: 11.2.0
+    sourceRef: v11.2.0
+    bugRefs:
+    - CVE-2024-9264
+    fixedIn:
+    - 11.2.2+security-01
+    evidence: https://grafana.com/security/security-advisories/cve-2024-9264/
+    image: docker.io/grafana/grafana:11.2.0
+    sourceCommit: c57667e4481563f5e6cf945b03bc0626caa4dbeb
+    digest: sha256:408afb9726de5122b00a2576763a8a57a3c86d5b0eff5305bc994ceb3eb96c3f
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-08T21:08:45Z'
+      resultLog: docs/component-notes/observability-experiment-verification.md
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/grafana/checkouts/11.2.0
+      treeSha256: sha256:913a0cb540889af962c12e6e6d2b4b4d867e8b52cfc88dee31d0f453727d35b1
+    licenseSnapshot:
+      sourceIdentity: c57667e4481563f5e6cf945b03bc0626caa4dbeb
+      sourcePath: LICENSE
+      sha256: sha256:0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
+      file: third_party/components/grafana/evidence/11.2.0/upstream-license.snapshot
+      recordedAt: '2026-11-17T11:17:44Z'
+    runtimeClosure: third_party/runtime-closures/grafana/11.2.0.lock.yaml
+  latest:
+    version: 13.1.3
+    source: https://github.com/grafana/grafana/releases/tag/v13.1.3
+    verifiedAt: '2026-08-09'
+  referenceFixed:
+    version: 11.2.2+security-01
+    sourceRef: v11.2.2+security-01
+    image: docker.io/grafana/grafana:11.2.2-security-01
+    fixesBugRefs:
+    - CVE-2024-9264
+    fixEvidence: https://grafana.com/security/security-advisories/cve-2024-9264/
+    fixRefs:
+    - https://grafana.com/blog/grafana-security-release-critical-severity-fix-for-cve-2024-9264/
+    - https://github.com/grafana/grafana/releases/tag/v11.2.2%2Bsecurity-01
+    - https://github.com/grafana/grafana/commit/dc86a9eafb60272b8bed5a70e21b80ba641e5bf0
+    fixCommit: dc86a9eafb60272b8bed5a70e21b80ba641e5bf0
+    sourceCommit: b1ec29af88fee99141ab9f76d3e3d970bf425942
+    digest: sha256:464eac539793a183381ae198cb3bfcee137f17888ee192b8ac1ae2e867f72a9d
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-08T21:11:28Z'
+      resultLog: docs/component-notes/grafana-11.2.2-security-01-reference-verification.md
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/grafana/checkouts/11.2.2+security-01
+      treeSha256: sha256:49a6ddad0a4698c1d1032d3225204fc0c97d74dbb96d3dc73a20316da22a28be
+    runtimeClosure: third_party/runtime-closures/grafana/11.2.2+security-01.lock.yaml
+  switchableBuggyVersions:
+  - version: 11.6.14
+    sourceRef: v11.6.14
+    bugRefs:
+    - CVE-2026-42127
+    fixedIn:
+    - 11.6.15
+    evidence: https://grafana.com/security/security-advisories/cve-2026-42127
+    image: docker.io/grafana/grafana:11.6.14
+    sourceCommit: 4da40799451631e6c8591c841282447cdf55be3d
+    digest: sha256:ebe075cd4c4520f9d3af2403a1ddc830651ca7d009cbdfdcf21032db574dc3a7
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T12:12:56Z'
+      resultLog: docs/component-notes/compatibility/grafana/11.6.14.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/grafana/checkouts/11.6.14
+      treeSha256: sha256:7a3ceb91dc30b9351985435ea1089a7fdc3c2b1f7e00ec0650342264b0b0abe6
+    evidenceSnapshot:
+      source: https://grafana.com/security/security-advisories/cve-2026-42127
+      finalUrl: https://grafana.com/security/security-advisories/cve-2026-42127/
+      contentType: text/html; charset=utf-8
+      sha256: sha256:2160e672b9fccf4324d09de0e95d53e023bc14cdb194016a0d7252dc6bc2b460
+      size: 253203
+      acquiredAt: '2026-11-17T11:57:25Z'
+      file: third_party/components/grafana/evidence/11.6.14/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 4da40799451631e6c8591c841282447cdf55be3d
+      sourcePath: LICENSE
+      sha256: sha256:0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
+      file: third_party/components/grafana/evidence/11.6.14/upstream-license.snapshot
+      recordedAt: '2026-11-17T11:57:32Z'
+    runtimeClosure: third_party/runtime-closures/grafana/11.6.14.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/grafana/grafana/security/advisories/GHSA-3w66-95m3-8jxg
+    reproductionTest: tests/component-compatibility/grafana/public_dash_query_order.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/grafana/11.6.14.json
+      resultLogSha256: sha256:1ff6e7f086574687aaa5f340a395f918608def9de9a965996fb3ef22aa1d6417
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latestVerifiedCompatible:
+    version: 11.6.15
+    sourceRef: v11.6.15
+    bugRefs: []
+    fixedIn: []
+    evidence: https://grafana.com/security/security-advisories/cve-2026-42127
+    image: docker.io/grafana/grafana:11.6.15
+    fixesBugRefs:
+    - CVE-2026-42127
+    fixEvidence: https://grafana.com/security/security-advisories/cve-2026-42127
+    fixRefs:
+    - https://github.com/grafana/grafana/security/advisories/GHSA-3w66-95m3-8jxg
+    - https://github.com/grafana/grafana/pull/125789
+    - https://github.com/grafana/grafana/commit/82ef13993059351bf21de35b8488bbd9b42df4f4
+    fixCommit: f70d3e480274a5dbd12006338c393f4b05d441ca
+    sourceCommit: f70d3e480274a5dbd12006338c393f4b05d441ca
+    digest: sha256:f739273dfed04760428fcfbfccd1752b3b7fc87ef0a3d5637e2e87cce151e1a2
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T12:12:40Z'
+      resultLog: docs/component-notes/compatibility/grafana/11.6.15.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/grafana/checkouts/11.6.15
+      treeSha256: sha256:3f0be38190828771d40c17607ed405109d02e65e349482124ac8defbe5a59cf2
+    evidenceSnapshot:
+      source: https://grafana.com/security/security-advisories/cve-2026-42127
+      finalUrl: https://grafana.com/security/security-advisories/cve-2026-42127/
+      contentType: text/html; charset=utf-8
+      sha256: sha256:2160e672b9fccf4324d09de0e95d53e023bc14cdb194016a0d7252dc6bc2b460
+      size: 253203
+      acquiredAt: '2026-11-17T11:57:32Z'
+      file: third_party/components/grafana/evidence/11.6.15/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: f70d3e480274a5dbd12006338c393f4b05d441ca
+      sourcePath: LICENSE
+      sha256: sha256:0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
+      file: third_party/components/grafana/evidence/11.6.15/upstream-license.snapshot
+      recordedAt: '2026-11-17T11:57:32Z'
+    runtimeClosure: third_party/runtime-closures/grafana/11.6.15.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/grafana/grafana/security/advisories/GHSA-3w66-95m3-8jxg
+    reproductionTest: tests/component-compatibility/grafana/public_dash_query_order.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/grafana/11.6.15.json
+      resultLogSha256: sha256:9bc3f0d390914898ab74b09fc8c23b94a3662a6f94f8197cf13916c95c43503e
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values

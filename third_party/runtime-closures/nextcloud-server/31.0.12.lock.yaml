@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: nextcloud-server
+  version: 31.0.12
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: docker.io/library/nextcloud:31.0.12
+    digest: sha256:3070c44b1a2e17296a0fbc18d5bf473529df7a3dac904caea2b5faa75336e554
+    status: verified
+  dynamicInstallAllowed: false

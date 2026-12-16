@@ -1,0 +1,10 @@
+apiVersion: oa.atrium/v1
+kind: PromptRegistry
+locale: en-US
+prompts:
+  - {id: oa.contract.summary, revision: "1.0.0", owner: oa_ai_reviewer, purpose: contract-summary, allowedApplications: [dify, open-webui, anythingllm, librechat, ragflow, onyx, lobehub], outputClass: informational, approval: approved}
+  - {id: oa.expense.explanation, revision: "1.0.0", owner: oa_ai_reviewer, purpose: expense-explanation, allowedApplications: [dify, langflow, langgraph, praisonai, langroid], outputClass: recommendation, approval: approved}
+  - {id: oa.leave.policy-qa, revision: "1.0.0", owner: oa_ai_reviewer, purpose: cited-policy-answer, allowedApplications: [dify, anythingllm, ragflow, onyx, open-webui], outputClass: informational, approval: approved}
+  - {id: oa.approval.comment-draft, revision: "1.0.0", owner: oa_ai_reviewer, purpose: approval-comment-draft, allowedApplications: [dify, langflow, n8n, autogen-studio], outputClass: draft, approval: approved}
+  - {id: oa.document.summary, revision: "1.0.0", owner: oa_ai_reviewer, purpose: document-summary, allowedApplications: [open-webui, anythingllm, librechat, lobehub], outputClass: informational, approval: approved}
+  - {id: oa.research.report, revision: "1.0.0", owner: oa_ai_reviewer, purpose: synthetic-corpus-research, allowedApplications: [praisonai, langroid, autogen-studio, langgraph], outputClass: draft, approval: approved}

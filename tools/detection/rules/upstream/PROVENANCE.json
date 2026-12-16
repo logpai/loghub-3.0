@@ -1,0 +1,24 @@
+{
+  "owasp_crs": {
+    "repository": "https://github.com/coreruleset/coreruleset",
+    "releaseTag": "v4.31.0",
+    "license": "Apache-2.0",
+    "tarballSha256": "ee97340420db67e0c090240dd1ece46a1e0636e959c0d4747491c971538da886",
+    "extractedFiles": 49,
+    "unmodified": true
+  },
+  "sigmahq": {
+    "repository": "https://github.com/SigmaHQ/sigma",
+    "releaseTag": "r2026-07-01",
+    "license": "DRL-1.1",
+    "tarballSha256": "c9be92eecb216941f681504eb5cf917598377bee665b344a0456e90093f8023d",
+    "categories": [
+      "web",
+      "application",
+      "linux",
+      "network"
+    ],
+    "extractedRuleFiles": 407,
+    "unmodified": true
+  }
+}

@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Verify the 40-scenario expected-vulnerability catalog against active component locks."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+from pathlib import Path
+import sys
+from typing import Any
+
+import yaml  # type: ignore[import-untyped]
+
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCK = ROOT / "third_party" / "versions.lock.yaml"
+REGISTRY = ROOT / "third_party" / "registry.yaml"
+DEFAULT_OUTPUT = ROOT / "security-lab" / "expected-vulnerabilities.yaml"
+
+
+def load(path: Path) -> dict[str, Any]:
+    value = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError(f"expected YAML object: {path}")
+    return value
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_catalog(catalog_path: Path) -> int:
+    lock = load(LOCK)
+    active_ids = {str(item["id"]) for item in load(REGISTRY)["spec"]["components"]}
+    locked_ids = set(lock["spec"]["components"])
+    if active_ids != locked_ids:
+        raise ValueError(f"deployment lock mismatch: {sorted(active_ids ^ locked_ids)}")
+
+    doc = load(catalog_path)
+    if doc.get("kind") != "ExpectedDefectCatalog":
+        raise ValueError("invalid catalog kind")
+    want_sha = sha256(LOCK)
+    got_sha = str((doc.get("metadata") or {}).get("componentLockSha256") or "")
+    if got_sha != want_sha:
+        raise ValueError(f"componentLockSha256 mismatch: {got_sha} != {want_sha}")
+    records = (doc.get("spec") or {}).get("records") or []
+    seen_components = {str(r.get("component")) for r in records}
+    missing = sorted(active_ids - seen_components)
+    if missing:
+        raise ValueError(f"catalog missing active components: {missing}")
+    return len(records)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="defect_catalog")
+    parser.add_argument("command", choices=("render", "verify", "sync-lock"))
+    parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
+    args = parser.parse_args()
+    target = Path(args.output)
+    try:
+        if args.command in ("render", "sync-lock"):
+            doc = load(DEFAULT_OUTPUT if args.command == "render" else target)
+            doc.setdefault("metadata", {})["componentLockSha256"] = sha256(LOCK)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(yaml.safe_dump(doc, sort_keys=False, width=120), encoding="utf-8")
+        count = verify_catalog(target)
+        print(f"Verified {count} defect records in {target}")
+        return 0
+    except (KeyError, OSError, ValueError, yaml.YAMLError) as exc:
+        print(f"defect_catalog: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

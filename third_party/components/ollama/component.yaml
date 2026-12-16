@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: ollama
+  displayName: Ollama
+spec:
+  repository: https://github.com/ollama/ollama
+  license: MIT
+  category: traditional-supporting
+  ratioCount: true
+  compatibilityGroup: model-runtime
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - ollama
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/ollama/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

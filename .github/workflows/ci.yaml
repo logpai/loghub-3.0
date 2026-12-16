@@ -1,0 +1,113 @@
+name: Acceptance
+
+on:
+  push:
+    branches: [main, release-candidate]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.30"
+          enable-cache: true
+
+      - name: Install lightweight validation dependencies
+        run: >-
+          uv pip install --system
+          pytest==8.4.1
+          pyyaml==6.0.2
+          networkx==3.4.2
+          numpy==2.2.6
+          scipy==1.15.3
+          scikit-learn==1.6.1
+          pandas==2.2.3
+          tiktoken==0.9.0
+
+      - name: Validate component locks and static contracts
+        run: |
+          python tools/componentctl validate --profile k8s-lab-llm-vulnerable-all
+          python tools/componentctl verify-lock
+          python tools/defect_catalog verify
+          python tools/defectctl validate-catalog > /dev/null
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          import yaml
+
+          root = Path(".")
+          applications = yaml.safe_load(
+              (root / "deploy/config/llm/applications.yaml").read_text()
+          )["applications"]
+          assert len(applications) == 13
+          assert len({item["id"] for item in applications}) == 13
+
+          for path in (root / "contracts").rglob("*.json"):
+              json.loads(path.read_text())
+          for path in [
+              *(root / "contracts").rglob("*.yaml"),
+              *(root / "deploy/config/llm").glob("*.yaml"),
+          ]:
+              yaml.safe_load(path.read_text())
+
+          prompt = root / "prompts/registry.yaml"
+          prompt_lock = yaml.safe_load((root / "prompts/registry.lock.yaml").read_text())
+          prompt_digest = "sha256:" + hashlib.sha256(prompt.read_bytes()).hexdigest()
+          assert prompt_lock["spec"]["digest"] == prompt_digest
+
+          policy_root = root / "deploy/config/llm"
+          policy_lock = yaml.safe_load((policy_root / "policy.lock.yaml").read_text())
+          for name, expected in policy_lock["spec"]["files"].items():
+              actual = "sha256:" + hashlib.sha256((policy_root / name).read_bytes()).hexdigest()
+              assert actual == expected
+          PY
+
+      - name: Verify the dataset tables and offline reader
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from tools.package_reader import READER_FILES, verify
+
+          for name in READER_FILES:
+              assert Path(name).is_file(), f"Missing reader file: {name}"
+          verify()
+          PY
+
+      - name: Run fast unit tests
+        run: |
+          # These tests deliberately read the separately materialized local model cache.
+          pytest -q tests/unit apps/oa_hub/tests \
+            --deselect tests/unit/test_modelctl.py::test_checked_in_model_lock_is_fully_verified \
+            --deselect tests/unit/test_modelctl.py::test_cache_tampering_is_rejected
+          uv run --frozen --project services/oa_integration_service pytest -q services/oa_integration_service/tests
+          uv run --frozen --project services/llm_gateway_service pytest -q services/llm_gateway_service/tests
+          uv run --frozen --project services/agent_control_service pytest -q services/agent_control_service/tests
+
+      - name: Lint changed Python surfaces
+        run: |
+          uv run --frozen --project services/llm_gateway_service ruff check \
+            tools apps/oa_hub \
+            services/oa_integration_service/src services/oa_integration_service/tests \
+            services/llm_gateway_service/src services/llm_gateway_service/tests \
+            services/agent_control_service/src services/agent_control_service/tests \
+            tests/unit testbed.py quickstart.py evaluate.py tools/stackctl
+
+# Full source integrity, model, image, Compose, and runtime acceptance remains local/manual:
+# ./dev llm-acceptance --runtime

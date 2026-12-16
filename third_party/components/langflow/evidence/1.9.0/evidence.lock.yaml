@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: langflow
+  version: 1.9.0
+spec:
+  source: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+  finalUrl: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+  contentType: text/html; charset=utf-8
+  sha256: sha256:348193de8b3b79fc63c0d94f144ffe2d8c5f8ea580b0c92966ce5a29f6d23336
+  size: 341749
+  acquiredAt: '2026-08-18T13:33:10Z'
+  file: third_party/components/langflow/evidence/1.9.0/upstream-evidence.snapshot

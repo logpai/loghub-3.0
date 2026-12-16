@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: n8n
+  displayName: n8n
+spec:
+  repository: https://github.com/n8n-io/n8n
+  license: Sustainable-Use-License-1.0
+  category: llm-agent-application
+  ratioCount: true
+  compatibilityGroup: llm-automation
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - n8n
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/n8n/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

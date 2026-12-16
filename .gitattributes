@@ -1,0 +1,9 @@
+# Keep launchers, data tables and digest-pinned inputs identical on all hosts.
+* text=auto eol=lf
+*.gz binary
+*.whl binary
+*.png binary
+*.zip binary
+data/*.csv -text
+third_party/components/*/evidence/**/*.snapshot binary linguist-vendored
+tools/detection/rules/upstream/** -text linguist-vendored

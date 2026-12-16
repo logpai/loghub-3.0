@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: ExperimentProfile
+metadata: {name: vulnerable-single}
+spec:
+  profile: k8s-lab-vulnerable-single
+  selectionPolicy: single-vulnerable-reference-controls
+  requiresTarget: true
+  requiresFault: false
+  isolation:
+    projectPerRun: true
+    volumesPerRun: true
+    secretsPerRun: true
+    syntheticDataOnly: true
+    denyPublicIngress: true

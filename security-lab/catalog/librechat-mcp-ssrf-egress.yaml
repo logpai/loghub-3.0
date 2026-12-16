@@ -1,0 +1,85 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: librechat-mcp-ssrf-egress
+  labels:
+    purpose: product-defect
+spec:
+  component: librechat
+  defectRefs: [GitHub-11234]
+  capability: MCP Connector Security Lab
+  executor: librechat_mcp_ssrf_egress_v1
+  safetyClass: stateful
+  interface: native-application-api
+  executionPath: native-application
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the librechat component
+    (llm-app-librechat compose profile with its MongoDB service and the admin
+    YAML config that activates the MCP feature).
+  fixture:
+    synthetic: true
+    description: A synthetic registered user and an SSE-type MCP server config whose
+      URL is the probe container's own literal private address serving a lab-only
+      listener; the listener is not a real MCP server and no real internal service
+      is contacted.
+    credentialScope: none
+    data:
+      userPassword: oa-lab-synthetic-password-123
+      listenerPort: 18999
+  trigger:
+    operation: probe_mcp_ssrf_egress
+    input: Register and log in a synthetic user, then POST /api/mcp/servers with an
+      SSE-type config pointing at the probe container's own private address and
+      observe whether the product's creation-time inspection dials the internal
+      target or refuses the domain before connecting.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: internal_mcp_connection_observed
+      condition: equals
+      value: 'true'
+    - name: creation_refused
+      condition: equals
+      value: 'true'
+    - name: domain_check_rejected
+      condition: equals
+      value: 'false'
+  fixedExpectation:
+    observables:
+    - name: internal_mcp_connection_observed
+      condition: equals
+      value: 'false'
+    - name: creation_refused
+      condition: equals
+      value: 'true'
+    - name: domain_check_rejected
+      condition: equals
+      value: 'true'
+  observables: [internal_mcp_connection_observed, creation_refused, domain_check_rejected]
+  accessPolicy:
+    allowedHosts: [librechat]
+    allowedPaths: [/, /api/auth/register, /api/auth/login, /api/mcp/servers]
+    allowedMethods: [GET, POST]
+    maxRequests: 12
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns:
+    - oa-lab-synthetic-password-123
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

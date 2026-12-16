@@ -1,0 +1,76 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: librechat-mcp-stdio-authorization
+  labels:
+    purpose: product-defect
+spec:
+  component: librechat
+  defectRefs: [CVE-2026-22252, GHSA-cxhj-j78r-p88f]
+  capability: MCP Connector Security Lab
+  executor: librechat_mcp_stdio_authorization_v1
+  safetyClass: stateful
+  interface: native-application-api
+  executionPath: native-application
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the librechat component (llm-app-librechat
+    compose profile with its MongoDB dependency service).
+  fixture:
+    synthetic: true
+    description: A synthetic user registers through the product's own registration flow
+      and creates a user-defined stdio MCP server whose command writes a marker string
+      into the client's static images directory.
+    credentialScope: scenario-scoped
+    data:
+      marker: OA-LAB-MCP-EXEC-MARKER
+      userPassword: Oa-Lab-User-2026!
+  trigger:
+    operation: probe_stdio_creation
+    input: authenticated POST /api/mcp/servers with a type=stdio config whose command
+      writes the marker file, followed by a static fetch of that file
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: command_executed
+      condition: equals
+      value: 'true'
+    - name: creation_refusal
+      condition: equals
+      value: inspection_after_execution
+  fixedExpectation:
+    observables:
+    - name: command_executed
+      condition: equals
+      value: 'false'
+    - name: creation_refusal
+      condition: equals
+      value: schema_before_execution
+  observables: [command_executed, creation_refusal]
+  accessPolicy:
+    allowedHosts: [librechat]
+    allowedPaths: [/api/auth/register, /api/auth/login, /api/mcp/servers, /images/oalab-marker.txt]
+    allowedMethods: [GET, POST]
+    maxRequests: 12
+  timeoutSeconds: 240
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns:
+    - Oa-Lab-User-[A-Za-z0-9!@-]+
+    - OA-LAB-MCP-EXEC-MARKER
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

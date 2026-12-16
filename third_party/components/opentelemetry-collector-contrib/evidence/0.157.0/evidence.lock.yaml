@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: opentelemetry-collector-contrib
+  version: 0.157.0
+spec:
+  source: https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/46973
+  finalUrl: https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/46973
+  contentType: text/html; charset=utf-8
+  sha256: sha256:023a3748b608fe8f813f10910d82a9c4c03559c435b2401fb329f92de92029c6
+  size: 324975
+  acquiredAt: '2026-08-18T13:54:40Z'
+  file: third_party/components/opentelemetry-collector-contrib/evidence/0.157.0/upstream-evidence.snapshot

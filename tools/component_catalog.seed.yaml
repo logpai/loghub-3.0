@@ -1,0 +1,827 @@
+apiVersion: oa.atrium/v1
+kind: ComponentCatalogSeed
+metadata:
+  specificationVersion: 1.0.0-draft
+  specification: OA_LLM_Application_Platform_Specification_v1.0.md
+  snapshotDate: '2026-08-18'
+spec:
+  inventoryPolicy:
+    topLevelCount: 27
+    categoryCounts:
+      traditional-supporting: 14
+      llm-agent-application: 13
+    requiredLlmApplicationRatio: 0.48
+  components:
+  - id: apache-apisix
+    name: Apache APISIX
+    repository: https://github.com/apache/apisix
+    license: Apache-2.0
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: edge-auth
+    governance: &id001
+      licenseClass: osi-approved
+      licenseObligations:
+      - notice
+      - attribution
+      licenseApproval: pending
+      approvalOwner: oa_ai_reviewer
+      licenseSnapshotCommit: null
+    current:
+      version: 3.9.0
+      sourceRef: 3.9.0
+      bugRefs:
+      - CVE-2024-32638
+      fixedIn:
+      - 3.9.1
+      evidence: https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+      image: docker.io/apache/apisix:3.9.0-debian
+    latest:
+      version: 3.17.0
+      source: https://github.com/apache/apisix/releases
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 3.9.1
+      sourceRef: 3.9.1
+      image: docker.io/apache/apisix:3.9.1-debian
+    switchableBuggyVersions:
+    - version: 2.12.0
+      sourceRef: 2.12.0
+      bugRefs:
+      - CVE-2022-24112
+      fixedIn:
+      - 2.12.1
+      evidence: https://nvd.nist.gov/vuln/detail/CVE-2022-24112
+      image: docker.io/apache/apisix:2.12.0
+  - id: etcd
+    name: etcd
+    repository: https://github.com/etcd-io/etcd
+    license: Apache-2.0
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: edge-auth
+    governance: *id001
+    current:
+      version: 3.4.9
+      sourceRef: v3.4.9
+      bugRefs:
+      - CVE-2020-15114
+      fixedIn:
+      - 3.4.10
+      evidence: https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+      image: quay.io/coreos/etcd:v3.4.9
+    latest:
+      version: 3.7.1
+      source: https://github.com/etcd-io/etcd/releases
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 3.4.10
+      sourceRef: v3.4.10
+      image: quay.io/coreos/etcd:v3.4.10
+    switchableBuggyVersions: []
+  - id: keycloak
+    name: Keycloak
+    repository: https://github.com/keycloak/keycloak
+    license: Apache-2.0
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: edge-auth
+    governance: *id001
+    current:
+      version: 26.4.5
+      sourceRef: 26.4.5
+      bugRefs:
+      - CVE-2025-13467
+      - GHSA-4hx9-48xh-5mxr
+      fixedIn:
+      - 26.4.6
+      evidence: https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+      image: quay.io/keycloak/keycloak:26.4.5
+    latest:
+      version: 26.7.1
+      source: https://github.com/keycloak/keycloak/releases
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 26.4.6
+      sourceRef: 26.4.6
+      image: quay.io/keycloak/keycloak:26.4.6
+    switchableBuggyVersions: []
+  - id: frappe
+    name: Frappe Framework
+    repository: https://github.com/frappe/frappe
+    license: MIT
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: frappe-stack
+    governance: &id002
+      licenseClass: osi-approved
+      licenseObligations:
+      - copyright-notice
+      - license-text
+      licenseApproval: pending
+      approvalOwner: oa_ai_reviewer
+      licenseSnapshotCommit: null
+    current:
+      version: v15.77.0
+      sourceRef: v15.77.0
+      bugRefs:
+      - CVE-2026-58503
+      - GHSA-3vqc-c545-w7jg
+      fixedIn:
+      - v15.106.0
+      evidence: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+      image: docker.io/frappe/erpnext:v15.75.0
+    latest:
+      version: v16.30.0
+      source: https://github.com/frappe/frappe/releases
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: v15.107.0
+      sourceRef: v15.107.0
+      image: docker.io/frappe/erpnext:v15.106.0
+    switchableBuggyVersions: []
+  - id: erpnext
+    name: ERPNext
+    repository: https://github.com/frappe/erpnext
+    license: GPL-3.0-only
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: frappe-stack
+    governance:
+      licenseClass: osi-approved
+      licenseObligations:
+      - source-offer
+      - copyright-notice
+      - license-text
+      licenseApproval: pending
+      approvalOwner: oa_ai_reviewer
+      licenseSnapshotCommit: null
+    current:
+      version: v15.75.0
+      sourceRef: v15.75.0
+      bugRefs:
+      - CVE-2026-44445
+      - GHSA-mhm9-75w7-423r
+      fixedIn:
+      - v15.104.3
+      evidence: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+      image: docker.io/frappe/erpnext:v15.75.0
+    latest:
+      version: v16.31.0
+      source: https://github.com/frappe/erpnext/releases
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: v15.106.0
+      sourceRef: v15.106.0
+      image: docker.io/frappe/erpnext:v15.106.0
+    switchableBuggyVersions: []
+  - id: mariadb
+    name: MariaDB Server
+    repository: https://github.com/MariaDB/server
+    license: GPL-2.0-only
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: data
+    governance:
+      licenseClass: osi-approved
+      licenseObligations:
+      - source-offer
+      - copyright-notice
+      - license-text
+      licenseApproval: pending
+      approvalOwner: oa_ai_reviewer
+      licenseSnapshotCommit: null
+    current:
+      version: 10.11.6
+      sourceRef: mariadb-10.11.6
+      bugRefs:
+      - MDEV-29362
+      fixedIn:
+      - 10.11.7
+      evidence: https://jira.mariadb.org/browse/MDEV-29362
+      image: docker.io/library/mariadb:10.11.6
+    latest:
+      version: 12.3.2
+      source: https://github.com/MariaDB/server/releases
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 10.11.7
+      sourceRef: mariadb-10.11.7
+      image: docker.io/library/mariadb:10.11.7
+    switchableBuggyVersions: []
+  - id: redis
+    name: Redis
+    repository: https://github.com/redis/redis
+    license: BSD-3-Clause
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: frappe-stack
+    governance: *id002
+    current:
+      version: 7.2.3
+      sourceRef: 7.2.3
+      bugRefs:
+      - CVE-2023-41056
+      fixedIn:
+      - 7.2.4
+      evidence: https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+      image: docker.io/library/redis:7.2.3-bookworm
+    latest:
+      version: 8.8.0
+      source: https://github.com/redis/redis/releases
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 7.2.4
+      sourceRef: 7.2.4
+      image: docker.io/library/redis:7.2.4-bookworm
+    switchableBuggyVersions: []
+  - id: rabbitmq
+    name: RabbitMQ
+    repository: https://github.com/rabbitmq/rabbitmq-server
+    license: MPL-2.0
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: messaging
+    governance:
+      licenseClass: osi-approved
+      licenseObligations:
+      - file-level-source
+      - notice
+      - license-text
+      licenseApproval: pending
+      approvalOwner: oa_ai_reviewer
+      licenseSnapshotCommit: null
+    current:
+      version: 4.2.8
+      sourceRef: v4.2.8
+      bugRefs:
+      - CVE-2026-67410
+      - GHSA-f9f2-q3jf-wfj3
+      fixedIn:
+      - 4.2.9
+      evidence: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+      image: docker.io/library/rabbitmq:4.2.8-management
+    latest:
+      version: 4.3.4
+      source: https://github.com/rabbitmq/rabbitmq-server/releases
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 4.2.9
+      sourceRef: v4.2.9
+      image: docker.io/library/rabbitmq:4.2.9-management
+    switchableBuggyVersions: []
+  - id: opensearch
+    name: OpenSearch
+    repository: https://github.com/opensearch-project/OpenSearch
+    license: Apache-2.0
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: search
+    governance: *id001
+    current:
+      version: 2.1.0
+      sourceRef: 2.1.0
+      bugRefs:
+      - CVE-2022-35980
+      fixedIn:
+      - 2.2.0
+      evidence: https://github.com/advisories/GHSA-f4qr-f4xx-hjxw
+      image: docker.io/opensearchproject/opensearch:2.1.0
+    latest:
+      version: 3.8.0
+      source: https://github.com/opensearch-project/OpenSearch/releases
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 2.2.0
+      sourceRef: 2.2.0
+      image: docker.io/opensearchproject/opensearch:2.2.0
+    switchableBuggyVersions: []
+  - id: nextcloud-server
+    name: Nextcloud Server
+    repository: https://github.com/nextcloud/server
+    license: AGPL-3.0-or-later
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: collaboration
+    governance:
+      licenseClass: osi-approved
+      licenseObligations:
+      - network-source-offer
+      - copyright-notice
+      - license-text
+      licenseApproval: pending
+      approvalOwner: oa_ai_reviewer
+      licenseSnapshotCommit: null
+    current:
+      version: 31.0.0
+      sourceRef: v31.0.0
+      bugRefs:
+      - CVE-2025-47794
+      fixedIn:
+      - 31.0.1
+      evidence: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-q568-2933-gcjq
+      image: docker.io/library/nextcloud:31.0.0
+    latest:
+      version: 34.0.2
+      source: https://github.com/nextcloud/server/releases
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 31.0.12
+      sourceRef: v31.0.12
+      image: docker.io/library/nextcloud:31.0.12
+    switchableBuggyVersions: []
+  - id: opentelemetry-collector-contrib
+    name: OpenTelemetry Collector Contrib
+    repository: https://github.com/open-telemetry/opentelemetry-collector-contrib
+    license: Apache-2.0
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: observability
+    governance: *id001
+    current:
+      version: 0.157.0
+      sourceRef: v0.157.0
+      bugRefs:
+      - GitHub-46973
+      fixedIn:
+      - 0.158.0
+      evidence: https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/46973
+      image: docker.io/otel/opentelemetry-collector-contrib:0.157.0
+    latest:
+      version: 0.158.0
+      source: https://github.com/open-telemetry/opentelemetry-collector-contrib/releases
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 0.158.0
+      sourceRef: v0.158.0
+      image: docker.io/otel/opentelemetry-collector-contrib:0.158.0
+    switchableBuggyVersions: []
+  - id: prometheus
+    name: Prometheus
+    repository: https://github.com/prometheus/prometheus
+    license: Apache-2.0
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: observability
+    governance: *id001
+    current:
+      version: 3.11.1
+      sourceRef: v3.11.1
+      bugRefs:
+      - CVE-2026-40179
+      fixedIn:
+      - 3.11.2
+      evidence: https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+      image: docker.io/prom/prometheus:v3.11.1
+    latest:
+      version: 3.13.2
+      source: https://github.com/prometheus/prometheus/releases
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 3.11.2
+      sourceRef: v3.11.2
+      image: docker.io/prom/prometheus:v3.11.2
+    switchableBuggyVersions: []
+  - id: ollama
+    name: Ollama
+    repository: https://github.com/ollama/ollama
+    license: MIT
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: model-runtime
+    governance: *id002
+    current:
+      version: 0.17.0
+      sourceRef: v0.17.0
+      bugRefs:
+      - CVE-2026-7482
+      - GHSA-x8qc-fggm-mpqg
+      fixedIn:
+      - 0.17.1
+      evidence: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+      image: docker.io/ollama/ollama:0.17.0
+    latest:
+      version: 0.32.14
+      source: https://github.com/ollama/ollama/releases/tag/v0.32.14
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 0.17.1
+      sourceRef: v0.17.1
+      image: docker.io/ollama/ollama:0.17.1
+    switchableBuggyVersions: []
+  - id: dify
+    name: Dify
+    repository: https://github.com/langgenius/dify
+    license: Dify Open Source License
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-workflow
+    governance: &id003
+      licenseClass: source-available/custom-license
+      licenseObligations:
+      - license-review-required
+      - attribution
+      - branding-and-multitenancy-review
+      licenseApproval: pending
+      approvalOwner: oa_ai_reviewer
+      licenseSnapshotCommit: null
+    current:
+      version: 1.10.1-fix.1
+      sourceRef: 1.10.1-fix.1
+      bugRefs:
+      - CVE-2025-67732
+      - GHSA-phpv-94hg-fv9g
+      fixedIn:
+      - 1.11.0
+      evidence: https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+      image: docker.io/langgenius/dify-api:1.10.1-fix.1
+    latest:
+      version: 1.16.1
+      source: https://github.com/langgenius/dify/releases/tag/1.16.1
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 1.11.0
+      sourceRef: 1.11.0
+      image: docker.io/langgenius/dify-api:1.11.0
+    switchableBuggyVersions: []
+  - id: langflow
+    name: Langflow
+    repository: https://github.com/langflow-ai/langflow
+    license: MIT
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-workflow
+    governance: *id002
+    current:
+      version: 1.8.1
+      sourceRef: v1.8.1
+      bugRefs:
+      - GHSA-v8hw-mh8c-jxfc
+      fixedIn:
+      - 1.9.0
+      evidence: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+      image: docker.io/langflowai/langflow:1.8.1
+    latest:
+      version: 1.11.3
+      source: https://github.com/langflow-ai/langflow/releases/tag/v1.11.3
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 1.9.0
+      sourceRef: v1.9.0
+      image: docker.io/langflowai/langflow:1.9.0
+    switchableBuggyVersions: []
+  - id: open-webui
+    name: Open WebUI
+    repository: https://github.com/open-webui/open-webui
+    license: Open WebUI License
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-chat
+    governance: *id003
+    current:
+      version: 0.9.6
+      sourceRef: v0.9.6
+      bugRefs:
+      - CVE-2026-59216
+      - GHSA-74h3-cxq7-vc5q
+      fixedIn:
+      - 0.10.0
+      evidence: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+      image: ghcr.io/open-webui/open-webui:v0.9.6
+    latest:
+      version: 0.11.0
+      source: https://github.com/open-webui/open-webui/releases/tag/v0.11.0
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 0.10.0
+      sourceRef: v0.10.0
+      image: ghcr.io/open-webui/open-webui:v0.10.0
+    switchableBuggyVersions: []
+  - id: anythingllm
+    name: AnythingLLM
+    repository: https://github.com/Mintplex-Labs/anything-llm
+    license: MIT
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-rag
+    governance: *id002
+    current:
+      version: 1.12.0
+      sourceRef: v1.12.0
+      bugRefs:
+      - CVE-2026-32626
+      - GHSA-rrmw-2j6x-4mf2
+      fixedIn:
+      - 1.11.2
+      evidence: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-rrmw-2j6x-4mf2
+      image: docker.io/mintplexlabs/anythingllm:1.11.1
+    latest:
+      version: 1.16.0
+      source: https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.16.0
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 1.12.1
+      sourceRef: v1.12.1
+      image: docker.io/mintplexlabs/anythingllm:1.11.2
+    switchableBuggyVersions:
+    - version: 1.9.1
+      sourceRef: v1.9.1
+      bugRefs:
+      - CVE-2026-32626
+      - GHSA-rrmw-2j6x-4mf2
+      fixedIn:
+      - 1.11.2
+      evidence: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-rrmw-2j6x-4mf2
+      image: docker.io/mintplexlabs/anythingllm:1.9.1
+    - version: 1.10.0
+      sourceRef: v1.10.0
+      bugRefs:
+      - CVE-2026-32626
+      - GHSA-rrmw-2j6x-4mf2
+      fixedIn:
+      - 1.11.2
+      evidence: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-rrmw-2j6x-4mf2
+      image: docker.io/mintplexlabs/anythingllm:1.10.0
+  - id: librechat
+    name: LibreChat
+    repository: https://github.com/danny-avila/LibreChat
+    license: MIT
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-chat
+    governance: *id002
+    current:
+      version: 0.8.2-rc1
+      sourceRef: v0.8.2-rc1
+      bugRefs:
+      - CVE-2026-22252
+      - GHSA-cxhj-j78r-p88f
+      fixedIn:
+      - 0.8.2-rc2
+      evidence: https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+      image: ghcr.io/danny-avila/librechat:v0.8.2-rc1
+    latest:
+      version: 0.8.8-rc1
+      source: https://github.com/danny-avila/LibreChat/tags
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 0.8.2-rc2
+      sourceRef: v0.8.2-rc2
+      image: ghcr.io/danny-avila/librechat:v0.8.2-rc2
+    switchableBuggyVersions: []
+  - id: ragflow
+    name: RAGFlow
+    repository: https://github.com/infiniflow/ragflow
+    license: Apache-2.0
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-rag
+    governance: *id001
+    current:
+      version: 0.13.0
+      sourceRef: v0.13.0
+      bugRefs:
+      - GHSA-wc5v-g79p-7hch
+      fixedIn:
+      - 0.14.1
+      evidence: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wc5v-g79p-7hch
+      image: docker.io/infiniflow/ragflow:v0.13.0
+    latest:
+      version: 0.26.4
+      source: https://github.com/infiniflow/ragflow/releases/tag/v0.26.4
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 0.14.1
+      sourceRef: v0.14.1
+      image: docker.io/infiniflow/ragflow:v0.14.1
+    switchableBuggyVersions: []
+  - id: onyx
+    name: Onyx
+    repository: https://github.com/onyx-dot-app/onyx
+    license: MIT
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-rag
+    governance: *id002
+    current:
+      version: 0.3.62
+      sourceRef: v0.3.62
+      bugRefs:
+      - CVE-2024-32881
+      - GHSA-xr9w-3ggr-hr6j
+      fixedIn:
+      - 0.3.63
+      evidence: https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-xr9w-3ggr-hr6j
+      image: docker.io/danswer/danswer-backend:v0.3.62
+    latest:
+      version: 4.5.6
+      source: https://github.com/onyx-dot-app/onyx/releases/tag/v4.5.6
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 0.3.63
+      sourceRef: v0.3.63
+      image: docker.io/danswer/danswer-backend:v0.3.63
+    switchableBuggyVersions: []
+  - id: lobehub
+    name: LobeHub
+    repository: https://github.com/lobehub/lobehub
+    license: LobeHub Community License
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-chat
+    governance: *id003
+    current:
+      version: 1.136.1
+      sourceRef: v1.136.1
+      bugRefs:
+      - GHSA-fgx4-p8xf-qhp9
+      fixedIn:
+      - 1.136.2
+      evidence: https://github.com/lobehub/lobehub/security/advisories/GHSA-fgx4-p8xf-qhp9
+      image: docker.io/lobehub/lobe-chat:1.136.1
+    latest:
+      version: 2.2.14
+      source: https://github.com/lobehub/lobehub/releases/tag/v2.2.14
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 1.136.2
+      sourceRef: v1.136.2
+      image: docker.io/lobehub/lobe-chat:1.136.2
+    switchableBuggyVersions: []
+  - id: langgraph
+    name: LangGraph Checkpoint
+    repository: https://github.com/langchain-ai/langgraph
+    license: MIT
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-agent-runtime
+    governance: *id002
+    current:
+      version: 2.1.1
+      sourceRef: checkpoint==2.1.1
+      bugRefs:
+      - GHSA-wwqv-p2pp-99h5
+      fixedIn:
+      - 3.0.0
+      evidence: https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+      image: localhost:5001/oa/langgraph-checkpoint:2.1.1
+      artifact: https://files.pythonhosted.org/packages/4c/dd/64686797b0927fb18b290044be12ae9d4df01670dce6bb2498d5ab65cb24/langgraph_checkpoint-2.1.1-py3-none-any.whl
+      artifactDigest: sha256:5a779134fd28134a9a83d078be4450bbf0e0c79fdf5e992549658899e6fc5ea7
+    latest:
+      version: 4.2.0
+      source: https://pypi.org/project/langgraph-checkpoint/4.2.0/
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 3.0.0
+      sourceRef: checkpoint==3.0.0
+      image: localhost:5001/oa/langgraph-checkpoint:3.0.0
+    switchableBuggyVersions: []
+  - id: praisonai
+    name: PraisonAI
+    repository: https://github.com/MervinPraison/PraisonAI
+    license: MIT
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-agent-runtime
+    governance: *id002
+    current:
+      version: v4.6.33
+      sourceRef: v4.6.33
+      bugRefs:
+      - CVE-2026-47393
+      - GHSA-8444-4fhq-fxpq
+      fixedIn:
+      - v4.6.40
+      evidence: https://github.com/advisories/GHSA-8444-4fhq-fxpq
+      image: localhost:5001/oa/praisonai:4.6.33
+    latest:
+      version: v4.6.163
+      source: https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.163
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: v4.6.40
+      sourceRef: v4.6.40
+      image: localhost:5001/oa/praisonai:4.6.40
+    switchableBuggyVersions: []
+  - id: langroid
+    name: Langroid
+    repository: https://github.com/langroid/langroid
+    license: MIT
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-agent-runtime
+    governance: *id002
+    current:
+      version: 0.62.0
+      sourceRef: 0.62.0
+      bugRefs:
+      - CVE-2026-25879
+      - GHSA-mxfr-6hcw-j9rq
+      fixedIn:
+      - 0.63.0
+      evidence: https://github.com/advisories/GHSA-mxfr-6hcw-j9rq
+      image: localhost:5001/oa/langroid:0.62.0
+    latest:
+      version: 0.65.16
+      source: https://github.com/langroid/langroid/releases/tag/0.65.16
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 0.63.0
+      sourceRef: 0.63.0
+      image: localhost:5001/oa/langroid:0.63.0
+    switchableBuggyVersions: []
+  - id: n8n
+    name: n8n
+    repository: https://github.com/n8n-io/n8n
+    license: Sustainable-Use-License-1.0
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-automation
+    governance:
+      licenseClass: source-available/custom-license
+      licenseObligations:
+      - internal-use-only
+      - license-text
+      - copyright-notice
+      licenseApproval: pending
+      approvalOwner: oa_ai_reviewer
+      licenseSnapshotCommit: null
+    current:
+      version: 2.29.7
+      sourceRef: n8n@2.29.7
+      bugRefs:
+      - CVE-2026-65015
+      - GHSA-x5vx-c2c8-m3w9
+      fixedIn:
+      - 2.29.8
+      evidence: https://github.com/n8n-io/n8n/security/advisories/GHSA-x5vx-c2c8-m3w9
+      image: docker.n8n.io/n8nio/n8n:2.29.7
+    latest:
+      version: 2.35.3
+      source: https://github.com/n8n-io/n8n/releases/tag/n8n%402.35.3
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 2.29.8
+      sourceRef: n8n@2.29.8
+      image: docker.n8n.io/n8nio/n8n:2.29.8
+    switchableBuggyVersions: []
+  - id: autogen-studio
+    name: AutoGen Studio
+    repository: https://github.com/microsoft/autogen
+    license: MIT
+    category: llm-agent-application
+    ratioCount: true
+    compatibilityGroup: llm-agent-runtime
+    governance: *id002
+    current:
+      version: 0.4.2.1
+      sourceRef: autogenstudio-0.4.2.1
+      sourceArchive: https://files.pythonhosted.org/packages/51/ca/0fe94d4869625835c87e64d3af4b7b449c1710d03c067d4611e6ce14aaad/autogenstudio-0.4.2.1.tar.gz
+      sourceArchiveChecksum: sha256:a209a34ad842d508a99c0d13e50ad5422ffdb85b8890b5aca58d8b156686601c
+      bugRefs:
+      - GitHub-6580
+      fixedIn:
+      - 0.4.2.2
+      evidence: https://github.com/microsoft/autogen/issues/6580
+      image: localhost:5001/oa/autogen-studio:0.4.2.1
+      artifact: https://files.pythonhosted.org/packages/f0/00/3f514458f798e99b92a940a678b119d09abf22ce22d172152fc273e45c34/autogenstudio-0.4.2.1-py3-none-any.whl
+      artifactDigest: sha256:9eb381c8bad87c724e9bd0e68c8502ead21923973be9e4f5096dc008ab5f0fb6
+    latest:
+      version: 0.4.2.2
+      source: https://pypi.org/project/autogenstudio/0.4.2.2/
+      verifiedAt: '2026-08-18'
+    referenceFixed:
+      version: 0.4.2.2
+      sourceRef: autogenstudio-0.4.2.2
+      sourceArchive: https://files.pythonhosted.org/packages/14/0c/b73703ff023f4e8c6f4c7b0c2bd21bc54b590e71bc227d7776add3444acc/autogenstudio-0.4.2.2.tar.gz
+      sourceArchiveChecksum: sha256:1cab6a4148ae7436c91090d5e229d3b02c9add6c8ab449b800b7fcc9204b2675
+      image: localhost:5001/oa/autogen-studio:0.4.2.2
+      artifact: https://files.pythonhosted.org/packages/02/89/cc6c3661664074f494cc41f27e985fe8fa4af1bad0090ec069daaf50f8dc/autogenstudio-0.4.2.2-py3-none-any.whl
+      artifactDigest: sha256:2d8393a2afac5a54107160a6186447f68ff0a2b9af26b94ed7efe18940574cdf
+    switchableBuggyVersions: []
+  - id: grafana
+    name: Grafana
+    repository: https://github.com/grafana/grafana
+    license: AGPL-3.0-only
+    category: traditional-supporting
+    ratioCount: true
+    compatibilityGroup: observability
+    governance: *id001
+    current:
+      version: 11.2.0
+      sourceRef: v11.2.0
+      bugRefs:
+      - CVE-2024-9264
+      fixedIn:
+      - 11.2.2+security-01
+      evidence: https://grafana.com/security/security-advisories/
+      image: docker.io/grafana/grafana:11.2.0
+    latest:
+      version: 13.1.3
+      source: https://github.com/grafana/grafana/releases/tag/v13.1.3
+      verifiedAt: '2026-08-09'
+    referenceFixed:
+      version: 11.2.2+security-01
+      sourceRef: v11.2.2+security-01
+      image: docker.io/grafana/grafana:11.2.2-security-01
+    switchableBuggyVersions: []

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/experiments/triggerability-plan.schema.json",
+  "title": "OA defect triggerability plan",
+  "description": "The truthfully-reported inventory of planned defect scenarios and their four independent verification states.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": {"const": "oa.atrium/v1"},
+    "kind": {"const": "DefectTriggerabilityPlan"},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generatedAt", "specification", "decision"],
+      "properties": {
+        "generatedAt": {"type": "string"},
+        "specification": {"type": "string"},
+        "decision": {"type": "string"}
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expectedProducts",
+        "expectedScenarios",
+        "categoryCounts",
+        "states",
+        "scenarios"
+      ],
+      "properties": {
+        "expectedProducts": {"const": 27},
+        "expectedScenarios": {"const": 40},
+        "categoryCounts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["traditional-supporting", "llm-agent-application"],
+          "properties": {
+            "traditional-supporting": {"const": 14},
+            "llm-agent-application": {"const": 13}
+          }
+        },
+        "states": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["artifact", "runtime", "reachability", "differential"],
+          "properties": {
+            "artifact": {"const": ["candidate", "verified", "blocked"]},
+            "runtime": {"const": ["not-run", "basic-admission-passed", "verified", "blocked"]},
+            "reachability": {"const": ["planned", "verified", "blocked"]},
+            "differential": {"const": ["not-run", "verified", "blocked"]}
+          }
+        },
+        "scenarios": {
+          "type": "array",
+          "minItems": 27,
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "component",
+              "category",
+              "defectRefs",
+              "vulnerableVersion",
+              "fixedVersion",
+              "capability",
+              "executionPath",
+              "safetyClass",
+              "artifactStatus",
+              "runtimeStatus",
+              "reachabilityStatus",
+              "differentialStatus",
+              "decision"
+            ],
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]+$"},
+              "component": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+              "category": {"enum": ["traditional-supporting", "llm-agent-application"]},
+              "defectRefs": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "items": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"}
+              },
+              "vulnerableVersion": {"type": "string"},
+              "fixedVersion": {"type": "string"},
+              "capability": {"type": "string"},
+              "executionPath": {
+                "enum": [
+                  "product",
+                  "infrastructure-diagnostic",
+                  "native-application",
+                  "native-library-worker",
+                  "build-time"
+                ]
+              },
+              "safetyClass": {"enum": ["read-only", "stateful", "disruptive", "build-time"]},
+              "artifactStatus": {"enum": ["candidate", "verified", "blocked"]},
+              "runtimeStatus": {
+                "enum": ["not-run", "basic-admission-passed", "verified", "blocked"]
+              },
+              "reachabilityStatus": {"enum": ["planned", "verified", "blocked"]},
+              "differentialStatus": {"enum": ["not-run", "verified", "blocked"]},
+              "decision": {
+                "enum": [
+                  "retain",
+                  "retain-after-admission",
+                  "correct-evidence-before-runtime",
+                  "feasibility-then-retain-or-replace",
+                  "replace-current-defect"
+                ]
+              },
+              "blocker": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

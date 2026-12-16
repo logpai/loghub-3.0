@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: ragflow
+  version: 0.13.0
+spec:
+  source: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wc5v-g79p-7hch
+  finalUrl: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wc5v-g79p-7hch
+  contentType: text/html; charset=utf-8
+  sha256: sha256:fd164c4e741330b042f5c32674c3f5090c4d98e271e58acdc69deae965513572
+  size: 208723
+  acquiredAt: '2026-08-18T11:26:34Z'
+  file: third_party/components/ragflow/evidence/0.13.0/upstream-evidence.snapshot

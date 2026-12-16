@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: autogen-studio
+  displayName: AutoGen Studio
+spec:
+  repository: https://github.com/microsoft/autogen
+  license: MIT
+  category: llm-agent-application
+  ratioCount: true
+  compatibilityGroup: llm-agent-runtime
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - autogen-studio
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/autogen-studio/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

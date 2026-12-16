@@ -1,0 +1,19 @@
+{
+  "id": null,
+  "uid": "oa-platform-overview",
+  "title": "OA Platform Overview",
+  "tags": ["oa", "en-US"],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {"id": 1, "type": "stat", "title": "Integration Service Up", "datasource": {"type": "prometheus", "uid": "oa-prometheus"}, "targets": [{"expr": "up{job=\"oa-integration-service\"}", "refId": "A"}], "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0}},
+    {"id": 2, "type": "timeseries", "title": "HTTP Request Rate", "datasource": {"type": "prometheus", "uid": "oa-prometheus"}, "targets": [{"expr": "sum by (status) (rate(oa_http_requests_total[5m]))", "legendFormat": "{{status}}", "refId": "A"}], "gridPos": {"h": 8, "w": 9, "x": 6, "y": 0}},
+    {"id": 3, "type": "timeseries", "title": "Event Queue Messages", "datasource": {"type": "prometheus", "uid": "oa-prometheus"}, "targets": [{"expr": "rabbitmq_queue_messages{vhost=\"oa\"}", "legendFormat": "{{queue}}", "refId": "A"}], "gridPos": {"h": 8, "w": 9, "x": 15, "y": 0}},
+    {"id": 4, "type": "timeseries", "title": "Outbox Publish Outcomes", "datasource": {"type": "prometheus", "uid": "oa-prometheus"}, "targets": [{"expr": "sum by (result) (rate(oa_outbox_publish_total[5m]))", "legendFormat": "{{result}}", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}},
+    {"id": 5, "type": "timeseries", "title": "Search Consumer Outcomes", "datasource": {"type": "prometheus", "uid": "oa-prometheus"}, "targets": [{"expr": "sum by (result) (rate(oa_search_events_total[5m]))", "legendFormat": "{{result}}", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}},
+    {"id": 6, "type": "stat", "title": "Last Reconciliation Errors", "datasource": {"type": "prometheus", "uid": "oa-prometheus"}, "targets": [{"expr": "oa_reconciliation_last_errors", "refId": "A"}], "gridPos": {"h": 6, "w": 6, "x": 0, "y": 16}},
+    {"id": 7, "type": "timeseries", "title": "Attachment Upload Outcomes", "datasource": {"type": "prometheus", "uid": "oa-prometheus"}, "targets": [{"expr": "sum by (result) (rate(oa_attachment_uploads_total[5m]))", "legendFormat": "{{result}}", "refId": "A"}], "gridPos": {"h": 6, "w": 18, "x": 6, "y": 16}}
+  ]
+}

@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: redis
+  version: 6.2.6
+spec:
+  source: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+  finalUrl: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+  contentType: text/html; charset=utf-8
+  sha256: sha256:82d1afc031041bfdad665f65794984228f17f7282bf3c8985ee2acbd86cbe112
+  size: 144706
+  acquiredAt: '2026-11-16T18:30:03Z'
+  file: third_party/components/redis/evidence/6.2.6/upstream-evidence.snapshot

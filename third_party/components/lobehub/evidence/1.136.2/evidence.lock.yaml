@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: lobehub
+  version: 1.136.2
+spec:
+  source: https://github.com/lobehub/lobehub/commit/8d59583dca16f218b99213d641733d8ba77f182c
+  finalUrl: https://github.com/lobehub/lobehub/commit/8d59583dca16f218b99213d641733d8ba77f182c
+  contentType: text/html; charset=utf-8
+  sha256: sha256:c60e4e6c60f2a8943362dc55c36b7401dce1509a7f79caf1e060715157b128d9
+  size: 298187
+  acquiredAt: '2026-08-18T12:40:50Z'
+  file: third_party/components/lobehub/evidence/1.136.2/upstream-evidence.snapshot

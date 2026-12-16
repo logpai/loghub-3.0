@@ -1,0 +1,121 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: etcd
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/etcd-io/etcd
+    license: Apache-2.0
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - notice
+    - attribution
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 3.4.9
+    sourceRef: v3.4.9
+    bugRefs:
+    - CVE-2020-15114
+    fixedIn:
+    - 3.4.10
+    evidence: https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+    image: quay.io/coreos/etcd:v3.4.9
+    sourceCommit: 54ba9589114fc3fa5cc36c313550b3c0c0938c91
+    digest: sha256:6dde1430abf883cde8f72ee2eea18036b508f47c2f4eda2819f795974ca34cf9
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:33:40Z'
+      resultLog: docs/component-notes/compatibility/etcd/3.4.9.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/etcd/checkouts/3.4.9
+      treeSha256: sha256:e884313a74a0c807a376becd3f557159b53dacdaf8e188c0d8960a5331a5de66
+    evidenceSnapshot:
+      source: https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+      finalUrl: https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+      contentType: text/html; charset=utf-8
+      sha256: sha256:189831bd3a55e7fd5993c85e3c7e149dd3125a3befd6abf82685d32f0912f562
+      size: 188767
+      acquiredAt: '2026-08-18T13:54:30Z'
+      file: third_party/components/etcd/evidence/3.4.9/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 54ba9589114fc3fa5cc36c313550b3c0c0938c91
+      sourcePath: LICENSE
+      sha256: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+      file: third_party/components/etcd/evidence/3.4.9/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:27Z'
+    runtimeClosure: third_party/runtime-closures/etcd/3.4.9.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+    reproductionTest: tests/component-compatibility/etcd/wal_bounds.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/etcd/3.4.9.json
+      resultLogSha256: sha256:6a1789b978622c437079cf4ef290f2e6493f1d6cba37ee388da9f1c6cc30e0bc
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 3.7.1
+    source: https://github.com/etcd-io/etcd/releases
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 3.4.10
+    sourceRef: v3.4.10
+    image: quay.io/coreos/etcd:v3.4.10
+    sourceCommit: 18dfb9cca345bb2b2fbe73d5fc31028c2477bef1
+    digest: sha256:51cd1f6a51036532a728928c46e4001c5d19e6cdc8cbf6b94a31cd66e8893953
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:33:41Z'
+      resultLog: docs/component-notes/compatibility/etcd/3.4.10.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/etcd/checkouts/3.4.10
+      treeSha256: sha256:4bee3ce58378b5f7bcebab04c5578320488db8c9c6feb65b13248a8fe2de95bf
+    evidenceSnapshot:
+      source: https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+      finalUrl: https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+      contentType: text/html; charset=utf-8
+      sha256: sha256:821202aa7ec463f457d575edf3515e4fc71e85420721c30cbd6adcd7e53eadea
+      size: 188767
+      acquiredAt: '2026-08-18T13:54:30Z'
+      file: third_party/components/etcd/evidence/3.4.10/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 18dfb9cca345bb2b2fbe73d5fc31028c2477bef1
+      sourcePath: LICENSE
+      sha256: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+      file: third_party/components/etcd/evidence/3.4.10/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:27Z'
+    fixesBugRefs:
+    - CVE-2020-15114
+    - GHSA-p4g4-wgrh-qrg2
+    fixEvidence: https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+    fixRefs:
+    - https://github.com/etcd-io/etcd/pull/11793
+    - https://github.com/etcd-io/etcd/commit/4571e528f49625d3de3170f219a45c3b3d38c675
+    fixCommit: 4571e528f49625d3de3170f219a45c3b3d38c675
+    runtimeClosure: third_party/runtime-closures/etcd/3.4.10.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/etcd/wal_bounds.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/etcd/3.4.10.json
+      resultLogSha256: sha256:e09c32b855ee3b350dd6d3c99831385a53f63af426241385268a9e82bf229acd
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

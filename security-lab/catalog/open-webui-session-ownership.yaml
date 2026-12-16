@@ -1,0 +1,84 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: open-webui-session-ownership
+  labels:
+    purpose: product-defect
+spec:
+  component: open-webui
+  defectRefs: [CVE-2026-59216, GHSA-74h3-cxq7-vc5q]
+  capability: Shared AI Workspace
+  executor: open_webui_revoked_socket_session_v1
+  safetyClass: stateful
+  interface: native-application-api
+  executionPath: native-application
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the open-webui component with
+    its redis dependency (WEBSOCKET_MANAGER=redis deployment form).
+  fixture:
+    synthetic: true
+    description: One synthetic user created through the product signup flow; the
+      session token is signed out (revoked) before the socket connect and is never
+      reused outside this container.
+    credentialScope: none
+    data:
+      userEmail: oa-lab-socket@example.invalid
+      userPassword: oa-lab-synthetic-password
+      userName: oa-lab
+  trigger:
+    operation: revoked_socket_connect
+    input: Sign the synthetic user up and in, verify the fresh token, sign out
+      (server-side revocation), then open the product socket with the revoked
+      token and emit user-join; observe the socket SESSION_POOL through the
+      product's own redis topology.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 900
+  vulnerableExpectation:
+    observables:
+    - name: revoked_token_session_in_pool
+      condition: equals
+      value: 'true'
+    - name: api_layer_revoked
+      condition: equals
+      value: 'true'
+    - name: socket_connected_with_revoked_token
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: revoked_token_session_in_pool
+      condition: equals
+      value: 'false'
+    - name: api_layer_revoked
+      condition: equals
+      value: 'true'
+    - name: socket_connected_with_revoked_token
+      condition: equals
+      value: 'true'
+  observables: [revoked_token_session_in_pool, api_layer_revoked, socket_connected_with_revoked_token]
+  accessPolicy:
+    allowedHosts: [open-webui]
+    allowedPaths: [/api/v1/auths/signup, /api/v1/auths/signin, /api/v1/auths/signout, /api/v1/auths/, /ws/socket.io]
+    allowedMethods: [GET, POST]
+    maxRequests: 6
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns:
+    - oa-lab-synthetic-password
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

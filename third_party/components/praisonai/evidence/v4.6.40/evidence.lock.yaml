@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: praisonai
+  version: v4.6.40
+spec:
+  source: https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-8444-4fhq-fxpq
+  finalUrl: https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-8444-4fhq-fxpq
+  contentType: text/html; charset=utf-8
+  sha256: sha256:f648756bbd87a7e9004bec5aeb8428a3cb49168ce2cfb9e6ad0ab6193ec7c5d9
+  size: 228496
+  acquiredAt: '2026-08-18T13:33:16Z'
+  file: third_party/components/praisonai/evidence/v4.6.40/upstream-evidence.snapshot

@@ -1,0 +1,146 @@
+openapi: 3.1.0
+info:
+  title: OA Hub API
+  version: 1.0.0
+  description: Versioned Frappe API for the OA Composite Platform.
+servers:
+  - url: /api/method/oa_hub.api.v1
+paths:
+  /identity.me:
+    get:
+      operationId: identityMe
+      responses:
+        "200": {description: Current verified OA principal}
+  /requests.create:
+    post:
+      operationId: createRequest
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/CreateRequest"}
+      responses:
+        "200": {description: Request created}
+        "409": {$ref: "#/components/responses/Conflict"}
+  /requests.submit:
+    post:
+      operationId: submitRequest
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200": {description: Request submitted and approval instance created}
+        "409": {$ref: "#/components/responses/Conflict"}
+  /requests.withdraw:
+    post:
+      operationId: withdrawRequest
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200": {description: Request withdrawn}
+        "409": {$ref: "#/components/responses/Conflict"}
+  /approvals.list_tasks:
+    get:
+      operationId: listApprovalTasks
+      responses:
+        "200": {description: Pending tasks visible to the current principal}
+  /approvals.act:
+    post:
+      operationId: actOnApproval
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ApprovalAction"}
+      responses:
+        "200": {description: Approval action completed}
+        "409": {$ref: "#/components/responses/Conflict"}
+  /attachments.register:
+    post:
+      operationId: registerAttachment
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200": {description: Pending attachment metadata reserved}
+  /attachments.update_sync:
+    post:
+      operationId: updateAttachmentSync
+      responses:
+        "200": {description: Attachment metadata synchronized}
+  /attachments.get_metadata:
+    post:
+      operationId: getAttachmentMetadata
+      responses:
+        "200": {description: Trusted-service attachment metadata}
+  /permissions.resolve:
+    post:
+      operationId: resolvePermissions
+      responses:
+        "200": {description: End-user ACL resolved for a trusted internal service}
+  /search.get_document:
+    post:
+      operationId: getSearchDocument
+      responses:
+        "200": {description: Canonical search document from authoritative OA data}
+  /search.export_documents:
+    post:
+      operationId: exportSearchDocuments
+      responses:
+        "200": {description: Cursor-paginated canonical documents for index rebuild}
+  /notifications.resend:
+    post:
+      operationId: resendNotification
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200": {description: Idempotent manual notification resend by trusted administrator}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: {type: string, format: uuid}
+  schemas:
+    CreateRequest:
+      type: object
+      required: [request_type, values, expected_version]
+      properties:
+        request_type: {type: string, enum: [contract, expense, leave]}
+        values: {type: object, additionalProperties: true}
+        expected_version: {type: integer, const: 0}
+    ApprovalAction:
+      type: object
+      required: [task_id, action, expected_request_version]
+      properties:
+        task_id: {type: string}
+        action: {type: string, enum: [APPROVE, REJECT, REQUEST_CHANGES, DELEGATE]}
+        comment: {type: string}
+        delegate_sub: {type: [string, "null"]}
+        expected_request_version: {type: integer, minimum: 1}
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id, trace_id, details]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            request_id: {type: string}
+            trace_id: {type: string}
+            details: {type: array, items: {type: object}}
+  responses:
+    Conflict:
+      description: State or idempotency conflict
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+security:
+  - bearerAuth: []

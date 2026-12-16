@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: anythingllm
+  displayName: AnythingLLM
+spec:
+  repository: https://github.com/Mintplex-Labs/anything-llm
+  license: MIT
+  category: llm-agent-application
+  ratioCount: true
+  compatibilityGroup: llm-rag
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - anythingllm
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/anythingllm/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

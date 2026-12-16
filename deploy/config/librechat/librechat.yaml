@@ -1,0 +1,14 @@
+# Minimal LibreChat configuration for the lab profile. The MCP feature is
+# activated by administrator YAML configuration (the product only initializes
+# its MCP registry when mcpServers is present); the placeholder entry is an
+# inert echo command. User-created servers flow through the product API, which
+# is the surface the librechat-mcp-stdio-authorization scenario exercises.
+version: 1.2.8
+cache: true
+mcpServers:
+  lab-placeholder:
+    type: stdio
+    command: /bin/echo
+    args: ["lab-configured-mcp-placeholder"]
+endpoints:
+  custom: []

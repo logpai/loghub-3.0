@@ -1,0 +1,37 @@
+{
+  "index_patterns": ["oa-requests-v1-*"],
+  "template": {
+    "settings": {
+      "index.number_of_shards": 1,
+      "index.number_of_replicas": 0
+    },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "request_id": {"type": "keyword"},
+        "request_type": {"type": "keyword"},
+        "title": {"type": "text", "fields": {"keyword": {"type": "keyword"}}},
+        "status": {"type": "keyword"},
+        "requester_sub": {"type": "keyword"},
+        "department_id": {"type": "keyword"},
+        "participant_subs": {"type": "keyword"},
+        "viewer_group_ids": {"type": "keyword"},
+        "viewer_role_ids": {"type": "keyword"},
+        "department_role_ids": {"type": "keyword"},
+        "global_viewer_role_ids": {"type": "keyword"},
+        "classification": {"type": "keyword"},
+        "created_at": {"type": "date"},
+        "updated_at": {"type": "date"},
+        "summary": {"type": "text"},
+        "attachment_names": {"type": "text", "fields": {"keyword": {"type": "keyword"}}},
+        "aggregate_version": {"type": "long"},
+        "is_deleted": {"type": "boolean"}
+      }
+    }
+  },
+  "version": 1,
+  "_meta": {
+    "schema": "oa-requests-v1",
+    "authoritative_source": "Frappe oa_hub"
+  }
+}

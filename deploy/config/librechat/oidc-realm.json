@@ -1,0 +1,38 @@
+{
+  "realm": "oa",
+  "enabled": true,
+  "registrationAllowed": false,
+  "clients": [
+    {
+      "clientId": "oa-librechat",
+      "name": "LibreChat (OIDC)",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "oa-lab-synthetic-librechat-oidc-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://librechat:3080/oauth/openid/callback"
+      ],
+      "webOrigins": [
+        "http://librechat:3080"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "oa-lab-demo",
+      "enabled": true,
+      "email": "oa-lab-demo@example.invalid",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "oa-lab-synthetic-demo-password"
+        }
+      ],
+      "firstName": "OA Lab",
+      "lastName": "Demo User"
+    }
+  ]
+}

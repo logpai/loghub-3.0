@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: n8n
+  version: 2.29.7
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: docker.n8n.io/n8nio/n8n:2.29.7
+    digest: sha256:6db59d74350a4fd627e120098b02b909d6f521feb75ac465b00bac1970520033
+    status: verified
+  dynamicInstallAllowed: false

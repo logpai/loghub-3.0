@@ -1,0 +1,12 @@
+{
+ "doctype": "DocType", "editable_grid": 1, "engine": "InnoDB",
+ "field_order": ["expense_date", "category", "amount", "tax_amount", "description"],
+ "fields": [
+  {"fieldname": "expense_date", "fieldtype": "Date", "in_list_view": 1, "label": "Date", "reqd": 1},
+  {"fieldname": "category", "fieldtype": "Data", "in_list_view": 1, "label": "Category", "reqd": 1},
+  {"fieldname": "amount", "fieldtype": "Currency", "in_list_view": 1, "label": "Amount", "non_negative": 1, "reqd": 1},
+  {"fieldname": "tax_amount", "fieldtype": "Currency", "in_list_view": 1, "label": "Tax Amount", "non_negative": 1},
+  {"fieldname": "description", "fieldtype": "Data", "in_list_view": 1, "label": "Description"}
+ ],
+ "istable": 1, "module": "OA Hub", "name": "OA Expense Line", "permissions": []
+}

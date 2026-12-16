@@ -1,0 +1,21 @@
+# This overlay is used only with the release's verified reference profile.
+# Keep the gateway internal. All requests originate in the integration service.
+services:
+  apisix:
+    ports: !reset []
+  integration:
+    image: ${OA_STACK_PROJECT:?}-integration:local
+  agent-control:
+    image: ${OA_STACK_PROJECT:?}-agent-control:local
+  agent-control-data-init:
+    image: ${OA_STACK_PROJECT:?}-agent-control:local
+  llm-gateway:
+    image: ${OA_STACK_PROJECT:?}-llm-gateway:local
+    volumes:
+      - ${OA_STACK_RUNTIME_DIR:?}/reference.yaml:/etc/oa/third-party/versions.lock.yaml:ro
+  llm-gateway-data-init:
+    image: ${OA_STACK_PROJECT:?}-llm-gateway:local
+  # The pinned Nextcloud image already provides curl for route initialization.
+  toolbox:
+    image: ${NEXTCLOUD_SERVER_IMAGE:?}
+    entrypoint: []

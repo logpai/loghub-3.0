@@ -1,0 +1,221 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: langflow
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/langflow-ai/langflow
+    license: MIT
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - copyright-notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 1.8.1
+    sourceRef: v1.8.1
+    bugRefs:
+    - GHSA-v8hw-mh8c-jxfc
+    fixedIn:
+    - 1.9.0
+    evidence: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+    image: docker.io/langflowai/langflow:1.8.1
+    sourceCommit: 0a6f7e015bf723d8fd346fe7d2544122b5d613a5
+    digest: sha256:fe00d28c0f838215918ed63d991e066a111a6ef760c26e16b4976d69284e24a0
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:12Z'
+      resultLog: docs/component-notes/compatibility/langflow/1.8.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/langflow/checkouts/1.8.1
+      treeSha256: sha256:5e591d8ef34c2f6189b8c5c921dd3b37d025788842ed83da987c0412aa050ca2
+    evidenceSnapshot:
+      source: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+      finalUrl: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+      contentType: text/html; charset=utf-8
+      sha256: sha256:06b61ea3f514b8661314a1541688dd53537f080ed3608ecb165bebc2cff15942
+      size: 341755
+      acquiredAt: '2026-08-18T11:26:33Z'
+      file: third_party/components/langflow/evidence/1.8.1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 0a6f7e015bf723d8fd346fe7d2544122b5d613a5
+      sourcePath: LICENSE
+      sha256: sha256:48d4a7496209a9e1f2f549384251b69319360c3a38127cf513473590be383359
+      file: third_party/components/langflow/evidence/1.8.1/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:29Z'
+    runtimeClosure: third_party/runtime-closures/langflow/1.8.1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+    reproductionTest: tests/component-compatibility/langflow/agentic_validation_execution.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/langflow/1.8.1.json
+      resultLogSha256: sha256:d62728760292db9d5406c07978d28d539526f9e5ba8521d41ba8594d501637a3
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 1.11.3
+    source: https://github.com/langflow-ai/langflow/releases/tag/v1.11.3
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 1.9.0
+    sourceRef: v1.9.0
+    image: docker.io/langflowai/langflow:1.9.0
+    sourceCommit: a47f2ad17eb662e940c550cfccb64a87dddd7e0b
+    digest: sha256:01b48149017d0a211cb4dd0b7454bd4ff68870937b9037c0c2c0928d24868ce1
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:16Z'
+      resultLog: docs/component-notes/compatibility/langflow/1.9.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/langflow/checkouts/1.9.0
+      treeSha256: sha256:b37c220ffc13c6937c406829f6eca3493f200d78f897e2e4cb8cff20cfb813fe
+    evidenceSnapshot:
+      source: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+      finalUrl: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+      contentType: text/html; charset=utf-8
+      sha256: sha256:348193de8b3b79fc63c0d94f144ffe2d8c5f8ea580b0c92966ce5a29f6d23336
+      size: 341749
+      acquiredAt: '2026-08-18T13:33:10Z'
+      file: third_party/components/langflow/evidence/1.9.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: a47f2ad17eb662e940c550cfccb64a87dddd7e0b
+      sourcePath: LICENSE
+      sha256: sha256:48d4a7496209a9e1f2f549384251b69319360c3a38127cf513473590be383359
+      file: third_party/components/langflow/evidence/1.9.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    fixesBugRefs:
+    - GHSA-v8hw-mh8c-jxfc
+    fixEvidence: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+    fixRefs:
+    - https://github.com/langflow-ai/langflow/pull/12244
+    fixCommit: b41fbc12f941ed24848c1b4766cfc5f361519b8a
+    runtimeClosure: third_party/runtime-closures/langflow/1.9.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/langflow/agentic_validation_execution.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/langflow/1.9.0.json
+      resultLogSha256: sha256:6a61933f22b6dccf54e82ff430704c239c5c88b737f561867526f4c84dab1a8e
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions:
+  - affectedRangeEvidence: https://github.com/langflow-ai/langflow/security/advisories/GHSA-x223-p2gf-v735
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs:
+    - CVE-2026-55450
+    compatibility:
+      resultLog: docs/component-notes/compatibility/langflow/1.9.0.json
+      resultLogSha256: sha256:6a61933f22b6dccf54e82ff430704c239c5c88b737f561867526f4c84dab1a8e
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      status: passed
+    dataMigration: not-assessed
+    digest: sha256:01b48149017d0a211cb4dd0b7454bd4ff68870937b9037c0c2c0928d24868ce1
+    evidence: https://github.com/langflow-ai/langflow/security/advisories/GHSA-x223-p2gf-v735
+    evidenceSnapshot:
+      acquiredAt: '2026-08-18T13:33:10Z'
+      contentType: text/html; charset=utf-8
+      file: third_party/components/langflow/evidence/1.9.0/upstream-evidence.snapshot
+      finalUrl: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+      sha256: sha256:348193de8b3b79fc63c0d94f144ffe2d8c5f8ea580b0c92966ce5a29f6d23336
+      size: 341749
+      source: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+    fixCommit: b41fbc12f941ed24848c1b4766cfc5f361519b8a
+    fixEvidence: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+    fixRefs:
+    - https://github.com/langflow-ai/langflow/pull/12244
+    fixedIn:
+    - 1.9.1
+    fixesBugRefs:
+    - GHSA-v8hw-mh8c-jxfc
+    image: docker.io/langflowai/langflow:1.9.0
+    licenseSnapshot:
+      file: third_party/components/langflow/evidence/1.9.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+      sha256: sha256:48d4a7496209a9e1f2f549384251b69319360c3a38127cf513473590be383359
+      sourceIdentity: a47f2ad17eb662e940c550cfccb64a87dddd7e0b
+      sourcePath: LICENSE
+    reproductionTest: tests/component-compatibility/langflow/agentic_validation_execution.py
+    rollback: Restore the previous selection and generated values
+    runtimeClosure: third_party/runtime-closures/langflow/1.9.0.lock.yaml
+    sourceArchiveChecksum: null
+    sourceCommit: a47f2ad17eb662e940c550cfccb64a87dddd7e0b
+    sourceRef: v1.9.0
+    verification:
+      checkout: third_party/components/langflow/checkouts/1.9.0
+      method: official-evidence-source-image-integrity-compatibility
+      resultLog: docs/component-notes/compatibility/langflow/1.9.0.json
+      treeSha256: sha256:b37c220ffc13c6937c406829f6eca3493f200d78f897e2e4cb8cff20cfb813fe
+      verifiedAt: '2026-08-18T16:37:16Z'
+    verificationStatus: verified
+    version: 1.9.0
+  latestVerifiedCompatible:
+    version: 1.9.1
+    sourceRef: v1.9.1
+    bugRefs: []
+    fixedIn: []
+    evidence: https://github.com/langflow-ai/langflow/security/advisories/GHSA-x223-p2gf-v735
+    image: docker.io/langflowai/langflow:1.9.1
+    fixesBugRefs:
+    - CVE-2026-55450
+    fixEvidence: https://github.com/langflow-ai/langflow/pull/12831
+    fixRefs:
+    - https://github.com/langflow-ai/langflow/pull/12831
+    - https://github.com/langflow-ai/langflow/commit/7e5ad32f38f682976a986c9ada23a931e6e1ef97
+    fixCommit: 7e5ad32f38f682976a986c9ada23a931e6e1ef97
+    sourceCommit: dc26d19c1ed5b2779a3a759f78a747f47089c534
+    digest: sha256:3783ccaf4849215a9661bc756d69f503d27fbf8c6b087f11b4bd4a31ce2c7feb
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T10:41:31Z'
+      resultLog: docs/component-notes/compatibility/langflow/1.9.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/langflow/checkouts/1.9.1
+      treeSha256: sha256:e6519c48de25a9f76839d69fe4c9ba0d59108367d280029434a03537b3929155
+    evidenceSnapshot:
+      source: https://github.com/langflow-ai/langflow/security/advisories/GHSA-x223-p2gf-v735
+      finalUrl: https://github.com/langflow-ai/langflow/security/advisories/GHSA-x223-p2gf-v735
+      contentType: text/html; charset=utf-8
+      sha256: sha256:a93c864b905400c54ec44f2a49bb2e283f0989a313c69c5406b0c78406222b7a
+      size: 159306
+      acquiredAt: '2026-11-17T10:03:50Z'
+      file: third_party/components/langflow/evidence/1.9.1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: dc26d19c1ed5b2779a3a759f78a747f47089c534
+      sourcePath: LICENSE
+      sha256: sha256:48d4a7496209a9e1f2f549384251b69319360c3a38127cf513473590be383359
+      file: third_party/components/langflow/evidence/1.9.1/upstream-license.snapshot
+      recordedAt: '2026-11-17T10:32:06Z'
+    runtimeClosure: third_party/runtime-closures/langflow/1.9.1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/langflow-ai/langflow/security/advisories/GHSA-x223-p2gf-v735
+    reproductionTest: tests/component-compatibility/langflow/unauth_upload_auth.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/langflow/1.9.1.json
+      resultLogSha256: sha256:ba543972e85a38f148213408afb1fb04adf56b9a53d0c3058120e27d9e15d064
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values

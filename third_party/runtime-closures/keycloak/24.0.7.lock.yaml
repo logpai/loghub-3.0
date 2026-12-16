@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: keycloak
+  version: 24.0.7
+spec:
+  status: candidate
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: quay.io/keycloak/keycloak:24.0.7
+    digest: null
+    status: candidate
+  dynamicInstallAllowed: false

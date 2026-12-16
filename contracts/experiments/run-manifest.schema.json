@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/experiments/run-manifest.schema.json",
+  "title": "OA experiment run manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "scenario_id", "profile", "version_profile_id", "component_lock_sha256", "started_at", "completed_at", "status", "execution_environment", "cleanup_confirmed", "steps", "assertions", "evidence"],
+  "properties": {
+    "run_id": {"type": "string", "format": "uuid"},
+    "scenario_id": {"type": "string"},
+    "profile": {"type": "string"},
+    "version_profile_id": {"type": "string"},
+    "component_lock_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "started_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["passed", "failed", "invalid"]},
+    "execution_environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "isolation_provisioned"],
+      "properties": {
+        "mode": {"enum": ["persistent_dev_baseline", "isolated_experiment"]},
+        "isolation_provisioned": {"type": "boolean"}
+      }
+    },
+    "cleanup_confirmed": {"type": "boolean"},
+    "steps": {"type": "array"},
+    "assertions": {"type": "array", "items": {"type": "object", "required": ["expression", "status"]}},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"]}}
+  }
+}

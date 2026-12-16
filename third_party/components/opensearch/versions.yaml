@@ -1,0 +1,121 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: opensearch
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/opensearch-project/OpenSearch
+    license: Apache-2.0
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - notice
+    - attribution
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 2.1.0
+    sourceRef: 2.1.0
+    bugRefs:
+    - CVE-2022-35980
+    fixedIn:
+    - 2.2.0
+    evidence: https://github.com/advisories/GHSA-f4qr-f4xx-hjxw
+    image: docker.io/opensearchproject/opensearch:2.1.0
+    sourceCommit: 388c80ad94529b1d9aad0a735c4740dce2932a32
+    digest: sha256:4254021a8c7130aaed09bffc61ef654bc15b958fefb30c09be1d24956f9f8ed1
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:35:59Z'
+      resultLog: docs/component-notes/compatibility/opensearch/2.1.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/opensearch/checkouts/2.1.0
+      treeSha256: sha256:8a3b9021b50d7c931e55251aee0bc0a212da84322f4bf9ed26589625e5d0f916
+    evidenceSnapshot:
+      source: https://github.com/advisories/GHSA-f4qr-f4xx-hjxw
+      finalUrl: https://github.com/advisories/GHSA-f4qr-f4xx-hjxw
+      contentType: text/html; charset=utf-8
+      sha256: sha256:07c785e94c7cb0168d023abd0fd0287acaddd631807094364005ab8f7e6dbff4
+      size: 187724
+      acquiredAt: '2026-08-18T13:54:36Z'
+      file: third_party/components/opensearch/evidence/2.1.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 388c80ad94529b1d9aad0a735c4740dce2932a32
+      sourcePath: LICENSE.txt
+      sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+      file: third_party/components/opensearch/evidence/2.1.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:29Z'
+    runtimeClosure: third_party/runtime-closures/opensearch/2.1.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/advisories/GHSA-f4qr-f4xx-hjxw
+    reproductionTest: tests/component-compatibility/opensearch/security_plugin_release_boundary.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/opensearch/2.1.0.json
+      resultLogSha256: sha256:c559eacddfc4a79cb8296c655102a76bc3851ad7c41b4a4471411bfc5c95cd1b
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 3.8.0
+    source: https://github.com/opensearch-project/OpenSearch/releases
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 2.2.0
+    sourceRef: 2.2.0
+    image: docker.io/opensearchproject/opensearch:2.2.0
+    sourceCommit: b1017fa3b9a1c781d4f34ecee411e0cdf930a515
+    digest: sha256:597907e7d80ed6b532d2a64efd4f50daec5258511a1c71d6d911ebe3849bc059
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:36:06Z'
+      resultLog: docs/component-notes/compatibility/opensearch/2.2.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/opensearch/checkouts/2.2.0
+      treeSha256: sha256:907ea9cb122c604100072cf9cf8bdb1c757a0c87ec83d92854ea37f30804e469
+    evidenceSnapshot:
+      source: https://github.com/opensearch-project/security/security/advisories/GHSA-f4qr-f4xx-hjxw
+      finalUrl: https://github.com/opensearch-project/security/security/advisories/GHSA-f4qr-f4xx-hjxw
+      contentType: text/html; charset=utf-8
+      sha256: sha256:69bcba91ff9bf3b4888f7fa601a4ad3227e925af676d44ae7a53179dd083bb90
+      size: 194239
+      acquiredAt: '2026-08-18T13:54:37Z'
+      file: third_party/components/opensearch/evidence/2.2.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: b1017fa3b9a1c781d4f34ecee411e0cdf930a515
+      sourcePath: LICENSE.txt
+      sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+      file: third_party/components/opensearch/evidence/2.2.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:29Z'
+    fixesBugRefs:
+    - CVE-2022-35980
+    - GHSA-f4qr-f4xx-hjxw
+    fixEvidence: https://github.com/opensearch-project/security/security/advisories/GHSA-f4qr-f4xx-hjxw
+    fixRefs:
+    - https://github.com/opensearch-project/security/pull/1999
+    - https://github.com/opensearch-project/security/commit/7eaaafec2939d7db23a02ffca9cc68e0343de246
+    fixCommit: 7eaaafec2939d7db23a02ffca9cc68e0343de246
+    runtimeClosure: third_party/runtime-closures/opensearch/2.2.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/opensearch/security_plugin_release_boundary.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/opensearch/2.2.0.json
+      resultLogSha256: sha256:0dc523666809f9a23acf48e9a872118a4cd839b96fed373a734e95bfe2503ae5
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

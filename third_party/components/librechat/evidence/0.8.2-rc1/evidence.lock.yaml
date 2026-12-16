@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: librechat
+  version: 0.8.2-rc1
+spec:
+  source: https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+  finalUrl: https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+  contentType: text/html; charset=utf-8
+  sha256: sha256:08143b04b421f04ef3ad5304b2fd623ed2783cbbb0e30fffd6ae1db85e1d3793
+  size: 218371
+  acquiredAt: '2026-08-18T12:40:36Z'
+  file: third_party/components/librechat/evidence/0.8.2-rc1/upstream-evidence.snapshot

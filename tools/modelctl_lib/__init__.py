@@ -1,0 +1,1 @@
+"""Model artifact lock management."""

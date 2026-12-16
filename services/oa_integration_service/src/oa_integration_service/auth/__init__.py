@@ -1,0 +1,1 @@
+"""Verified JWT authentication boundary."""

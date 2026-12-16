@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: apache-apisix
+  version: 2.12.0
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: docker.io/apache/apisix:2.12.0-alpine
+    digest: sha256:a9fbab39043cd8c9abcb2bcc901aba6b876bce00edb0b14ada4880e561e97fe5
+    status: verified
+  dynamicInstallAllowed: false

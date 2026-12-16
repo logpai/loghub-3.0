@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="117" height="30" viewBox="0 -2 117 30" role="img" aria-label="Python 3.11+">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #332918; stroke: #5b4629; }
+      g { stroke: #ffd582; }
+      text { fill: #ffd582; }
+    }
+  </style>
+  <rect x=".5" y=".5" width="116" height="25" rx="7" fill="#fff3d9" stroke="#f6dfa7"/>
+  <g transform="translate(9 5)" stroke="#845209" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+    <path d="M2 4.3 6.3 8 2 11.7M8 12H14"/>
+  </g>
+  <text x="68" y="17.3" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="12.5" font-weight="700" fill="#845209">Python 3.11+</text>
+</svg>

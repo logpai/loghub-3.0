@@ -1,0 +1,17 @@
+apiVersion: oa.atrium/v1
+kind: LLMApplicationAllowlist
+locale: en-US
+applications:
+  - {id: dify, name: Dify, functionalSlice: governed-assistant-workflow, resourceClass: large, transport: http-adapter, endpoint: "http://dify:5001"}
+  - {id: langflow, name: Langflow, functionalSlice: visual-agent-prototyping, resourceClass: medium, transport: http-adapter, endpoint: "http://langflow:7860"}
+  - {id: open-webui, name: Open WebUI, functionalSlice: local-model-chat, resourceClass: large, transport: http-adapter, endpoint: "http://open-webui:8080"}
+  - {id: anythingllm, name: AnythingLLM, functionalSlice: workspace-rag, resourceClass: medium, transport: http-adapter, endpoint: "http://anythingllm:3001"}
+  - {id: librechat, name: LibreChat, functionalSlice: multi-provider-chat, resourceClass: medium, transport: http-adapter, endpoint: "http://librechat:3080"}
+  - {id: ragflow, name: RAGFlow, functionalSlice: document-parsing-rag, resourceClass: extra-large, transport: http-adapter, endpoint: "http://ragflow:9380"}
+  - {id: onyx, name: Onyx, functionalSlice: enterprise-knowledge-assistant, resourceClass: extra-large, transport: http-adapter, endpoint: "http://onyx:8080"}
+  - {id: lobehub, name: LobeHub, functionalSlice: comparative-chat, resourceClass: medium, transport: http-adapter, endpoint: "http://lobehub:3210"}
+  - {id: langgraph, name: LangGraph, functionalSlice: stateful-agent-runtime, resourceClass: small, transport: first-party-wrapper}
+  - {id: praisonai, name: PraisonAI, functionalSlice: multi-agent-orchestration, resourceClass: small, transport: first-party-wrapper}
+  - {id: langroid, name: Langroid, functionalSlice: database-assistant-experiment, resourceClass: small, transport: first-party-wrapper}
+  - {id: n8n, name: n8n, functionalSlice: governed-ai-automation, resourceClass: medium, transport: http-adapter, endpoint: "http://n8n:5678"}
+  - {id: autogen-studio, name: AutoGen Studio, functionalSlice: multi-agent-prototype-ui, resourceClass: small, transport: http-adapter, endpoint: "http://autogen-studio:8080"}

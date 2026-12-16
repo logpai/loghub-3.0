@@ -1,0 +1,8 @@
+# Tools required to begin Sprint 0 and subsequent Python/Frappe development.
+# Transitive dependencies and hashes are resolved in dev-tools.lock.
+frappe-bench==5.25.11
+mypy==1.17.1
+pytest==8.4.1
+pyyaml==6.0.3
+ruff==0.12.7
+uv==0.9.30

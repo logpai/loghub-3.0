@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: etcd
+  version: 3.4.10
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: quay.io/coreos/etcd:v3.4.10
+    digest: sha256:51cd1f6a51036532a728928c46e4001c5d19e6cdc8cbf6b94a31cd66e8893953
+    status: verified
+  dynamicInstallAllowed: false

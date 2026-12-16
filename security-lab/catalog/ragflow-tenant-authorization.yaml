@@ -1,0 +1,73 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: ragflow-tenant-authorization
+  labels:
+    purpose: product-defect
+spec:
+  component: ragflow
+  defectRefs: [CVE-2025-25282, GHSA-wc5v-g79p-7hch]
+  capability: Department Knowledge Workspace
+  executor: ragflow_tenant_idor_v1
+  safetyClass: stateful
+  interface: native-application-api
+  executionPath: native-application
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the ragflow component (llm-app-ragflow
+    compose profile with its MySQL, Elasticsearch, and MinIO dependency services).
+  fixture:
+    synthetic: true
+    description: Two synthetic tenant accounts registered through the product's own
+      signup flow; the member then asks to join the owner's tenant through the
+      tenant-member API and the invitation is revoked afterwards.
+    credentialScope: scenario-scoped
+    data:
+      ownerNickname: oa-lab-owner
+      ownerEmail: oa-lab-owner@example.test
+      memberNickname: oa-lab-member
+      memberEmail: oa-lab-member@example.test
+      userPassword: oa-lab-synthetic-password
+  trigger:
+    operation: cross_tenant_add
+    input: member token POSTs to /v1/tenant/<owner-tenant-id>/user with the member email
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 900
+  vulnerableExpectation:
+    observables:
+    - name: cross_tenant_add_accepted
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: cross_tenant_add_accepted
+      condition: equals
+      value: 'false'
+  observables: [cross_tenant_add_accepted]
+  accessPolicy:
+    allowedHosts: [ragflow]
+    allowedPaths: [/v1/user/register, /v1/user/login, /v1/tenant/*]
+    allowedMethods: [GET, POST, DELETE]
+    maxRequests: 12
+  timeoutSeconds: 180
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 60
+  redaction:
+    patterns:
+    - oa-lab-owner@example.test
+    - oa-lab-member@example.test
+    - oa-lab-synthetic-password
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

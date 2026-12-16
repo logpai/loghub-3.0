@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: langroid
+  version: 0.64.0
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: localhost:5001/oa/langroid:0.64.0
+    digest: sha256:040fab8e2037c28ae43213932836a6c658a4907783d45d4d3818bbb78e889e8d
+    status: verified
+  dynamicInstallAllowed: false

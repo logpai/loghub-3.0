@@ -1,0 +1,23 @@
+{
+ "actions": [], "autoname": "field:action_id", "doctype": "DocType", "engine": "InnoDB",
+ "field_order": ["action_id", "instance", "task", "actor_sub", "delegate_sub", "action", "comment", "from_state", "to_state", "trace_id", "request_version", "created_at"],
+ "fields": [
+  {"fieldname": "action_id", "fieldtype": "Data", "label": "Action ID", "read_only": 1, "reqd": 1, "unique": 1},
+  {"fieldname": "instance", "fieldtype": "Link", "in_list_view": 1, "label": "Approval Instance", "options": "OA Approval Instance", "read_only": 1, "reqd": 1},
+  {"fieldname": "task", "fieldtype": "Link", "label": "Approval Task", "options": "OA Approval Task", "read_only": 1},
+  {"fieldname": "actor_sub", "fieldtype": "Data", "in_list_view": 1, "label": "Actor Subject", "read_only": 1, "reqd": 1},
+  {"fieldname": "delegate_sub", "fieldtype": "Data", "label": "Delegate Subject", "read_only": 1},
+  {"fieldname": "action", "fieldtype": "Select", "in_list_view": 1, "label": "Action", "options": "SUBMIT\nSTART_REVIEW\nAPPROVE\nREJECT\nREQUEST_CHANGES\nRESUBMIT\nWITHDRAW\nDELEGATE\nCANCEL", "read_only": 1, "reqd": 1},
+  {"fieldname": "comment", "fieldtype": "Small Text", "label": "Comment", "read_only": 1},
+  {"fieldname": "from_state", "fieldtype": "Data", "label": "From State", "read_only": 1, "reqd": 1},
+  {"fieldname": "to_state", "fieldtype": "Data", "label": "To State", "read_only": 1, "reqd": 1},
+  {"fieldname": "trace_id", "fieldtype": "Data", "label": "Trace ID", "read_only": 1, "reqd": 1},
+  {"fieldname": "request_version", "fieldtype": "Int", "label": "Request Version", "read_only": 1, "reqd": 1},
+  {"fieldname": "created_at", "fieldtype": "Datetime", "label": "Created At", "read_only": 1, "reqd": 1}
+ ],
+ "module": "OA Hub", "name": "OA Approval Action",
+ "permissions": [
+  {"read": 1, "report": 1, "role": "OA Auditor"}, {"read": 1, "report": 1, "role": "OA Business Admin"}
+ ],
+ "sort_field": "created_at", "sort_order": "DESC", "track_changes": 0
+}

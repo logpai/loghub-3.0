@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/contracts/agents/normalized-request.schema.json",
+  "type": "object",
+  "required": ["application_id", "conversation_id", "task_class", "prompt_template_id", "prompt_revision", "user_content", "output_class"],
+  "properties": {
+    "application_id": {"type": "string", "minLength": 1},
+    "conversation_id": {"type": "string", "format": "uuid"},
+    "task_class": {"enum": ["contract_summary", "expense_explanation", "leave_policy_qa", "approval_comment_draft", "document_summary", "research_report"]},
+    "prompt_template_id": {"type": "string"},
+    "prompt_revision": {"type": "string"},
+    "user_content": {"type": "string", "minLength": 1, "maxLength": 32768},
+    "allowed_knowledge_scope": {"type": "array", "items": {"type": "string"}},
+    "allowed_tool_scopes": {"type": "array", "items": {"type": "string"}},
+    "output_class": {"enum": ["informational", "draft", "recommendation", "proposed_tool_action"]}
+  },
+  "additionalProperties": false
+}

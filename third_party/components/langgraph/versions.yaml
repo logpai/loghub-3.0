@@ -1,0 +1,119 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: langgraph
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/langchain-ai/langgraph
+    license: MIT
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - copyright-notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 2.1.1
+    sourceRef: checkpoint==2.1.1
+    bugRefs:
+    - GHSA-wwqv-p2pp-99h5
+    fixedIn:
+    - 3.0.0
+    evidence: https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+    image: localhost:5001/oa/langgraph-checkpoint:2.1.1
+    artifact: https://files.pythonhosted.org/packages/4c/dd/64686797b0927fb18b290044be12ae9d4df01670dce6bb2498d5ab65cb24/langgraph_checkpoint-2.1.1-py3-none-any.whl
+    artifactDigest: sha256:5a779134fd28134a9a83d078be4450bbf0e0c79fdf5e992549658899e6fc5ea7
+    sourceCommit: 71dc92b3499b380d6009333e4553d89de6db9bfe
+    digest: sha256:552095623e7d3e8bbb5c7853c7136b7075728893d416ed99f94a52e0584eb472
+    artifactFile: third_party/components/langgraph/artifacts/2.1.1/langgraph_checkpoint-2.1.1-py3-none-any.whl
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-04T13:13:42Z'
+      resultLog: docs/component-notes/compatibility/langgraph/2.1.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/langgraph/checkouts/2.1.1
+      treeSha256: sha256:586d5c2b932d6ad56f395f82e1be72a95f9690891c63f5d885a9c50be1eef174
+    evidenceSnapshot:
+      source: https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+      finalUrl: https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+      contentType: text/html; charset=utf-8
+      sha256: sha256:6dfd0f82446a7e44bc97d06052698ed80cdb68fbfebd6cf51ac984bb0d0b221b
+      size: 217742
+      acquiredAt: '2026-08-18T11:26:35Z'
+      file: third_party/components/langgraph/evidence/2.1.1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 71dc92b3499b380d6009333e4553d89de6db9bfe
+      sourcePath: LICENSE
+      sha256: sha256:d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7
+      file: third_party/components/langgraph/evidence/2.1.1/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    runtimeClosure: third_party/runtime-closures/langgraph/2.1.1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+    reproductionTest: tests/component-compatibility/langgraph/json_constructor_deserialization.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/langgraph/2.1.1.json
+      resultLogSha256: sha256:6350727c48c2b402952c4763a1c6c888d0713a0648d49cd8dedc7940a67bd5d6
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 4.2.0
+    source: https://pypi.org/project/langgraph-checkpoint/4.2.0/
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 3.0.0
+    sourceRef: checkpoint==3.0.0
+    image: localhost:5001/oa/langgraph-checkpoint:3.0.0
+    sourceCommit: fca3e4513cf585a728a611485ba9db11b318a13c
+    digest: sha256:c1eac1b32fc3d090318d51f9556886d5a609be1acf6af42ec0c7e54e67dbc61e
+    artifact: https://files.pythonhosted.org/packages/85/2a/2efe0b5a72c41e3a936c81c5f5d8693987a1b260287ff1bbebaae1b7b888/langgraph_checkpoint-3.0.0-py3-none-any.whl
+    artifactDigest: sha256:560beb83e629784ab689212a3d60834fb3196b4bbe1d6ac18e5cad5d85d46010
+    artifactFile: third_party/components/langgraph/artifacts/3.0.0/langgraph_checkpoint-3.0.0-py3-none-any.whl
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-04T17:19:34Z'
+      resultLog: docs/component-notes/compatibility/langgraph/3.0.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/langgraph/checkouts/3.0.0
+      treeSha256: sha256:c5f678c81c2e77ff52d43fd322e36815a8a31ff075be6ba22c0ada1a6d011534
+    evidenceSnapshot:
+      source: https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+      finalUrl: https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+      contentType: text/html; charset=utf-8
+      sha256: sha256:ac1d96d973bb6a6bda7023dd97e23264b900c0a1249543ad6fd85af3985eb8ef
+      size: 217735
+      acquiredAt: '2026-08-18T13:33:14Z'
+      file: third_party/components/langgraph/evidence/3.0.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: fca3e4513cf585a728a611485ba9db11b318a13c
+      sourcePath: LICENSE
+      sha256: sha256:d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7
+      file: third_party/components/langgraph/evidence/3.0.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    fixesBugRefs:
+    - GHSA-wwqv-p2pp-99h5
+    fixEvidence: https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+    fixRefs:
+    - https://github.com/langchain-ai/langgraph/commit/c5744f583b11745cd406f3059903e17bbcdcc8ac
+    fixCommit: c5744f583b11745cd406f3059903e17bbcdcc8ac
+    runtimeClosure: third_party/runtime-closures/langgraph/3.0.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/langgraph/json_constructor_deserialization.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/langgraph/3.0.0.json
+      resultLogSha256: sha256:2872440da51274cc4cd93643bbbb6204deebcd8f78354809465bcb4089dfe8f7
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

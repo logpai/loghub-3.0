@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: frappe
+  version: v15.77.0
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: docker.io/frappe/erpnext:v15.75.0
+    digest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+    status: verified
+  dynamicInstallAllowed: false

@@ -1,0 +1,28 @@
+{
+ "actions": [], "autoname": "format:LEV-{YYYY}-{#####}", "doctype": "DocType", "engine": "InnoDB",
+ "field_order": ["request_id", "leave_type", "start_date", "end_date", "number_of_days", "reason", "emergency_contact", "handover_person", "requester_sub", "department_id", "business_status", "approval_instance", "version", "run_id", "is_deleted"],
+ "fields": [
+  {"fieldname": "request_id", "fieldtype": "Data", "label": "Request ID", "read_only": 1, "reqd": 1, "unique": 1},
+  {"fieldname": "leave_type", "fieldtype": "Data", "in_list_view": 1, "label": "Leave Type", "reqd": 1},
+  {"fieldname": "start_date", "fieldtype": "Date", "label": "Start Date", "reqd": 1},
+  {"fieldname": "end_date", "fieldtype": "Date", "label": "End Date", "reqd": 1},
+  {"fieldname": "number_of_days", "fieldtype": "Float", "label": "Number of Days", "read_only": 1},
+  {"fieldname": "reason", "fieldtype": "Small Text", "label": "Reason", "reqd": 1},
+  {"fieldname": "emergency_contact", "fieldtype": "Data", "label": "Emergency Contact"},
+  {"fieldname": "handover_person", "fieldtype": "Link", "label": "Handover Person", "options": "User"},
+  {"fieldname": "requester_sub", "fieldtype": "Data", "label": "Requester Subject", "read_only": 1, "reqd": 1},
+  {"fieldname": "department_id", "fieldtype": "Data", "in_list_view": 1, "label": "Department ID", "read_only": 1, "reqd": 1},
+  {"default": "DRAFT", "fieldname": "business_status", "fieldtype": "Select", "in_list_view": 1, "label": "Business Status", "options": "DRAFT\nSUBMITTED\nIN_REVIEW\nCHANGES_REQUESTED\nAPPROVED\nREJECTED\nWITHDRAWN\nCANCELLED", "read_only": 1, "reqd": 1},
+  {"fieldname": "approval_instance", "fieldtype": "Data", "label": "Approval Instance", "read_only": 1},
+  {"default": "1", "fieldname": "version", "fieldtype": "Int", "label": "Version", "read_only": 1},
+  {"fieldname": "run_id", "fieldtype": "Data", "label": "Run ID", "read_only": 1},
+  {"fieldname": "is_deleted", "fieldtype": "Check", "hidden": 1, "label": "Logically Deleted", "read_only": 1}
+ ],
+ "module": "OA Hub", "name": "OA Leave Request",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "OA Employee", "write": 1},
+  {"read": 1, "report": 1, "role": "OA Manager"}, {"read": 1, "report": 1, "role": "OA HR"},
+  {"create": 1, "read": 1, "report": 1, "role": "OA Business Admin", "write": 1}
+ ],
+ "sort_field": "modified", "sort_order": "DESC", "title_field": "leave_type", "track_changes": 1
+}

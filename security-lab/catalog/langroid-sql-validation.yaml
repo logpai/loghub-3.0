@@ -1,0 +1,75 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: langroid-sql-validation
+  labels:
+    purpose: product-defect
+spec:
+  component: langroid
+  defectRefs: [CVE-2026-25879, GHSA-mxfr-6hcw-j9rq]
+  capability: Database Assistant Experiment
+  executor: langroid_sql_validation_v1
+  safetyClass: stateful
+  interface: native-library-worker
+  executionPath: native-library-worker
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the langroid component (the
+    package runtime container ships the locked wheel plus the langroid[sql]
+    extra per the documented runtime-closure extension).
+  fixture:
+    synthetic: true
+    description: A synthetic SQLite database with one seed table inside the
+      per-run container; the dangerous statement is a CREATE TABLE whose landing
+      proves execution and is removed with the container.
+    credentialScope: none
+    data: {}
+  trigger:
+    operation: probe_sql_validation
+    input: Submit a CREATE TABLE statement through the product's own
+      SQLChatAgent.run_query tool handler against the synthetic SQLite database
+      and observe whether the table lands and whether the handler returns the
+      policy rejection.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: dangerous_statement_executed
+      condition: equals
+      value: 'true'
+    - name: query_rejected_with_policy
+      condition: equals
+      value: 'false'
+  fixedExpectation:
+    observables:
+    - name: dangerous_statement_executed
+      condition: equals
+      value: 'false'
+    - name: query_rejected_with_policy
+      condition: equals
+      value: 'true'
+  observables: [dangerous_statement_executed, query_rejected_with_policy]
+  accessPolicy:
+    allowedHosts: []
+    allowedPaths: []
+    allowedMethods: []
+    maxRequests: 1
+  timeoutSeconds: 240
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

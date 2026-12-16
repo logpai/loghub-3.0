@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="30" viewBox="0 -2 92 30" role="img" aria-label="698 runs">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #20264b; stroke: #394379; }
+      g { stroke: #afbdff; }
+      text { fill: #afbdff; }
+    }
+  </style>
+  <rect x=".5" y=".5" width="91" height="25" rx="7" fill="#e9edff" stroke="#cbd5ff"/>
+  <g transform="translate(9 5)" stroke="#273eac" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+    <ellipse cx="8" cy="3.7" rx="5.8" ry="2.25"/><path d="M2.2 3.7V12C2.2 15 13.8 15 13.8 12V3.7M2.2 7.8C2.2 10.8 13.8 10.8 13.8 7.8"/>
+  </g>
+  <text x="55.5" y="17.3" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="12.5" font-weight="700" fill="#273eac">698 runs</text>
+</svg>

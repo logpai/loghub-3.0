@@ -1,0 +1,77 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: langflow-unauth-upload
+  labels:
+    purpose: product-defect
+spec:
+  component: langflow
+  versionPair:
+    vulnerable: 1.9.0
+    fixed: 1.9.1
+  defectRefs: [CVE-2026-55450]
+  capability: Visual Agent Builder
+  executor: langflow_unauth_upload_v1
+  safetyClass: read-only
+  interface: native-application-api
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Single-target langflow profile on the scenario 1.9 pair with a fresh
+    per-run volume; the defect lives on the unauthenticated upload route, so
+    no product login is needed.
+  fixture:
+    synthetic: true
+    description: One anonymous multipart upload of a ~20 byte synthetic file
+      to a random flow id; the file lands only in the per-run volume.
+    credentialScope: scenario-scoped
+    data:
+      triggerPath: /api/v1/upload/<flow_id>
+      fileName: oa-lab-probe.txt
+  trigger:
+    operation: probe_unauth_upload
+    input: Post the multipart file without any credentials and observe the
+      response status and whether the on-disk path is echoed back.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: upload_unauthenticated_rejected
+      condition: equals
+      value: 'false'
+    - name: upload_path_leaked
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: upload_unauthenticated_rejected
+      condition: equals
+      value: 'true'
+    - name: upload_path_leaked
+      condition: equals
+      value: 'false'
+  observables: [upload_unauthenticated_rejected, upload_path_leaked]
+  accessPolicy:
+    allowedHosts: [langflow]
+    allowedPaths: [/api/v1/upload/<flow_id>]
+    allowedMethods: [POST]
+    maxRequests: 4
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

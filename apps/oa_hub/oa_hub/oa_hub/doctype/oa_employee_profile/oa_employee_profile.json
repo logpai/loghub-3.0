@@ -1,0 +1,28 @@
+{
+ "actions": [],
+ "autoname": "field:keycloak_sub",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["user", "keycloak_sub", "employee_no", "display_name", "department_id", "department_path", "manager_sub", "active", "last_identity_sync_at"],
+ "fields": [
+  {"fieldname": "user", "fieldtype": "Link", "label": "User", "options": "User", "reqd": 1, "unique": 1},
+  {"fieldname": "keycloak_sub", "fieldtype": "Data", "label": "Keycloak Subject", "read_only": 1, "reqd": 1, "unique": 1},
+  {"fieldname": "employee_no", "fieldtype": "Data", "label": "Employee Number", "unique": 1},
+  {"fieldname": "display_name", "fieldtype": "Data", "label": "Display Name", "reqd": 1},
+  {"fieldname": "department_id", "fieldtype": "Data", "label": "Department ID", "in_list_view": 1},
+  {"fieldname": "department_path", "fieldtype": "Data", "label": "Department Path", "read_only": 1},
+  {"fieldname": "manager_sub", "fieldtype": "Data", "label": "Manager Subject"},
+  {"default": "1", "fieldname": "active", "fieldtype": "Check", "label": "Active", "read_only": 1},
+  {"fieldname": "last_identity_sync_at", "fieldtype": "Datetime", "label": "Last Identity Sync At", "read_only": 1}
+ ],
+ "links": [],
+ "module": "OA Hub",
+ "name": "OA Employee Profile",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "read": 1, "report": 1, "role": "OA Business Admin", "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

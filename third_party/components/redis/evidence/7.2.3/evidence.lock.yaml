@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: redis
+  version: 7.2.3
+spec:
+  source: https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+  finalUrl: https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+  contentType: text/html; charset=utf-8
+  sha256: sha256:2b56c01a47011035b2924b909b114f396d74e0e291d545bb63c4b29a9b23d4b9
+  size: 202204
+  acquiredAt: '2026-08-18T13:54:33Z'
+  file: third_party/components/redis/evidence/7.2.3/upstream-evidence.snapshot

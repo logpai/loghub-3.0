@@ -1,0 +1,11 @@
+# Scenario deployment form (redis on the CVE-2021-32675 6.2 experiment pair,
+# scenario redis-protocol-allocation-amplification): requirepass makes
+# authRequired(c) true so the fixed channel engages the unauthenticated RESP
+# multibulk/bulk allocation guards. Persistence directives mirror the image's
+# built-in defaults so this form behaves like the platform form otherwise.
+
+requirepass __OA_REDIS_PASSWORD__
+save 3600 1
+save 300 10
+save 60 10000
+dir /data

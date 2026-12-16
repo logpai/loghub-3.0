@@ -1,0 +1,69 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: ollama-gguf-admission
+spec:
+  component: ollama
+  defectRefs: [CVE-2026-7482, GHSA-x8qc-fggm-mpqg]
+  capability: Model Admission and Staging
+  executor: ollama_gguf_admission_v1
+  safetyClass: stateful
+  interface: infrastructure-diagnostic
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the ollama component.
+  fixture:
+    synthetic: true
+    description: Minimal synthetic GGUF declaring one F32 tensor past the end of the blob.
+    credentialScope: none
+    data:
+      tensorName: oa-lab.synthetic.weight
+      fileName: synthetic-candidate.gguf
+      modelName: oa-lab-candidate:synthetic
+  trigger:
+    operation: admit_candidate
+    input: blob upload and model creation for the synthetic candidate GGUF
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 900
+  vulnerableExpectation:
+    observables:
+    - name: create_accepted
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: create_accepted
+      condition: equals
+      value: 'false'
+    - name: bounds_error
+      condition: equals
+      value: 'true'
+  observables: [create_accepted, bounds_error]
+  accessPolicy:
+    allowedHosts: [ollama]
+    allowedPaths:
+    - /api/blobs/*
+    - /api/create
+    - /api/delete
+    allowedMethods: [POST, DELETE]
+    maxRequests: 6
+  timeoutSeconds: 180
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 90
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Delete the oa-lab-candidate model, run tools/profilectl cleanup --run-id <runId>, and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

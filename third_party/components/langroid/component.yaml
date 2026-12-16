@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: langroid
+  displayName: Langroid
+spec:
+  repository: https://github.com/langroid/langroid
+  license: MIT
+  category: llm-agent-application
+  ratioCount: true
+  compatibilityGroup: llm-agent-runtime
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - langroid
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/langroid/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

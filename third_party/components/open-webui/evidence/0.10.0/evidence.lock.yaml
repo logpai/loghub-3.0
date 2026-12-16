@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: open-webui
+  version: 0.10.0
+spec:
+  source: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+  finalUrl: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+  contentType: text/html; charset=utf-8
+  sha256: sha256:cba3addcf1b6dcda4e39d8b14a64554f438d2177dba1753ab7c364329863a593
+  size: 218352
+  acquiredAt: '2026-08-18T13:33:11Z'
+  file: third_party/components/open-webui/evidence/0.10.0/upstream-evidence.snapshot

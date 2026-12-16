@@ -140,7 +140,7 @@ celerybeat.pid
 
 # RabbitMQ
 mnesia/
-rabbitmq/
+/rabbitmq/
 rabbitmq-data/
 
 # ActiveMQ
@@ -221,3 +221,41 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Loghub-3.0
+.DS_Store
+.env.*
+!/.env.llm.example
+.runtime/
+*.key
+*.pem
+*.keytab
+*.p12
+*.pfx
+.netrc
+.npmrc
+id_rsa
+id_ed25519
+.ssh/
+.aws/
+credentials.json
+service-account*.json
+node_modules/
+coverage/
+
+# Local upstream source checkouts
+third_party/components/*/checkouts/
+
+# Immutable model blobs are acquired and verified from third_party/models.lock.yaml.
+third_party/models/*/manifests/
+third_party/models/*/blobs/
+
+# Office lock files
+~$*
+
+# Private dataset candidates and extracted telemetry
+loghub-3.0-*.zip
+/data/archives/
+*.pcap
+*.pcapng
+*.part

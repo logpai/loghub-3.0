@@ -1,0 +1,43 @@
+groups:
+  - name: oa-platform
+    rules:
+      - alert: OAIntegrationServiceDown
+        expr: up{job="oa-integration-service"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "OA Integration Service is unavailable"}
+      - alert: OARabbitMQDown
+        expr: up{job="rabbitmq"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "OA RabbitMQ metrics endpoint is unavailable"}
+      - alert: OADeadLetterQueueNotEmpty
+        expr: rabbitmq_queue_messages{queue="oa.dead.v1",vhost="oa"} > 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "OA dead-letter queue contains messages"}
+      - alert: OAEventQueueBacklog
+        expr: rabbitmq_queue_messages{queue=~"oa\\.(search\\.indexer|notifications)\\.v1",vhost="oa"} > 0
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "OA event queue backlog exceeds ten minutes"}
+      - alert: OAIntegrationHighErrorRate
+        expr: sum(rate(oa_http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(oa_http_requests_total[5m])), 0.001) > 0.01
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "OA Integration Service error rate exceeds one percent"}
+      - alert: OASearchIndexerRetrying
+        expr: increase(oa_search_events_total{result="retry"}[10m]) > 0
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "OA search indexer is retrying events"}
+      - alert: OAReconciliationDegraded
+        expr: oa_reconciliation_last_errors > 0
+        for: 15m
+        labels: {severity: warning}
+        annotations: {summary: "The latest OA attachment/index reconciliation has unresolved errors"}
+      - alert: OAAttachmentUploadFailures
+        expr: increase(oa_attachment_uploads_total{result="dependency_error"}[10m]) > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "OA attachment uploads are failing on a downstream dependency"}

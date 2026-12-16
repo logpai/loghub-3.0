@@ -1,0 +1,56 @@
+name: Verify public dataset
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read-all:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Use a clean cache
+        run: echo "LOGHUB_DATA_DIR=$RUNNER_TEMP/loghub-3.0" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check public URLs and release tag
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from tools.release_data import all_sources, manifest
+
+          tag = os.environ.get("RELEASE_TAG")
+          for split, path in all_sources().items():
+              assert path is None, f"Unexpected local asset for {split}"
+              item = manifest()["splits"][split]
+              if tag:
+                  assert item["url"].endswith(f"/releases/download/{tag}/{item['filename']}")
+          PY
+      - name: Read every file as an anonymous user
+        run: |
+          python3 quickstart.py
+          sha256sum "$LOGHUB_DATA_DIR"/analysis/{analysis,pairs}.csv > "$RUNNER_TEMP/results.sha256"
+      - name: Repeat without downloads and compare both tables
+        run: |
+          python3 - <<'PY'
+          from unittest.mock import patch
+          import quickstart
+
+          with patch("tools.release_data.urlopen", side_effect=AssertionError("Unexpected download")):
+              quickstart.run()
+          PY
+          sha256sum -c "$RUNNER_TEMP/results.sha256"
+      - name: Verify the complete raw-log evaluation
+        run: |
+          python3 evaluate.py | tee "$RUNNER_TEMP/evaluation.txt"
+          grep -F 'Evaluated 698 runs across 349 pairs.' "$RUNNER_TEMP/evaluation.txt"

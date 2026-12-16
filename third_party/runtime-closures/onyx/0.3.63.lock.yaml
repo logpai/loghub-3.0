@@ -1,0 +1,39 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: onyx
+  version: 0.3.63
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: docker.io/danswer/danswer-backend:v0.3.63
+    digest: sha256:9d83131e0fd0a40b503f1a72736e3a21b1301b8b61364ae974dd7b3586091dab
+    status: verified
+  - id: web
+    type: oci-image
+    reference: docker.io/danswer/danswer-web-server:v0.3.63
+    digest: sha256:6d0af2bdbaa419aa20662240d5f5a52f6212c1a39696129f74204f7b08306880
+    status: verified
+  - id: model-server
+    type: oci-image
+    reference: docker.io/danswer/danswer-model-server:v0.3.63
+    digest: sha256:45a0beb28980231e18d9b11500291b909c5ab1f787b5691df0131b297801ce5a
+    status: verified
+  - id: database
+    type: oci-image
+    reference: docker.io/library/postgres:15.2-alpine
+    digest: sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c
+    status: verified
+  - id: search-index
+    type: oci-image
+    reference: docker.io/vespaengine/vespa:8.277.17
+    digest: sha256:2c2051d7eafb2cf6a2511b2e21cc5b68047f53fcad80857026ebe137e0fadfd2
+    status: verified
+  - id: reverse-proxy
+    type: oci-image
+    reference: docker.io/library/nginx:1.23.4-alpine
+    digest: sha256:02ffd439b71d9ea9408e449b568f65c0bbbb94bebd8750f1d80231ab6496008e
+    status: verified
+  dynamicInstallAllowed: false

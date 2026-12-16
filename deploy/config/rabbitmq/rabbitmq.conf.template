@@ -1,0 +1,8 @@
+# OAuth2-protected management UI (CVE-2026-67410 scenario prerequisite).
+# The issuer points at the deployed Keycloak realm; the management UI
+# renders its bootstrap script reference from these settings.
+management.oauth_enabled = true
+management.oauth_client_id = oa-rabbitmq-management
+management.oauth_client_secret = ${OA_RABBITMQ_OAUTH_CLIENT_SECRET}
+management.oauth_provider_url = http://keycloak:8080/realms/oa
+auth_oauth2.resource_server_id = oa-rabbitmq

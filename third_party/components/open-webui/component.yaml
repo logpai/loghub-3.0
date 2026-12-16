@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: open-webui
+  displayName: Open WebUI
+spec:
+  repository: https://github.com/open-webui/open-webui
+  license: Open WebUI License
+  category: llm-agent-application
+  ratioCount: true
+  compatibilityGroup: llm-chat
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - open-webui
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/open-webui/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

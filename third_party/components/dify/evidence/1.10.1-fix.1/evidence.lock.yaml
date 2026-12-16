@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: dify
+  version: 1.10.1-fix.1
+spec:
+  source: https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+  finalUrl: https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+  contentType: text/html; charset=utf-8
+  sha256: sha256:241800b47407bed11b38e895d6bc7d4ac5fb40f08bf27069865e85a93e6ffbd3
+  size: 213375
+  acquiredAt: '2026-08-18T11:26:33Z'
+  file: third_party/components/dify/evidence/1.10.1-fix.1/upstream-evidence.snapshot

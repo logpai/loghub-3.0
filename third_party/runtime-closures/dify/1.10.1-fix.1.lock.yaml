@@ -1,0 +1,59 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: dify
+  version: 1.10.1-fix.1
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: docker.io/langgenius/dify-api:1.10.1-fix.1
+    digest: sha256:3531bc42e27df730d605c7681027927ce77e67721085d92c6f3f2e4316354046
+    status: verified
+  - id: web
+    type: oci-image
+    reference: docker.io/langgenius/dify-web:1.10.1-fix.1
+    digest: sha256:c306ac577912a19fab9a0f9f40faea5d47abd73378cf899c6b828ec6e5060800
+    status: verified
+  - id: sandbox
+    type: oci-image
+    reference: docker.io/langgenius/dify-sandbox:0.2.12
+    digest: sha256:4e65e8a351a2b17d11750b65403527a347e5cb938bc2271521ca7d689c008ad3
+    status: verified
+  - id: plugin-daemon
+    type: oci-image
+    reference: docker.io/langgenius/dify-plugin-daemon:0.4.1-local
+    digest: sha256:cc0ff3c59d51c97147a052c2e9e288624ec3a72536c4876610f85dd3b1246ee2
+    status: verified
+  - id: migration-shell
+    type: oci-image
+    reference: docker.io/library/busybox:latest
+    digest: sha256:dc2d74b28e4cf8984fa52af1f39bc7c3d9c73760b41a74d629f5d11b1ab28616
+    status: verified
+  - id: database
+    type: oci-image
+    reference: docker.io/library/postgres:15-alpine
+    digest: sha256:fe0737ba566a2c5b2a28f34433c0a423261900ec17b9bf7ad115e1aae7e57f1b
+    status: verified
+  - id: cache
+    type: oci-image
+    reference: docker.io/library/redis:6-alpine
+    digest: sha256:ec5e187c913d422cdf60f4216a5fdfb95246792c6de6fe21ff5bed75cbfc8c23
+    status: verified
+  - id: egress-proxy
+    type: oci-image
+    reference: docker.io/ubuntu/squid:latest
+    digest: sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+    status: verified
+  - id: reverse-proxy
+    type: oci-image
+    reference: docker.io/library/nginx:latest
+    digest: sha256:8541484afbc9c8a5a8a99b379568ebbc957f658583ec9448fc43104229c03cf8
+    status: verified
+  - id: vector-store
+    type: oci-image
+    reference: docker.io/semitechnologies/weaviate:1.27.0
+    digest: sha256:53fa576934f8e2c9130dc3a61a0f9b7d9330fe0ff456ccb37db05d03b700abc9
+    status: verified
+  dynamicInstallAllowed: false

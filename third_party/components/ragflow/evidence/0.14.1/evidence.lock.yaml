@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: ragflow
+  version: 0.14.1
+spec:
+  source: https://github.com/infiniflow/ragflow/pull/3530
+  finalUrl: https://github.com/infiniflow/ragflow/pull/3530
+  contentType: text/html; charset=utf-8
+  sha256: sha256:5275d2d43e23e9a1516d9681f80618df6a16d6d8a3cf0e401fd0674d5f1dacaa
+  size: 267062
+  acquiredAt: '2026-08-18T12:40:48Z'
+  file: third_party/components/ragflow/evidence/0.14.1/upstream-evidence.snapshot

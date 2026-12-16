@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: keycloak
+  version: 26.4.5
+spec:
+  source: https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+  finalUrl: https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+  contentType: text/html; charset=utf-8
+  sha256: sha256:96e120a4245e710873e67b5467e63d4496facdb7ff607a762a366e3a1b8fdbe7
+  size: 209401
+  acquiredAt: '2026-08-18T12:30:38Z'
+  file: third_party/components/keycloak/evidence/26.4.5/upstream-evidence.snapshot

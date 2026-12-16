@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: DefectApprovalRecord
+metadata:
+  id: autogen-studio-extension-resolution
+  requestedBy: oa-security-lab-operator
+spec:
+  status: granted
+  scenarioId: autogen-studio-extension-resolution
+  manifestSha256: 14a43a027b93c0ef08abf9f9f2d6a564be476173088a85b551caab372ce5e67f
+  reason: 'Approved build-time diagnostic: GH-6580 is observed from the resolved
+    dependency closure already recorded inside the locked runtime images. The probe
+    performs no installation, no network access, and no product state change.'
+  grantedAt: '2026-11-05T00:00:00Z'

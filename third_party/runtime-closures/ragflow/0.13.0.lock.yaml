@@ -1,0 +1,34 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: ragflow
+  version: 0.13.0
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: docker.io/infiniflow/ragflow:v0.13.0
+    digest: sha256:763080b2adba5ee1b5d616a90908504bfb4407f1b15b40b626bda7f1c9d32496
+    status: verified
+  - id: search
+    type: oci-image
+    reference: docker.elastic.co/elasticsearch/elasticsearch:8.11.3
+    digest: sha256:2892d2363c3c12c5ed54c64faf89e3a19d633d8dd0d190d0bffe03035ff099b3
+    status: verified
+  - id: database
+    type: oci-image
+    reference: docker.io/library/mysql:8.0.39
+    digest: sha256:ccb8f749bb5e59f9f8f03bf7282c7ef27a93a1814a24f0a8a926fb4e19b7fb97
+    status: verified
+  - id: object-store
+    type: oci-image
+    reference: quay.io/minio/minio:RELEASE.2023-12-20T01-00-02Z
+    digest: sha256:5702ea3614203466e8e6616469e460567dc0c82def5a024a90426b25ee4a4d23
+    status: verified
+  - id: cache
+    type: oci-image
+    reference: docker.io/library/redis:7.2.4
+    digest: sha256:5a93f6b2e391b78e8bd3f9e7e1e1e06aeb5295043b4703fb88392835cec924a0
+    status: verified
+  dynamicInstallAllowed: false

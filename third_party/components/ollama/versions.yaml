@@ -1,0 +1,121 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: ollama
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/ollama/ollama
+    license: MIT
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - copyright-notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 0.17.0
+    sourceRef: v0.17.0
+    bugRefs:
+    - CVE-2026-7482
+    - GHSA-x8qc-fggm-mpqg
+    fixedIn:
+    - 0.17.1
+    evidence: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+    image: docker.io/ollama/ollama:0.17.0
+    sourceCommit: 06edabdde1174bd31c1d93f3d9e5efc2d9504806
+    digest: sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:36:54Z'
+      resultLog: docs/component-notes/compatibility/ollama/0.17.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/ollama/checkouts/0.17.0
+      treeSha256: sha256:58beb85de09490c0b4ef7053e86c3b42755807370cbd129728fd24820c936b6c
+    evidenceSnapshot:
+      source: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+      finalUrl: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+      contentType: text/html; charset=utf-8
+      sha256: sha256:808e39a6043013c4bfa477440fc22f247015c73b595715acfeeca8825234d1a1
+      size: 187046
+      acquiredAt: '2026-08-18T11:26:33Z'
+      file: third_party/components/ollama/evidence/0.17.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 06edabdde1174bd31c1d93f3d9e5efc2d9504806
+      sourcePath: LICENSE
+      sha256: sha256:5934ed2ce0d15154bcdb9c85203210abac0da4314af34081e36df4599f90b226
+      file: third_party/components/ollama/evidence/0.17.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:29Z'
+    runtimeClosure: third_party/runtime-closures/ollama/0.17.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+    reproductionTest: tests/component-compatibility/ollama/gguf_tensor_bounds.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/ollama/0.17.0.json
+      resultLogSha256: sha256:4cd407fa45661170712641ed0f29316ecf3780aceb55de7e1876a44b6b1b2b3a
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 0.32.14
+    source: https://github.com/ollama/ollama/releases/tag/v0.32.14
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 0.17.1
+    sourceRef: v0.17.1
+    image: docker.io/ollama/ollama:0.17.1
+    sourceCommit: 9bf41969f0c23d2ee980d7f092f5f80ea4521d2a
+    digest: sha256:39af4e4d15aaf997ec5957a8a22e5002ee81b15f5b2d45a3bc0ff9b7934599a6
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:36:55Z'
+      resultLog: docs/component-notes/compatibility/ollama/0.17.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/ollama/checkouts/0.17.1
+      treeSha256: sha256:d046aff27783dba3873efe6e5c49a311e697e55340d8c4687b5ba079193e57b1
+    evidenceSnapshot:
+      source: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+      finalUrl: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+      contentType: text/html; charset=utf-8
+      sha256: sha256:37dff48fdc5f6bc4a43df623a20e9ab35b26382c1d3468fed3cf2ee70e80c0a6
+      size: 187044
+      acquiredAt: '2026-08-18T13:33:18Z'
+      file: third_party/components/ollama/evidence/0.17.1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 9bf41969f0c23d2ee980d7f092f5f80ea4521d2a
+      sourcePath: LICENSE
+      sha256: sha256:5934ed2ce0d15154bcdb9c85203210abac0da4314af34081e36df4599f90b226
+      file: third_party/components/ollama/evidence/0.17.1/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:29Z'
+    fixesBugRefs:
+    - CVE-2026-7482
+    - GHSA-x8qc-fggm-mpqg
+    fixEvidence: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+    fixRefs:
+    - https://github.com/ollama/ollama/pull/14406
+    fixCommit: 88d57d0483cca907e0b23a968c83627a20b21047
+    runtimeClosure: third_party/runtime-closures/ollama/0.17.1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/ollama/gguf_tensor_bounds.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/ollama/0.17.1.json
+      resultLogSha256: sha256:e94b1a45ab5db70b0220ad9d0c6247487aa6bf01b76ae57c2b8651a2cbe2628d
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

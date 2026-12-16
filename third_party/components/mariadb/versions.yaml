@@ -1,0 +1,121 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: mariadb
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/MariaDB/server
+    license: GPL-2.0-only
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - source-offer
+    - copyright-notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 10.11.6
+    sourceRef: mariadb-10.11.6
+    bugRefs:
+    - MDEV-29362
+    fixedIn:
+    - 10.11.7
+    evidence: https://jira.mariadb.org/browse/MDEV-29362
+    image: docker.io/library/mariadb:10.11.6
+    sourceCommit: fecd78b83785d5ae96f2c6ff340375be803cd299
+    digest: sha256:e846701e66dcc95a3f90d161cc3dfc2e4ff96f0699ee4fb93b0bfdab94158570
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:35:11Z'
+      resultLog: docs/component-notes/compatibility/mariadb/10.11.6.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/mariadb/checkouts/10.11.6
+      treeSha256: sha256:5fd8106ba8e139a77d7211689fe4d9200eede4de5baca60625297b730cb97bad
+    evidenceSnapshot:
+      source: https://jira.mariadb.org/browse/MDEV-29362
+      finalUrl: https://jira.mariadb.org/browse/MDEV-29362
+      contentType: text/html;charset=UTF-8
+      sha256: sha256:b2689ce70fca2617d762c4ae10c28906e6a11f2a649d3c5e33edbee23b4ebe4a
+      size: 280273
+      acquiredAt: '2026-08-18T13:54:31Z'
+      file: third_party/components/mariadb/evidence/10.11.6/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: fecd78b83785d5ae96f2c6ff340375be803cd299
+      sourcePath: COPYING
+      sha256: sha256:240a15a1d0f34d3abca462cdb7e5fb89470967563f16b0e71169e51c1e74cf2b
+      file: third_party/components/mariadb/evidence/10.11.6/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:28Z'
+    runtimeClosure: third_party/runtime-closures/mariadb/10.11.6.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://jira.mariadb.org/browse/MDEV-29362
+    reproductionTest: tests/component-compatibility/mariadb/constant_subquery_crash.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/mariadb/10.11.6.json
+      resultLogSha256: sha256:1aef73da5121d228a233b5358fb7f6f5266414c303427f5953315189af4cf04f
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 12.3.2
+    source: https://github.com/MariaDB/server/releases
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 10.11.7
+    sourceRef: mariadb-10.11.7
+    image: docker.io/library/mariadb:10.11.7
+    sourceCommit: 87e13722a95af5d9378d990caf48cb6874439347
+    digest: sha256:27292753bb759cd22be72e3c8192f1259ef47010c8634b5da0bc886845efe9fd
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:35:37Z'
+      resultLog: docs/component-notes/compatibility/mariadb/10.11.7.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/mariadb/checkouts/10.11.7
+      treeSha256: sha256:f7811dc31475e41abf66d7515e275cd7a4e76a75ab9cddd6c3f85f0b45278dc7
+    evidenceSnapshot:
+      source: https://jira.mariadb.org/browse/MDEV-29362
+      finalUrl: https://jira.mariadb.org/browse/MDEV-29362
+      contentType: text/html;charset=UTF-8
+      sha256: sha256:8b655552bf71fa03ffd2aaf316f7699fd2c353c95077ab62c36f011280bb1afa
+      size: 280273
+      acquiredAt: '2026-08-18T13:54:32Z'
+      file: third_party/components/mariadb/evidence/10.11.7/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 87e13722a95af5d9378d990caf48cb6874439347
+      sourcePath: COPYING
+      sha256: sha256:240a15a1d0f34d3abca462cdb7e5fb89470967563f16b0e71169e51c1e74cf2b
+      file: third_party/components/mariadb/evidence/10.11.7/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:28Z'
+    fixesBugRefs:
+    - MDEV-29362
+    fixEvidence: https://jira.mariadb.org/browse/MDEV-29362
+    fixRefs:
+    - https://jira.mariadb.org/browse/MDEV-29362
+    - https://github.com/MariaDB/server/commit/832e96deb6f368591dcb35a4fa33b2fd770aa17a
+    fixCommit: 832e96deb6f368591dcb35a4fa33b2fd770aa17a
+    runtimeClosure: third_party/runtime-closures/mariadb/10.11.7.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/mariadb/constant_subquery_crash.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/mariadb/10.11.7.json
+      resultLogSha256: sha256:be31762c0b1aed1827c8452f1e759e978dcd4f6f89e96785524f0a5907d34238
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

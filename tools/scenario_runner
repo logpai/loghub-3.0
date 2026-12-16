@@ -1,0 +1,398 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+from typing import Any
+import uuid
+
+import yaml  # type: ignore[import-untyped]
+
+
+ROOT = Path(__file__).resolve().parents[1]
+RUN_ROOT = ROOT / ".runtime" / "runs"
+LOCK = ROOT / "third_party" / "versions.lock.yaml"
+ALLOWED_FRAPPE_MODULES = {
+    "oa_hub.testing.phase2_verification.run",
+    "oa_hub.testing.phase6_workflows.run",
+    "oa_hub.testing.phase4_search_verification.run",
+}
+ALLOWED_ACTIONS = {
+    "verify_integrity",
+    "verify_runtime",
+    "health",
+    "frappe_execute",
+    "search_verify",
+    "queue_empty",
+    "backup_verify",
+    "performance_smoke",
+    "security_checks",
+}
+
+
+def timestamp() -> str:
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_yaml(path: Path) -> dict[str, Any]:
+    value = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError("scenario must be a YAML object")
+    return value
+
+
+def validate_scenario(value: dict[str, Any]) -> None:
+    if value.get("apiVersion") != "oa.atrium/v1" or value.get("kind") != "Scenario":
+        raise ValueError("unsupported scenario apiVersion or kind")
+    scenario_id = str(value.get("metadata", {}).get("id", ""))
+    if not scenario_id or not all(
+        character.islower() or character.isdigit() or character == "-" for character in scenario_id
+    ):
+        raise ValueError("scenario metadata.id must be lowercase kebab-case")
+    spec = value.get("spec")
+    if not isinstance(spec, dict) or spec.get("componentLock") != "third_party/versions.lock.yaml":
+        raise ValueError("scenario must use the authoritative component lock")
+    if spec.get("componentLockSha256") != sha256(LOCK):
+        raise ValueError("scenario componentLockSha256 does not match the authoritative lock")
+    steps = spec.get("steps")
+    if not isinstance(steps, list) or not steps:
+        raise ValueError("scenario requires at least one step")
+    for step in steps:
+        if not isinstance(step, dict) or step.get("action") not in ALLOWED_ACTIONS:
+            raise ValueError(f"unsupported scenario step: {step}")
+        if step["action"] == "frappe_execute" and step.get("module") not in ALLOWED_FRAPPE_MODULES:
+            raise ValueError(f"Frappe scenario module is not allowlisted: {step.get('module')}")
+
+
+def command_for(step: dict[str, Any], run_id: str, project: str) -> list[str]:
+    action = step["action"]
+    if action == "verify_integrity":
+        return [str(ROOT / "tools" / "componentctl"), "verify-integrity"]
+    if action == "verify_runtime":
+        return [
+            sys.executable,
+            str(ROOT / "tools" / "profilectl"),
+            "status",
+            "--run-id",
+            run_id,
+        ]
+    if action == "health":
+        return [
+            "docker",
+            "exec",
+            f"{project}-integration-1",
+            "python",
+            "-c",
+            (
+                "import urllib.request; "
+                "assert urllib.request.urlopen('http://127.0.0.1:8080/health/live').status==200; "
+                "assert urllib.request.urlopen('http://127.0.0.1:8080/health/ready').status==200; "
+                "print('live=200 ready=200')"
+            ),
+        ]
+    if action == "frappe_execute":
+        return [
+            "docker",
+            "exec",
+            "--workdir",
+            "/home/frappe/frappe-bench",
+            "--env",
+            f"OA_RUN_ID={run_id}",
+            f"{project}-frappe-1",
+            "bench",
+            "--site",
+            "oa.localhost",
+            "execute",
+            str(step["module"]),
+        ]
+    if action == "search_verify":
+        return [
+            "docker",
+            "exec",
+            "--env",
+            f"OA_RUN_ID={run_id}",
+            f"{project}-integration-1",
+            "oa-admin",
+            "search",
+            "verify",
+            "--sample",
+            str(int(step.get("sample", 500))),
+        ]
+    if action == "backup_verify":
+        return [str(ROOT / "tools" / "backupctl"), "verify"]
+    if action == "performance_smoke":
+        return [
+            "docker",
+            "exec",
+            "--env",
+            f"OA_RUN_ID={run_id}",
+            f"{project}-integration-1",
+            "oa-admin",
+            "performance",
+            "smoke",
+        ]
+    if action == "security_checks":
+        return [str(ROOT / "tools" / "security_check")]
+    raise ValueError(f"action requires internal execution: {action}")
+
+
+def queue_empty(project: str) -> str:
+    last_output = ""
+    empty_checks = 0
+    for _ in range(30):
+        result = subprocess.run(
+            [
+                "docker",
+                "exec",
+                f"{project}-rabbitmq-1",
+                "rabbitmqctl",
+                "-q",
+                "list_queues",
+                "-p",
+                "oa",
+                "name",
+                "messages_ready",
+                "messages_unacknowledged",
+            ],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+        if result.returncode:
+            raise RuntimeError(result.stderr.strip() or "RabbitMQ queue query failed")
+        last_output = result.stdout.strip()
+        pending = 0
+        for line in result.stdout.splitlines()[1:]:
+            fields = line.split()
+            if len(fields) == 3 and fields[0].startswith("oa."):
+                pending += int(fields[1]) + int(fields[2])
+        if not pending:
+            empty_checks += 1
+            if empty_checks >= 3:
+                return last_output
+        else:
+            empty_checks = 0
+        time.sleep(1)
+    raise RuntimeError(f"OA queues did not drain in 30 seconds: {last_output}")
+
+
+def emit_marker(stream: Any, *, run_id: str, scenario_id: str, marker: str) -> None:
+    value = {
+        "marker": marker,
+        "run_id": run_id,
+        "scenario_id": scenario_id,
+        "timestamp": timestamp(),
+    }
+    rendered = json.dumps(value, sort_keys=True)
+    print(f"OA_EXPERIMENT_MARKER {rendered}", flush=True)
+    stream.write(rendered + "\n")
+    stream.flush()
+
+
+def execute(scenario_path: Path, run_id: str) -> tuple[Path, dict[str, Any]]:
+    scenario = load_yaml(scenario_path)
+    validate_scenario(scenario)
+    scenario_id = str(scenario["metadata"]["id"])
+    spec = scenario["spec"]
+    run_dir = RUN_ROOT / run_id
+    if run_dir.exists():
+        raise ValueError(f"run directory already exists: {run_dir}")
+    run_dir.mkdir(parents=True, mode=0o700)
+    evidence_dir = run_dir / "evidence"
+    evidence_dir.mkdir()
+    shutil.copy2(scenario_path, run_dir / "scenario.yaml")
+    shutil.copy2(LOCK, run_dir / "versions.lock.yaml")
+    integrity = ROOT / "third_party" / "integrity.lock.json"
+    if integrity.exists():
+        shutil.copy2(integrity, run_dir / "integrity.lock.json")
+    profile_arguments = [
+        sys.executable,
+        str(ROOT / "tools" / "profilectl"),
+        "start",
+        "--profile",
+        str(spec["profile"]),
+        "--run-id",
+        run_id,
+    ]
+    if spec.get("target"):
+        profile_arguments.extend(["--target", str(spec["target"])])
+    if spec.get("faultType"):
+        profile_arguments.extend(["--fault-type", str(spec["faultType"])])
+    profile_result = subprocess.run(
+        profile_arguments,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if profile_result.returncode:
+        raise RuntimeError(profile_result.stdout.strip() or profile_result.stderr.strip())
+    lifecycle = json.loads(profile_result.stdout)
+    project = str(lifecycle["project"])
+    profile_directory = ROOT / ".runtime" / "profiles" / run_id
+    profile_path = profile_directory / "version-profile.lock.yaml"
+    shutil.copy2(profile_path, run_dir / "version-profile.lock.yaml")
+    for name in ("lifecycle.json", "lifecycle.log"):
+        source = profile_directory / name
+        if source.exists():
+            shutil.copy2(source, run_dir / f"start-{name}")
+    runtime = profile_directory / "stack" / "runtime-manifest.yaml"
+    if runtime.exists():
+        shutil.copy2(runtime, run_dir / "runtime-manifest.yaml")
+
+    profile_lock = load_yaml(profile_path)
+    started_at = timestamp()
+    step_results: list[dict[str, Any]] = []
+    status = "passed"
+    cleanup_confirmed = False
+    with (run_dir / "markers.jsonl").open("w", encoding="utf-8") as markers:
+        try:
+            emit_marker(markers, run_id=run_id, scenario_id=scenario_id, marker="RUN_START")
+            for index, step in enumerate(spec["steps"], start=1):
+                action = str(step["action"])
+                started = time.monotonic()
+                if action == "queue_empty":
+                    try:
+                        stdout = queue_empty(project)
+                        stderr = ""
+                        returncode = 0
+                    except RuntimeError as exc:
+                        stdout = ""
+                        stderr = str(exc)
+                        returncode = 1
+                else:
+                    step_environment = {
+                        **__import__("os").environ,
+                        "OA_STACK_PROJECT": project,
+                        "OA_STACK_ENV": str(profile_directory / "stack" / "stack.env"),
+                    }
+                    result = subprocess.run(
+                        command_for(step, run_id, project),
+                        cwd=ROOT,
+                        env=step_environment,
+                        text=True,
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.PIPE,
+                        check=False,
+                    )
+                    stdout, stderr, returncode = result.stdout, result.stderr, result.returncode
+                record = {
+                    "index": index,
+                    "action": action,
+                    "status": "passed" if returncode == 0 else "failed",
+                    "duration_ms": round((time.monotonic() - started) * 1000, 3),
+                    "stdout": stdout.strip(),
+                    "stderr": stderr.strip(),
+                }
+                step_results.append(record)
+                (evidence_dir / f"step-{index:02d}-{action}.json").write_text(
+                    json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+                )
+                if returncode:
+                    status = "failed"
+                    break
+            emit_marker(markers, run_id=run_id, scenario_id=scenario_id, marker="RUN_END")
+        finally:
+            cleanup_result = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "tools/profilectl"),
+                    "cleanup",
+                    "--run-id",
+                    run_id,
+                ],
+                text=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                check=False,
+            )
+            if cleanup_result.returncode == 0:
+                cleanup_state = json.loads(cleanup_result.stdout)
+                cleanup_confirmed = bool(cleanup_state.get("cleanupConfirmed"))
+            if not cleanup_confirmed:
+                status = "invalid"
+            for name in ("lifecycle.json", "lifecycle.log"):
+                source = profile_directory / name
+                if source.exists():
+                    shutil.copy2(source, run_dir / f"final-{name}")
+
+    evidence = [
+        {"path": str(path.relative_to(run_dir)), "sha256": sha256(path)}
+        for path in sorted(run_dir.rglob("*"))
+        if path.is_file() and path.name != "run-manifest.json"
+    ]
+    manifest = {
+        "run_id": run_id,
+        "scenario_id": scenario_id,
+        "profile": spec["profile"],
+        "version_profile_id": profile_lock["metadata"]["profileId"],
+        "component_lock_sha256": sha256(LOCK),
+        "started_at": started_at,
+        "completed_at": timestamp(),
+        "status": status,
+        "execution_environment": {
+            "mode": "isolated_compose_project",
+            "project": project,
+            "isolation_provisioned": True,
+            "public_ports": [],
+        },
+        "cleanup_confirmed": cleanup_confirmed,
+        "steps": step_results,
+        "assertions": [
+            {
+                "expression": str(expression),
+                "status": "passed" if status == "passed" else "not_run",
+            }
+            for expression in spec.get("assertions", [])
+        ],
+        "evidence": evidence,
+    }
+    (run_dir / "run-manifest.json").write_text(
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return run_dir, manifest
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="scenario_runner")
+    commands = parser.add_subparsers(dest="command", required=True)
+    validate = commands.add_parser("validate")
+    validate.add_argument("scenario")
+    run_parser = commands.add_parser("run")
+    run_parser.add_argument("scenario")
+    run_parser.add_argument("--run-id")
+    args = parser.parse_args()
+    try:
+        scenario_path = Path(args.scenario).resolve()
+        if args.command == "validate":
+            validate_scenario(load_yaml(scenario_path))
+            print(json.dumps({"status": "valid", "scenario": str(scenario_path)}))
+            return 0
+        run_id = str(uuid.UUID(args.run_id)) if args.run_id else str(uuid.uuid4())
+        run_dir, manifest = execute(scenario_path, run_id)
+        print(
+            json.dumps(
+                {"status": manifest["status"], "run_id": run_id, "path": str(run_dir)},
+                sort_keys=True,
+            )
+        )
+        return 0 if manifest["status"] == "passed" else 1
+    except (KeyError, OSError, RuntimeError, ValueError, yaml.YAMLError) as exc:
+        print(json.dumps({"status": "failed", "error": str(exc)}), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,12 @@
+apiVersion: oa.atrium/v1
+kind: ToolCatalog
+tools:
+  - {name: get_request, mode: read-only, endpoint: /internal/v1/tools/get-request, requiredRoles: [oa_ai_user, oa_ai_builder, oa_ai_reviewer], requiresHumanApproval: false, timeoutSeconds: 10, maxAttempts: 2}
+  - {name: list_my_requests, mode: read-only, endpoint: /internal/v1/tools/list-my-requests, requiredRoles: [oa_ai_user, oa_ai_builder, oa_ai_reviewer], requiresHumanApproval: false, timeoutSeconds: 10, maxAttempts: 2}
+  - {name: retrieve_authorized_document, mode: read-only, endpoint: /internal/v1/tools/retrieve-authorized-document, requiredRoles: [oa_ai_user, oa_ai_builder, oa_ai_reviewer], requiresHumanApproval: false, timeoutSeconds: 10, maxAttempts: 2}
+  - {name: search_policy, mode: read-only, endpoint: /internal/v1/tools/search-policy, requiredRoles: [oa_ai_user, oa_ai_builder, oa_ai_reviewer], requiresHumanApproval: false, timeoutSeconds: 10, maxAttempts: 2}
+  - {name: get_workflow_status, mode: read-only, endpoint: /internal/v1/tools/get-workflow-status, requiredRoles: [oa_ai_user, oa_ai_builder, oa_ai_reviewer], requiresHumanApproval: false, timeoutSeconds: 10, maxAttempts: 2}
+  - {name: create_draft, mode: mutation, endpoint: /internal/v1/tools/create-draft, requiredRoles: [oa_ai_user, oa_ai_builder], requiresHumanApproval: true, timeoutSeconds: 15, maxAttempts: 1}
+  - {name: attach_generated_report, mode: mutation, endpoint: /internal/v1/tools/attach-generated-report, requiredRoles: [oa_ai_user, oa_ai_builder], requiresHumanApproval: true, timeoutSeconds: 30, maxAttempts: 1}
+  - {name: add_comment, mode: mutation, endpoint: /internal/v1/tools/add-comment, requiredRoles: [oa_ai_user], requiresHumanApproval: true, timeoutSeconds: 10, maxAttempts: 1}
+  - {name: submit_request, mode: mutation, endpoint: /internal/v1/tools/submit-request, requiredRoles: [oa_ai_user], requiresHumanApproval: true, timeoutSeconds: 10, maxAttempts: 1}

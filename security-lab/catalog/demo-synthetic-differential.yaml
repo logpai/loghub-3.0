@@ -1,0 +1,65 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: demo-synthetic-differential
+  labels:
+    purpose: synthetic-demonstration
+spec:
+  component: demonstration
+  defectRefs: [SYNTHETIC-DEMO-001]
+  capability: Synthetic differential demonstration for the Defect Scenario Lab
+  executor: demo_synthetic_marker_v1
+  safetyClass: read-only
+  interface: synthetic
+  executionPath: synthetic
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions: []
+  fixture:
+    synthetic: true
+    description: Bounded synthetic marker used to demonstrate opposite channel behavior.
+    credentialScope: none
+    data:
+      marker: oa-lab-synthetic-marker
+  trigger:
+    operation: expose_marker
+    input: probe
+  vulnerableExpectation:
+    observables:
+    - name: marker_exposed
+      condition: equals
+      value: 'true'
+    - name: marker_digest
+      condition: equals
+      value: 2e48c5dc88d4d94d618817add75c4e6d
+  fixedExpectation:
+    observables:
+    - name: marker_exposed
+      condition: equals
+      value: 'false'
+    - name: marker_digest
+      condition: equals
+      value: ''
+  observables: [marker_exposed, marker_digest, invocation_count]
+  accessPolicy:
+    allowedHosts: []
+    allowedPaths: []
+    allowedMethods: []
+    maxRequests: 1
+  timeoutSeconds: 30
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 10
+  redaction:
+    patterns:
+    - SYNTHETIC-SECRET-[A-Z0-9]+
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    failureRecovery: Delete .runtime/defect-runs/<run-id> and re-run ./dev defect-compare demo-synthetic-differential.
+  noUpstreamSourceModification: true

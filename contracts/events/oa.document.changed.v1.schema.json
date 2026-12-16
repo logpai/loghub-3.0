@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/oa.document.changed.v1.schema.json",
+  "title": "OA document changed v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["specversion", "id", "type", "source", "subject", "time", "trace_id", "data"],
+  "properties": {
+    "specversion": {"const": "1.0"},
+    "id": {"type": "string", "format": "uuid"},
+    "type": {"const": "oa.document.changed.v1"},
+    "source": {"const": "oa_hub"},
+    "subject": {"type": "string"},
+    "time": {"type": "string", "format": "date-time"},
+    "trace_id": {"type": "string", "minLength": 16},
+    "run_id": {"type": ["string", "null"]},
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attachment_id", "request_id", "filename", "previous_etag", "etag", "status", "version"],
+      "properties": {
+        "attachment_id": {"type": "string", "pattern": "^att_[a-f0-9]{32}$"},
+        "request_id": {"type": "string", "format": "uuid"},
+        "filename": {"type": "string"},
+        "previous_etag": {"type": ["string", "null"]},
+        "etag": {"type": "string"},
+        "status": {"type": "string"},
+        "version": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

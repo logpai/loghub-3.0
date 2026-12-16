@@ -1,0 +1,87 @@
+apiVersion: oa.atrium/v1
+kind: ComponentSelections
+metadata:
+  updatedAt: '2026-11-17T12:41:10Z'
+spec:
+  components:
+    apache-apisix:
+      version: 3.9.0
+      channel: current
+    etcd:
+      version: 3.4.9
+      channel: current
+    keycloak:
+      version: 26.4.5
+      channel: current
+    frappe:
+      version: v15.77.0
+      channel: current
+    erpnext:
+      version: v15.75.0
+      channel: current
+    mariadb:
+      version: 10.11.6
+      channel: current
+    redis:
+      version: 7.2.3
+      channel: current
+    rabbitmq:
+      version: 4.2.8
+      channel: current
+    opensearch:
+      version: 2.1.0
+      channel: current
+    nextcloud-server:
+      version: 31.0.0
+      channel: current
+    opentelemetry-collector-contrib:
+      version: 0.157.0
+      channel: current
+    prometheus:
+      version: 3.11.1
+      channel: current
+    ollama:
+      version: 0.17.0
+      channel: current
+    dify:
+      version: 1.10.1-fix.1
+      channel: current
+    langflow:
+      version: 1.8.1
+      channel: current
+    open-webui:
+      version: 0.9.6
+      channel: current
+    anythingllm:
+      version: 1.12.0
+      channel: current
+    librechat:
+      version: 0.8.2-rc1
+      channel: current
+    ragflow:
+      version: 0.13.0
+      channel: current
+    onyx:
+      version: 0.3.62
+      channel: current
+    lobehub:
+      version: 1.136.1
+      channel: current
+    langgraph:
+      version: 2.1.1
+      channel: current
+    praisonai:
+      version: v4.6.33
+      channel: current
+    langroid:
+      version: 0.62.0
+      channel: switchableBuggyVersions
+    n8n:
+      version: 2.29.7
+      channel: current
+    autogen-studio:
+      version: 0.4.2.1
+      channel: current
+    grafana:
+      version: 11.2.0
+      channel: current

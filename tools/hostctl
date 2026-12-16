@@ -1,0 +1,4 @@
+#!/usr/bin/env python3
+from defect_lab.host_collector import main
+
+raise SystemExit(main())

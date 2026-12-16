@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="30" viewBox="0 -2 112 30" role="img" aria-label="Dataset license for research and academic use">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #2b2043; stroke: #4f396f; }
+      g { stroke: #d4b8ff; }
+      text { fill: #d4b8ff; }
+    }
+  </style>
+  <rect x=".5" y=".5" width="111" height="25" rx="7" fill="#f1ecff" stroke="#dfd3fb"/>
+  <g transform="translate(9 5)" stroke="#6440a5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+    <path d="M8 1.3 13.5 3.3V7.4C13.5 11 11 13.2 8 14.7 5 13.2 2.5 11 2.5 7.4V3.3ZM5.5 7.6 7.3 9.4 10.7 6"/>
+  </g>
+  <text x="65.5" y="17.3" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="12.5" font-weight="700" fill="#6440a5">Research</text>
+</svg>

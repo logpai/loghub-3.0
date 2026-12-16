@@ -1,0 +1,15 @@
+apiVersion: oa.atrium/v1
+kind: EgressPolicy
+default: deny
+allowedDestinations:
+  - {name: configured-model-provider, source: OA_LLM_API_BASE_URL, protocols: [https, http]}
+  - {name: internal-agent-control, host: agent-control, ports: [8080]}
+deniedCidrs:
+  - 0.0.0.0/8
+  - 100.64.0.0/10
+  - 169.254.0.0/16
+  - 224.0.0.0/4
+  - ::/128
+  - fe80::/10
+denyCloudMetadata: true
+denyArbitraryUrlTools: true

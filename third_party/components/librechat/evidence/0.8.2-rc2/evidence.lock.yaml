@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: librechat
+  version: 0.8.2-rc2
+spec:
+  source: https://github.com/danny-avila/LibreChat/pull/11184
+  finalUrl: https://github.com/danny-avila/LibreChat/pull/11184
+  contentType: text/html; charset=utf-8
+  sha256: sha256:351dd176b6316b4ca1738d922ce7c8d122534875780bcef3c5d616c68cf163d1
+  size: 279798
+  acquiredAt: '2026-08-18T12:40:39Z'
+  file: third_party/components/librechat/evidence/0.8.2-rc2/upstream-evidence.snapshot

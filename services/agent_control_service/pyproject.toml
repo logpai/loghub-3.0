@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oa-agent-control-service"
+version = "1.0.0"
+description = "Capability, approval, and tool-execution control plane for OA LLM agents"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "aio-pika==9.5.7",
+  "fastapi==0.116.1",
+  "httpx==0.28.1",
+  "opentelemetry-api==1.36.0",
+  "opentelemetry-exporter-otlp-proto-http==1.36.0",
+  "opentelemetry-instrumentation-httpx==0.57b0",
+  "opentelemetry-sdk==1.36.0",
+  "prometheus-client==0.22.1",
+  "pydantic-settings==2.10.1",
+  "pyjwt[crypto]==2.10.1",
+  "pyyaml==6.0.2",
+  "uvicorn==0.35.0",
+]
+
+[dependency-groups]
+dev = ["mypy==1.17.1", "pytest==8.4.1", "ruff==0.12.7", "types-pyyaml==6.0.12.20250516"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_control_service"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true

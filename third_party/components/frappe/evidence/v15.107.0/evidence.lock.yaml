@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: frappe
+  version: v15.107.0
+spec:
+  source: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+  finalUrl: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+  contentType: text/html; charset=utf-8
+  sha256: sha256:50bb1a613363ac9bf7bf9e124eb4753088a99f8bcb2876e694ad8614a1c1005e
+  size: 192640
+  acquiredAt: '2026-08-18T13:19:21Z'
+  file: third_party/components/frappe/evidence/v15.107.0/upstream-evidence.snapshot

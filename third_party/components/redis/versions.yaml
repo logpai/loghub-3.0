@@ -1,0 +1,207 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: redis
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/redis/redis
+    license: BSD-3-Clause
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - copyright-notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 7.2.3
+    sourceRef: 7.2.3
+    bugRefs:
+    - CVE-2023-41056
+    fixedIn:
+    - 7.2.4
+    evidence: https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+    image: docker.io/library/redis:7.2.3-bookworm
+    sourceCommit: 7f4bae817614988c43c3024402d16edcbf3b3277
+    digest: sha256:a7cee7c8178ff9b5297cb109e6240f5072cdaaafd775ce6b586c3c704b06458e
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:35:43Z'
+      resultLog: docs/component-notes/compatibility/redis/7.2.3.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/redis/checkouts/7.2.3
+      treeSha256: sha256:a66d121cbc201c1154f36f650db0c9b6d9bb0df7a7e4ebe9faa516351d8968be
+    evidenceSnapshot:
+      source: https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+      finalUrl: https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+      contentType: text/html; charset=utf-8
+      sha256: sha256:2b56c01a47011035b2924b909b114f396d74e0e291d545bb63c4b29a9b23d4b9
+      size: 202204
+      acquiredAt: '2026-08-18T13:54:33Z'
+      file: third_party/components/redis/evidence/7.2.3/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 7f4bae817614988c43c3024402d16edcbf3b3277
+      sourcePath: COPYING
+      sha256: sha256:97f0a15b7bbae580d2609dad2e11f1956ae167be296ab60f4691ab9c30ee9828
+      file: third_party/components/redis/evidence/7.2.3/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:27Z'
+    runtimeClosure: third_party/runtime-closures/redis/7.2.3.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+    reproductionTest: tests/component-compatibility/redis/sds_resize.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/redis/7.2.3.json
+      resultLogSha256: sha256:0feac53e6e18adf13998c41b4586a0a4e1cff13047e85ecc6f1f588bff91a532
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 8.8.0
+    source: https://github.com/redis/redis/releases
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 7.2.4
+    sourceRef: 7.2.4
+    image: docker.io/library/redis:7.2.4-bookworm
+    sourceCommit: d2c8a4b91e8c0e6aefd1f5bc0bf582cddbe046b7
+    digest: sha256:5a93f6b2e391b78e8bd3f9e7e1e1e06aeb5295043b4703fb88392835cec924a0
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:35:44Z'
+      resultLog: docs/component-notes/compatibility/redis/7.2.4.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/redis/checkouts/7.2.4
+      treeSha256: sha256:875de743ad94d8e4080b8d1dbc3b48a871c2a71cfdea6608e5828f0f7f348366
+    evidenceSnapshot:
+      source: https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+      finalUrl: https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+      contentType: text/html; charset=utf-8
+      sha256: sha256:3d6d5d44e51ccfed390e50bdb1e75c23223a48604d91fbfa977e7fd21fb43e16
+      size: 202205
+      acquiredAt: '2026-08-18T13:54:34Z'
+      file: third_party/components/redis/evidence/7.2.4/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: d2c8a4b91e8c0e6aefd1f5bc0bf582cddbe046b7
+      sourcePath: COPYING
+      sha256: sha256:97f0a15b7bbae580d2609dad2e11f1956ae167be296ab60f4691ab9c30ee9828
+      file: third_party/components/redis/evidence/7.2.4/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:27Z'
+    fixesBugRefs:
+    - CVE-2023-41056
+    - GHSA-xr47-pcmx-fq2m
+    fixEvidence: https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+    fixRefs:
+    - https://github.com/redis/redis/commit/5f5f298a4a071abf8f1d3b066c39d050ee1a03a7
+    fixCommit: 5f5f298a4a071abf8f1d3b066c39d050ee1a03a7
+    runtimeClosure: third_party/runtime-closures/redis/7.2.4.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/redis/sds_resize.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/redis/7.2.4.json
+      resultLogSha256: sha256:179fbf19333eaa2ab1cf2ddf74f8fc1576853798bf0a3996df57ca563d7a8095
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions:
+  - version: 6.2.5
+    sourceRef: 6.2.5
+    bugRefs:
+    - CVE-2021-32675
+    fixedIn:
+    - 6.2.6
+    evidence: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+    image: docker.io/library/redis:6.2.5
+    sourceCommit: db09f6eb2e70ae0661a0cd9ad9b58b9b566311a9
+    digest: sha256:c98f0230b5f1831f4f5dd764c4ea8ef11d3e3a1a3593278eb952373d97c82b27
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-16T18:25:00Z'
+      resultLog: docs/component-notes/compatibility/redis/6.2.5.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/redis/checkouts/6.2.5
+      treeSha256: sha256:348a5e287af9c65c18316581a36fdba5f56933c60872ba8ed3f41bc77790a84e
+    evidenceSnapshot:
+      source: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+      finalUrl: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+      contentType: text/html; charset=utf-8
+      sha256: sha256:dee3f99561b8fdf95e6d240ae49d04a7dc4c0c68eb7966068ad0c07e6d7ade94
+      size: 144706
+      acquiredAt: '2026-11-16T18:09:59Z'
+      file: third_party/components/redis/evidence/6.2.5/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: db09f6eb2e70ae0661a0cd9ad9b58b9b566311a9
+      sourcePath: COPYING
+      sha256: sha256:97f0a15b7bbae580d2609dad2e11f1956ae167be296ab60f4691ab9c30ee9828
+      file: third_party/components/redis/evidence/6.2.5/upstream-license.snapshot
+      recordedAt: '2026-11-16T18:24:12Z'
+    runtimeClosure: third_party/runtime-closures/redis/6.2.5.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+    reproductionTest: tests/component-compatibility/redis/multibulk_allocation.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/redis/6.2.5.json
+      resultLogSha256: sha256:e6c812091249cf5c596d8213e31cedd4e83b7c4390f1a2c96f327689858ab461
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latestVerifiedCompatible:
+    version: 6.2.6
+    sourceRef: 6.2.6
+    bugRefs: []
+    fixedIn: []
+    evidence: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+    image: docker.io/library/redis:6.2.6
+    sourceCommit: 4930d19e70c391750479951022e207e19111eb55
+    digest: sha256:b7fd1a2c89d09a836f659d72c52d27b9f71202c97014a47639f87c992e8c0f1b
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-16T18:31:59.200933Z'
+      resultLog: docs/component-notes/compatibility/redis/6.2.6.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/redis/checkouts/6.2.6
+      treeSha256: sha256:70240c25c22ede98194a05377e0ff65951d2071edf29ebdda627fa2b73b3be98
+    evidenceSnapshot:
+      source: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+      finalUrl: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+      contentType: text/html; charset=utf-8
+      sha256: sha256:82d1afc031041bfdad665f65794984228f17f7282bf3c8985ee2acbd86cbe112
+      size: 144706
+      acquiredAt: '2026-11-16T18:30:03Z'
+      file: third_party/components/redis/evidence/6.2.6/upstream-evidence.snapshot
+    licenseSnapshot: null
+    runtimeClosure: third_party/runtime-closures/redis/6.2.6.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+    reproductionTest: tests/component-compatibility/redis/multibulk_allocation.py
+    compatibility: {}
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+    fixesBugRefs:
+    - CVE-2021-32675
+    - GHSA-f6pw-v9gw-v64p
+    fixEvidence: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+    fixRefs:
+    - https://github.com/redis/redis/commit/5674b0057ff2903d43eaff802017eddf37c360f8
+    fixCommit: 5674b0057ff2903d43eaff802017eddf37c360f8

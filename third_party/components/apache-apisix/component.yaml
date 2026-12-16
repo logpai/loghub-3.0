@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: apache-apisix
+  displayName: Apache APISIX
+spec:
+  repository: https://github.com/apache/apisix
+  license: Apache-2.0
+  category: traditional-supporting
+  ratioCount: true
+  compatibilityGroup: edge-auth
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - apache-apisix
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/apache-apisix/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image
