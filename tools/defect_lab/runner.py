@@ -262,3 +262,36 @@ def catalog_report() -> dict[str, Any]:
         "coverageGaps": coverage_gaps,
         "catalogErrors": catalog_errors,
     }
+
+
+def _evaluate_expectations(
+    expectation: dict[str, Any], observables: dict[str, str]
+) -> list[dict[str, str]]:
+    records: list[dict[str, str]] = []
+    for entry in expectation["observables"]:
+        name = entry["name"]
+        condition = entry["condition"]
+        expected = str(entry.get("value", ""))
+        actual = observables.get(name)
+        if condition == "absent":
+            passed = actual is None
+        elif actual is None:
+            passed = False
+        elif condition == "equals":
+            passed = actual == expected
+        elif condition == "not-equals":
+            passed = actual != expected
+        elif condition == "contains":
+            passed = expected in actual
+        else:
+            passed = False
+        records.append(
+            {
+                "name": name,
+                "condition": condition,
+                "expected": expected,
+                "actual": "" if actual is None else actual,
+                "status": "passed" if passed else "failed",
+            }
+        )
+    return records

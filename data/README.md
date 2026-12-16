@@ -73,6 +73,29 @@ agent and build traces. Host journals, probe outputs and auxiliary Docker
 events stay outside the dataset. Recordings may contain lab credentials and
 session data. Treat them as untrusted input and never reuse recorded credentials.
 
+### Compare all 349 pairs
+
+Use the cached recordings directly with the offline analysis scripts.
+For example, run this from the repository root to compare log templates
+across every pair. Keep the five conditions separate because scenario IDs
+and round numbers can repeat across conditions.
+
+```python
+from pathlib import Path
+from tools.dataset_loader import Loghub3Dataset
+from tools.detection.d1_template_diff import run
+
+for condition, group in Loghub3Dataset.open_all().items():
+    out = Path(".runtime/analysis") / condition
+    summary = run(group.metadata_path, group.runs_root, out)
+    print(condition, summary["scenarioRounds"], out / "d1-summary.md")
+```
+
+Each directory contains `d1-results.jsonl` with one row per comparison and
+a summary. The fault condition compares injected faults with sham controls.
+Its paired differences have a different meaning from the attack outcomes.
+Use the single-run evaluator below for detection scores.
+
 ## Evaluate a detector
 
 After [setup](#get-the-full-recordings), edit `score` in [evaluate.py](../evaluate.py)

@@ -147,8 +147,9 @@ recordings in this release. The first row of the evaluation report uses the 240 
 and scoring rules from Table 4.
 
 See the [datasheet](docs/DATASHEET.md) for collection methods and limitations.
-The [evaluation scripts](tools/detection/) use the lab’s packed datasets under
-`.runtime/`. Check each script’s `--help` for input paths and dependencies.
+The [offline analysis guide](data/README.md#compare-all-349-pairs) shows how
+to run the template analysis on all five recording conditions directly from
+the cache. Check each [analysis script](tools/detection/) for its required inputs.
 The minimal-patch and external transfer studies use additional runs outside
 the 698-run dataset.
 
