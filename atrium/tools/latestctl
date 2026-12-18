@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+from datetime import UTC, datetime
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from typing import Any
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+
+import yaml  # type: ignore[import-untyped]
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOGS = ROOT / "third_party" / "components"
+REGISTRY = ROOT / "third_party" / "registry.yaml"
+GITHUB_REPOSITORY = re.compile(r"https://github\.com/([^/]+)/([^/]+)/?$")
+SEMVER = re.compile(r"(?<!\d)(\d+\.\d+(?:\.\d+)?(?:[-+][0-9A-Za-z.-]+)?)")
+
+
+def load_catalog(path: Path) -> dict[str, Any]:
+    value = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError(f"catalog is not a YAML object: {path}")
+    return value
+
+
+def active_catalog_paths() -> list[Path]:
+    registry = load_catalog(REGISTRY)
+    records = registry.get("spec", {}).get("components")
+    if not isinstance(records, list):
+        raise ValueError(f"registry component list is missing: {REGISTRY}")
+    paths: list[Path] = []
+    seen: set[str] = set()
+    for record in records:
+        if not isinstance(record, dict) or not record.get("id"):
+            raise ValueError(f"registry contains an invalid component record: {record!r}")
+        component = str(record["id"])
+        if component in seen:
+            raise ValueError(f"registry contains duplicate component: {component}")
+        seen.add(component)
+        path = CATALOGS / component / "versions.yaml"
+        if not path.is_file():
+            raise ValueError(f"active component catalog is missing: {path}")
+        paths.append(path)
+    return paths
+
+
+def normalized_release(tag: str, recorded: str) -> str:
+    match = SEMVER.search(tag)
+    if not match:
+        raise ValueError(f"release tag has no semantic version: {tag}")
+    version = match.group(1)
+    return f"v{version}" if recorded.startswith("v") else version
+
+
+def _stable_key(version: str) -> tuple[int, int, int] | None:
+    normalized = version.removeprefix("v")
+    if "-" in normalized or "+" in normalized:
+        return None
+    parts = normalized.split(".")
+    if len(parts) not in {2, 3} or any(not part.isdigit() for part in parts):
+        return None
+    numbers = [int(part) for part in parts]
+    return numbers[0], numbers[1], numbers[2] if len(numbers) == 3 else 0
+
+
+def _release_candidates(
+    owner: str, repository_name: str, recorded: str, token: str | None
+) -> list[tuple[tuple[int, int, int], str, str]]:
+    request = Request(
+        f"https://api.github.com/repos/{owner}/{repository_name}/releases?per_page=100",
+        headers={
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "oa-component-latestctl/0.1.0",
+            **({"Authorization": f"Bearer {token}"} if token else {}),
+        },
+    )
+    with urlopen(request, timeout=10) as response:  # noqa: S310 - fixed GitHub API origin
+        value = json.load(response)
+    if not isinstance(value, list):
+        raise ValueError(f"GitHub release response is incomplete: {owner}/{repository_name}")
+    candidates: list[tuple[tuple[int, int, int], str, str]] = []
+    for release in value:
+        if not isinstance(release, dict) or release.get("draft") or release.get("prerelease"):
+            continue
+        if not release.get("tag_name") or not release.get("html_url"):
+            continue
+        try:
+            version = normalized_release(str(release["tag_name"]), recorded)
+        except ValueError:
+            continue
+        key = _stable_key(version)
+        if key is not None:
+            candidates.append((key, version, str(release["html_url"])))
+    return candidates
+
+
+def choose_latest(
+    recorded: str,
+    recorded_source: str,
+    release_candidates: list[tuple[tuple[int, int, int], str, str]],
+    tag_candidates: list[tuple[tuple[int, int, int], str, str]],
+) -> tuple[str, str]:
+    recorded_key = _stable_key(recorded)
+    if recorded_key is None:
+        raise ValueError(f"recorded latest version is not stable semantic version: {recorded}")
+    best_release = max(release_candidates, key=lambda candidate: candidate[0], default=None)
+    if best_release is not None and best_release[0] >= recorded_key:
+        _key, version, source = best_release
+        return version, source
+    best_tag = max(tag_candidates, key=lambda candidate: candidate[0], default=None)
+    if best_tag is not None and best_tag[0] >= recorded_key:
+        _key, version, source = best_tag
+        return version, source
+    if not release_candidates and not tag_candidates:
+        raise ValueError("GitHub has no stable semantic release or tag")
+    return recorded, recorded_source
+
+
+def latest_release(
+    repository: str, recorded: str, recorded_source: str, token: str | None
+) -> tuple[str, str]:
+    match = GITHUB_REPOSITORY.fullmatch(repository)
+    if not match:
+        raise ValueError(f"latest checker supports official GitHub repositories only: {repository}")
+    result = subprocess.run(
+        ["git", "ls-remote", "--tags", "--refs", repository],
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+        timeout=30,
+    )
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or f"cannot list official tags: {repository}")
+    tag_candidates: list[tuple[tuple[int, int, int], str, str]] = []
+    for line in result.stdout.splitlines():
+        _commit, separator, ref = line.partition("\t")
+        if not separator or not ref.startswith("refs/tags/"):
+            continue
+        tag = ref.removeprefix("refs/tags/")
+        try:
+            version = normalized_release(tag, recorded)
+        except ValueError:
+            continue
+        key = _stable_key(version)
+        if key is not None:
+            source = f"{repository}/tree/{quote(tag, safe='')}"
+            tag_candidates.append((key, version, source))
+    release_candidates = _release_candidates(match.group(1), match.group(2), recorded, token)
+    return choose_latest(recorded, recorded_source, release_candidates, tag_candidates)
+
+
+def observe(*, update: bool) -> dict[str, Any]:
+    observations: list[dict[str, Any]] = []
+    changed = 0
+    for path in active_catalog_paths():
+        catalog = load_catalog(path)
+        component = str(catalog["metadata"]["name"])
+        repository = str(catalog["spec"]["upstream"]["repository"])
+        latest = catalog["spec"]["latest"]
+        recorded = str(latest["version"])
+        observed, source = latest_release(
+            repository, recorded, str(latest["source"]), os.environ.get("GITHUB_TOKEN")
+        )
+        differs = observed != recorded
+        if differs:
+            changed += 1
+            if update:
+                result = subprocess.run(
+                    [
+                        str(ROOT / "tools" / "componentctl"),
+                        "record-latest",
+                        component,
+                        observed,
+                        "--source",
+                        source,
+                        "--verified-at",
+                        datetime.now(UTC).date().isoformat(),
+                    ],
+                    cwd=ROOT,
+                    text=True,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    check=False,
+                )
+                if result.returncode:
+                    raise RuntimeError(result.stderr.strip() or result.stdout.strip())
+        observations.append(
+            {
+                "component": component,
+                "recorded": recorded,
+                "observed": observed,
+                "source": source,
+                "changed": differs,
+            }
+        )
+    return {
+        "checkedAt": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+        "components": len(observations),
+        "changes": changed,
+        "updated": update,
+        "observations": observations,
+        "selectionChanged": False,
+        "deploymentLockChanged": False,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Observe official latest releases without changing selected versions"
+    )
+    parser.add_argument("--update", action="store_true", help="record changed latest snapshots")
+    args = parser.parse_args()
+    print(json.dumps(observe(update=args.update), indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (
+        KeyError,
+        OSError,
+        RuntimeError,
+        subprocess.TimeoutExpired,
+        ValueError,
+        yaml.YAMLError,
+    ) as error:
+        print(json.dumps({"status": "failed", "error": str(error)}), file=sys.stderr)
+        raise SystemExit(1)

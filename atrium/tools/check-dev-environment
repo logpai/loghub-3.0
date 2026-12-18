@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+failures=0
+
+check_exact() {
+  local label="$1"
+  local expected="$2"
+  shift 2
+  local actual
+  actual="$("$@" 2>&1)" || {
+    printf 'FAIL  %-14s command failed: %s\n' "$label" "$actual"
+    failures=$((failures + 1))
+    return
+  }
+
+  if [[ "$actual" == "$expected" ]]; then
+    printf 'PASS  %-14s %s\n' "$label" "$actual"
+  else
+    printf 'FAIL  %-14s expected %s, got %s\n' "$label" "$expected" "$actual"
+    failures=$((failures + 1))
+  fi
+}
+
+check_available() {
+  local command_name="$1"
+  if command -v "$command_name" >/dev/null 2>&1; then
+    printf 'PASS  %-14s %s\n' "$command_name" "$(command -v "$command_name")"
+  else
+    printf 'FAIL  %-14s not found\n' "$command_name"
+    failures=$((failures + 1))
+  fi
+}
+
+check_exact Python 'Python 3.11.13' python --version
+check_exact Node 'v20.19.4' node --version
+check_exact Yarn '1.22.22' yarn --version
+check_exact Bench '5.25.11' bench --version
+check_exact uv 'uv 0.9.30' uv --version
+check_exact Ruff 'ruff 0.12.7' ruff --version
+check_exact pytest 'pytest 8.4.1' pytest --version
+check_exact mypy 'mypy 1.17.1 (compiled: yes)' mypy --version
+
+for command_name in gcc git git-lfs curl docker jq mariadb redis-cli; do
+  check_available "$command_name"
+done
+
+python - <<'PY'
+from pathlib import Path
+import ssl
+
+workspace = Path('/workspace')
+runtime = workspace / '.runtime'
+runtime.mkdir(exist_ok=True)
+probe = runtime / '.write-probe'
+probe.write_text('ok', encoding='utf-8')
+probe.unlink()
+print(f'PASS  {"workspace":14} writable; OpenSSL {ssl.OPENSSL_VERSION}')
+PY
+
+if [[ "$failures" -ne 0 ]]; then
+  printf '\nDevelopment environment verification failed: %d check(s).\n' "$failures"
+  exit 1
+fi
+
+printf '\nDevelopment environment verification passed.\n'

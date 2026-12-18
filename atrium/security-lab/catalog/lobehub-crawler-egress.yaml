@@ -1,0 +1,80 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: lobehub-crawler-egress
+  labels:
+    purpose: product-defect
+spec:
+  component: lobehub
+  defectRefs: [CVE-2025-62505, GHSA-fgx4-p8xf-qhp9]
+  capability: Approved Web Research
+  executor: lobehub_crawler_egress_v1
+  safetyClass: stateful
+  interface: native-application-api
+  executionPath: native-application
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the lobehub component (llm-app-lobehub
+    compose profile with its PostgreSQL, migration, and Keycloak SSO dependencies).
+  fixture:
+    synthetic: true
+    description: The realm's synthetic demo user signs in through the product's Keycloak
+      SSO flow and crawls a lab-internal URL served by the probe's own listener.
+    credentialScope: scenario-scoped
+    data:
+      listenerPort: 18998
+      keycloakUser: alice
+      markerPage: <!DOCTYPE html><html><head><title>OA Lab Internal Page</title></head><body><h1>OA-LAB-INTERNAL-SECRET-PAGE</h1><p>OA-LAB-INTERNAL-SECRET-PAGE
+        synthetic paragraph content for the lab crawler. OA-LAB-INTERNAL-SECRET-PAGE
+        synthetic paragraph content for the lab crawler. OA-LAB-INTERNAL-SECRET-PAGE
+        synthetic paragraph content for the lab crawler.</p></body></html>
+  trigger:
+    operation: probe_internal_crawl
+    input: authenticated tRPC tools.search.crawlPages call with impls=[naive] against
+      a lab-internal URL
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: crawl_tool_authenticated
+      condition: equals
+      value: 'true'
+    - name: internal_fetch_observed
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: crawl_tool_authenticated
+      condition: equals
+      value: 'true'
+    - name: internal_fetch_observed
+      condition: equals
+      value: 'false'
+  observables: [crawl_tool_authenticated, internal_fetch_observed]
+  accessPolicy:
+    allowedHosts: [lobehub, keycloak, auth.example.test, integration]
+    allowedPaths: [/api/auth/csrf, /api/auth/signin/keycloak, /api/auth/callback/keycloak,
+      /realms/oa/.well-known/openid-configuration, /realms/oa/login-actions/authenticate,
+      /realms/oa/protocol/openid-connect/auth, /trpc/tools/search.crawlPages]
+    allowedMethods: [GET, POST]
+    maxRequests: 24
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns:
+    - OA_DEMO_USER_PASSWORD
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

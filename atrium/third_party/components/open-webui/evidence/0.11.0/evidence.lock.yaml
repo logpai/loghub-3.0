@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: open-webui
+  version: 0.11.0
+spec:
+  source: https://github.com/open-webui/open-webui/commit/5c79ccc9e5c9efc2bc024d8f0b9757652ece929a
+  finalUrl: https://github.com/open-webui/open-webui/commit/5c79ccc9e5c9efc2bc024d8f0b9757652ece929a
+  contentType: text/html; charset=utf-8
+  sha256: sha256:4498a2ca47c6882c69d286b401f338500312874bf5c6af15c924a5d00435e101
+  size: 239636
+  acquiredAt: '2026-11-17T02:17:05Z'
+  file: third_party/components/open-webui/evidence/0.11.0/upstream-evidence.snapshot

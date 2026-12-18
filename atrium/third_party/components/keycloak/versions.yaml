@@ -1,0 +1,213 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: keycloak
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/keycloak/keycloak
+    license: Apache-2.0
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - notice
+    - attribution
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 26.4.5
+    sourceRef: 26.4.5
+    bugRefs:
+    - CVE-2025-13467
+    - GHSA-4hx9-48xh-5mxr
+    fixedIn:
+    - 26.4.6
+    evidence: https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+    image: quay.io/keycloak/keycloak:26.4.5
+    sourceCommit: f8ffb1b9a361d3ba2df48ab23145c4dc80c7839f
+    digest: sha256:653852bfdea2be6e958b9e90a976eff1c6de34edd55f2f679bdc48ef16bc528e
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:34:02Z'
+      resultLog: docs/component-notes/compatibility/keycloak/26.4.5.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/keycloak/checkouts/26.4.5
+      treeSha256: sha256:df14ff4b99bce1fd7ed6f4b6bdde9b604077790c6972b3ac57795798dde685b1
+    evidenceSnapshot:
+      source: https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+      finalUrl: https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+      contentType: text/html; charset=utf-8
+      sha256: sha256:96e120a4245e710873e67b5467e63d4496facdb7ff607a762a366e3a1b8fdbe7
+      size: 209401
+      acquiredAt: '2026-08-18T12:30:38Z'
+      file: third_party/components/keycloak/evidence/26.4.5/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: f8ffb1b9a361d3ba2df48ab23145c4dc80c7839f
+      sourcePath: LICENSE.txt
+      sha256: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+      file: third_party/components/keycloak/evidence/26.4.5/upstream-license.snapshot
+      recordedAt: '2026-08-18T12:30:33Z'
+    runtimeClosure: third_party/runtime-closures/keycloak/26.4.5.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+    reproductionTest: tests/component-compatibility/keycloak/ldap_referral_deserialization.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/keycloak/26.4.5.json
+      resultLogSha256: sha256:bc1aa1d359a31c74c89c90e454af01b871360853e997707b5009a32243036c9e
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 26.7.1
+    source: https://github.com/keycloak/keycloak/releases
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 26.4.6
+    sourceRef: 26.4.6
+    image: quay.io/keycloak/keycloak:26.4.6
+    sourceCommit: 73b27f59303fb3341569615521e3fba744fe740a
+    digest: sha256:d0d4037f17521a7f06137afd5a0eecb1f977f4ade773ae7755f1ee82cad8a576
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:34:18Z'
+      resultLog: docs/component-notes/compatibility/keycloak/26.4.6.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/keycloak/checkouts/26.4.6
+      treeSha256: sha256:1a49806059b9bfe27509417dfba6498fd19850bad95152ca7bbd84fdd76aabeb
+    evidenceSnapshot:
+      source: https://www.keycloak.org/2025/11/keycloak-2646-released
+      finalUrl: https://www.keycloak.org/2025/11/keycloak-2646-released
+      contentType: text/html; charset=utf-8
+      sha256: sha256:371463a4f3e3dfe9f396710a2c5e512f20329c53b04471f975dddce39867f4f5
+      size: 9074
+      acquiredAt: '2026-08-18T12:30:40Z'
+      file: third_party/components/keycloak/evidence/26.4.6/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 73b27f59303fb3341569615521e3fba744fe740a
+      sourcePath: LICENSE.txt
+      sha256: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+      file: third_party/components/keycloak/evidence/26.4.6/upstream-license.snapshot
+      recordedAt: '2026-08-18T12:30:35Z'
+    fixesBugRefs:
+    - CVE-2025-13467
+    - GHSA-4hx9-48xh-5mxr
+    fixEvidence: https://www.keycloak.org/2025/11/keycloak-2646-released
+    fixRefs:
+    - https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+    - https://github.com/keycloak/keycloak/commit/754c070cf8ca187dcc71f0f72ff3130ff2195328
+    fixCommit: 754c070cf8ca187dcc71f0f72ff3130ff2195328
+    runtimeClosure: third_party/runtime-closures/keycloak/26.4.6.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/keycloak/ldap_referral_deserialization.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/keycloak/26.4.6.json
+      resultLogSha256: sha256:ac7eb7520adbacd670b6b8d7b23efcac72c70938a39e1d5e11a7092edb4528ff
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions:
+  - version: 26.5.3
+    sourceRef: 26.5.3
+    bugRefs:
+    - CVE-2026-2575
+    fixedIn:
+    - 26.5.4
+    evidence: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    image: quay.io/keycloak/keycloak:26.5.3
+    sourceCommit: a09588d41f2c94baf4729db5ef60521430c51cf8
+    digest: sha256:5a236ae4dd8ece77490115bace15a11a4d15e9cbcf58a490b95a7da2cd71d32a
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T01:37:46Z'
+      resultLog: docs/component-notes/compatibility/keycloak/26.5.3.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/keycloak/checkouts/26.5.3
+      treeSha256: sha256:15bf96357cfcb76ca52bac5c2e398850a65fb9f6c8396d852a64965e8fd3bc4d
+    evidenceSnapshot:
+      source: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+      finalUrl: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+      contentType: text/html; charset=utf-8
+      sha256: sha256:c0a89cb7b0d933bfd1447c642c1b8954e6c77227ceaf46865c0828ca8414f5a5
+      size: 970483
+      acquiredAt: '2026-11-17T01:36:25Z'
+      file: third_party/components/keycloak/evidence/26.5.3/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: a09588d41f2c94baf4729db5ef60521430c51cf8
+      sourcePath: LICENSE.txt
+      sha256: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+      file: third_party/components/keycloak/evidence/26.5.3/upstream-license.snapshot
+      recordedAt: '2026-11-17T01:36:11Z'
+    runtimeClosure: third_party/runtime-closures/keycloak/26.5.3.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    reproductionTest: tests/component-compatibility/keycloak/saml_deflate_limit.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/keycloak/26.5.3.json
+      resultLogSha256: sha256:f32bbeea6f8c79b70c15e47bf37b6db970662f731d6d7b723b6bcd2026089d3e
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latestVerifiedCompatible:
+    version: 26.5.4
+    sourceRef: 26.5.4
+    bugRefs: []
+    fixedIn: []
+    evidence: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    image: quay.io/keycloak/keycloak:26.5.4
+    sourceCommit: 11aa9bf7f1c98e20897d914a560520288fa7f96b
+    digest: sha256:ae8efb0d218d8921334b03a2dbee7069a0b868240691c50a3ffc9f42fabba8b4
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T01:41:55.031490Z'
+      resultLog: docs/component-notes/compatibility/keycloak/26.5.4.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/keycloak/checkouts/26.5.4
+      treeSha256: sha256:1859b625a039be291d36432b73fa28279ba137c7714ddc9c9be75b2ff5fa5d14
+    evidenceSnapshot:
+      source: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+      finalUrl: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+      contentType: text/html; charset=utf-8
+      sha256: sha256:2103827ae1ee1e1438a244de7a01acfd321fd0ec8fc1d51d9f65d1bf7b37fe53
+      size: 970488
+      acquiredAt: '2026-11-17T01:38:11Z'
+      file: third_party/components/keycloak/evidence/26.5.4/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 11aa9bf7f1c98e20897d914a560520288fa7f96b
+      sourcePath: LICENSE.txt
+      sha256: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+      file: third_party/components/keycloak/evidence/26.5.4/upstream-license.snapshot
+      recordedAt: '2026-11-17T01:40:59Z'
+    runtimeClosure: third_party/runtime-closures/keycloak/26.5.4.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    reproductionTest: tests/component-compatibility/keycloak/saml_deflate_limit.py
+    compatibility: {}
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+    fixesBugRefs:
+    - CVE-2026-2575
+    fixEvidence: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    fixRefs:
+    - https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    fixCommit: 4f90ef67f698dfb45df0d2f4981271a7c8b47f04

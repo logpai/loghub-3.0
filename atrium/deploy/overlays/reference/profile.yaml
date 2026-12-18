@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: ExperimentProfile
+metadata: {name: reference}
+spec:
+  profile: k8s-lab-reference
+  selectionPolicy: reference-fixed
+  requiresTarget: false
+  requiresFault: false
+  isolation:
+    projectPerRun: true
+    volumesPerRun: true
+    secretsPerRun: true
+    syntheticDataOnly: true
+    denyPublicIngress: true

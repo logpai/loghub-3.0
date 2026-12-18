@@ -1,0 +1,27 @@
+apiVersion: oa.atrium/v1
+kind: Scenario
+metadata:
+  id: security-negative
+spec:
+  profile: k8s-lab-llm-vulnerable-all
+  componentLock: third_party/versions.lock.yaml
+  componentLockSha256: ea088d3b97305939d2fcf4cccc098f39d63c681cce818f9846c2f82d85466e22
+  seed: 20260808
+  steps:
+    - action: security_checks
+    - action: frappe_execute
+      module: oa_hub.testing.phase2_verification.run
+    - action: queue_empty
+    - action: search_verify
+      sample: 500
+  assertions:
+    - unauthenticated.status == 401
+    - expired_token.rejected == true
+    - wrong_audience.rejected == true
+    - algorithm_confusion.rejected == true
+    - idempotency_conflict.rejected == true
+    - search_acl.cross_department_leakage == false
+    - gateway.external_run_id_accepted == false
+    - gateway.non_loopback_bypass == false
+    - logs.credential_leakage == false
+    - attack_poc_executed == false

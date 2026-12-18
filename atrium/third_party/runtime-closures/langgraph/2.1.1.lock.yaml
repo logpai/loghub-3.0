@@ -1,0 +1,19 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: langgraph
+  version: 2.1.1
+spec:
+  status: verified
+  artifacts:
+  - id: release-artifact
+    type: release-artifact
+    reference: https://files.pythonhosted.org/packages/4c/dd/64686797b0927fb18b290044be12ae9d4df01670dce6bb2498d5ab65cb24/langgraph_checkpoint-2.1.1-py3-none-any.whl
+    digest: sha256:5a779134fd28134a9a83d078be4450bbf0e0c79fdf5e992549658899e6fc5ea7
+    status: verified
+  - id: primary-runtime
+    type: oci-image
+    reference: localhost:5001/oa/langgraph-checkpoint:2.1.1
+    digest: sha256:552095623e7d3e8bbb5c7853c7136b7075728893d416ed99f94a52e0584eb472
+    status: verified
+  dynamicInstallAllowed: false

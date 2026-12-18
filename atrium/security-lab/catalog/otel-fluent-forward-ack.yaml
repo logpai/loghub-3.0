@@ -1,0 +1,72 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: otel-fluent-forward-ack
+  labels:
+    purpose: product-defect
+spec:
+  component: opentelemetry-collector-contrib
+  defectRefs: [GitHub-46973]
+  capability: Telemetry Backpressure Drill
+  executor: otel_fluent_forward_ack_v1
+  safetyClass: stateful
+  interface: infrastructure-diagnostic
+  executionPath: infrastructure-diagnostic
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the opentelemetry-collector
+    component; the logs pipeline runs the documented backpressure drill.
+  fixture:
+    synthetic: true
+    description: One synthetic Fluent Forward event whose chunk id carries the
+      OA-LAB marker; the event is dropped by the refusing drill pipeline by design.
+    credentialScope: none
+    data:
+      chunk: OA-LAB-ACK-CHUNK1
+  trigger:
+    operation: probe_forward_ack
+    input: Send one forward-mode event carrying the synthetic chunk to the deployed
+      fluentforward receiver and wait for the ACK response or connection close.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: ack_received
+      condition: equals
+      value: 'true'
+    - name: connection_closed_on_refusal
+      condition: equals
+      value: 'false'
+  fixedExpectation:
+    observables:
+    - name: ack_received
+      condition: equals
+      value: 'false'
+    - name: connection_closed_on_refusal
+      condition: equals
+      value: 'true'
+  observables: [ack_received, connection_closed_on_refusal]
+  accessPolicy:
+    allowedHosts: [otel-collector]
+    allowedPaths: []
+    allowedMethods: []
+    maxRequests: 1
+  timeoutSeconds: 180
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 60
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: keycloak
+  version: 26.5.4
+spec:
+  source: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+  finalUrl: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+  contentType: text/html; charset=utf-8
+  sha256: sha256:2103827ae1ee1e1438a244de7a01acfd321fd0ec8fc1d51d9f65d1bf7b37fe53
+  size: 970488
+  acquiredAt: '2026-11-17T01:38:11Z'
+  file: third_party/components/keycloak/evidence/26.5.4/upstream-evidence.snapshot

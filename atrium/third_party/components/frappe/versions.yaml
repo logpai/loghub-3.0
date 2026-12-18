@@ -1,0 +1,121 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: frappe
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/frappe/frappe
+    license: MIT
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - copyright-notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: v15.77.0
+    sourceRef: v15.77.0
+    bugRefs:
+    - CVE-2026-58503
+    - GHSA-3vqc-c545-w7jg
+    fixedIn:
+    - v15.106.0
+    evidence: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+    image: docker.io/frappe/erpnext:v15.75.0
+    sourceCommit: 01b495d3784f4ed9d8fac3573e8d6ac4df092fcd
+    digest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:34:25Z'
+      resultLog: docs/component-notes/compatibility/frappe/v15.77.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/frappe/checkouts/v15.77.0
+      treeSha256: sha256:ce820ff634a6a411486d532ee5ab7e7c542ec90d52ddb9305dedca7fde35d5f3
+    evidenceSnapshot:
+      source: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+      finalUrl: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+      contentType: text/html; charset=utf-8
+      sha256: sha256:86ec6e48794ae543a63e056cac2d9950b82b5f1acd8ea632f0a09949d0a1b637
+      size: 192640
+      acquiredAt: '2026-08-18T13:19:21Z'
+      file: third_party/components/frappe/evidence/v15.77.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 01b495d3784f4ed9d8fac3573e8d6ac4df092fcd
+      sourcePath: LICENSE
+      sha256: sha256:bc6001a54ffcc4ab520424d7dbb85b293578efcdcb7d8f8055e00dddf942e5d7
+      file: third_party/components/frappe/evidence/v15.77.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T13:19:19Z'
+    runtimeClosure: third_party/runtime-closures/frappe/v15.77.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+    reproductionTest: tests/component-compatibility/frappe/password_reset_enumeration.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/frappe/v15.77.0.json
+      resultLogSha256: sha256:e7f464b933ebeede5420e20e8f27e76a60a4bf7d7a781150d5ae7a310e18c88f
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: v16.30.0
+    source: https://github.com/frappe/frappe/releases
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: v15.107.0
+    sourceRef: v15.107.0
+    image: docker.io/frappe/erpnext:v15.106.0
+    sourceCommit: 0fe914732ed2e4bbb247ca4695540479a09d2b2d
+    digest: sha256:2819ae9d211d9e7c6786ed409fe655b21544428a0704c0ee7c05af8d58419e14
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:34:29Z'
+      resultLog: docs/component-notes/compatibility/frappe/v15.107.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/frappe/checkouts/v15.107.0
+      treeSha256: sha256:0f70c68d6439fbc3e22eab2cc108073eefdadf6f8b43f0ce33851c8256d93206
+    evidenceSnapshot:
+      source: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+      finalUrl: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+      contentType: text/html; charset=utf-8
+      sha256: sha256:50bb1a613363ac9bf7bf9e124eb4753088a99f8bcb2876e694ad8614a1c1005e
+      size: 192640
+      acquiredAt: '2026-08-18T13:19:21Z'
+      file: third_party/components/frappe/evidence/v15.107.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 0fe914732ed2e4bbb247ca4695540479a09d2b2d
+      sourcePath: LICENSE
+      sha256: sha256:bc6001a54ffcc4ab520424d7dbb85b293578efcdcb7d8f8055e00dddf942e5d7
+      file: third_party/components/frappe/evidence/v15.107.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T13:19:19Z'
+    fixesBugRefs:
+    - CVE-2026-58503
+    - GHSA-3vqc-c545-w7jg
+    fixEvidence: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+    fixRefs:
+    - https://github.com/frappe/frappe/commit/e5233b7c0ea9bf7ee5a29c899255ee558f496398
+    fixCommit: e5233b7c0ea9bf7ee5a29c899255ee558f496398
+    runtimeClosure: third_party/runtime-closures/frappe/v15.107.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/frappe/password_reset_enumeration.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/frappe/v15.107.0.json
+      resultLogSha256: sha256:aeb22d44b036c249af77daacdf3a927c2dae6deb5a29300b4aae96493f346f5c
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

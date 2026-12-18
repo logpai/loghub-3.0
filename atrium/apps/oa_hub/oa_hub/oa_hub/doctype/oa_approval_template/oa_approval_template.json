@@ -1,0 +1,17 @@
+{
+ "actions": [], "autoname": "format:TPL-{workflow_type}-{template_version}", "doctype": "DocType", "engine": "InnoDB",
+ "field_order": ["workflow_type", "template_version", "enabled", "condition_json", "steps"],
+ "fields": [
+  {"fieldname": "workflow_type", "fieldtype": "Select", "in_list_view": 1, "label": "Workflow Type", "options": "CONTRACT\nEXPENSE\nLEAVE", "reqd": 1},
+  {"fieldname": "template_version", "fieldtype": "Int", "in_list_view": 1, "label": "Template Version", "reqd": 1},
+  {"default": "1", "fieldname": "enabled", "fieldtype": "Check", "in_list_view": 1, "label": "Enabled"},
+  {"default": "{}", "fieldname": "condition_json", "fieldtype": "Code", "label": "Conditions (JSON)", "options": "JSON"},
+  {"fieldname": "steps", "fieldtype": "Table", "label": "Approval Steps", "options": "OA Approval Template Step", "reqd": 1}
+ ],
+ "module": "OA Hub", "name": "OA Approval Template",
+ "permissions": [
+  {"read": 1, "report": 1, "role": "OA Auditor"},
+  {"create": 1, "read": 1, "report": 1, "role": "OA Business Admin", "write": 1}
+ ],
+ "sort_field": "modified", "sort_order": "DESC", "track_changes": 1
+}

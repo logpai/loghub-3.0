@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: keycloak
+  version: 26.4.5
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: quay.io/keycloak/keycloak:26.4.5
+    digest: sha256:653852bfdea2be6e958b9e90a976eff1c6de34edd55f2f679bdc48ef16bc528e
+    status: verified
+  dynamicInstallAllowed: false

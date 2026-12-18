@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: anythingllm
+  version: 1.9.1
+spec:
+  source: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-jp2f-99h9-7vjv
+  finalUrl: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-jp2f-99h9-7vjv
+  contentType: text/html; charset=utf-8
+  sha256: sha256:1507cd2d1c7df00baa0bde962ada2fcf5f130ca95c3538b8bcb2989ecf9383d4
+  size: 231002
+  acquiredAt: '2026-08-18T11:26:34Z'
+  file: third_party/components/anythingllm/evidence/1.9.1/upstream-evidence.snapshot

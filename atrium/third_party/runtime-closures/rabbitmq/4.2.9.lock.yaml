@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: rabbitmq
+  version: 4.2.9
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: docker.io/library/rabbitmq:4.2.9-management
+    digest: sha256:a2751b3b5eed89e47ebbd5e776de0d6d85d924002773933ab881da49c073b85d
+    status: verified
+  dynamicInstallAllowed: false

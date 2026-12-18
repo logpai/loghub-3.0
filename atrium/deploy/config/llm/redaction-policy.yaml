@@ -1,0 +1,9 @@
+apiVersion: oa.atrium/v1
+kind: RedactionPolicy
+logRawPrompts: false
+logRawResponses: false
+logRetrievedChunks: false
+logToolArguments: false
+storeHiddenReasoning: false
+allowedEvidenceFields: [content_hash, bounded_excerpt, classification, document_id, etag, chunk_coordinates]
+secretPatterns: [authorization, api_key, password, secret, token]

@@ -1,0 +1,72 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: opensearch-dls-alias
+spec:
+  component: opensearch
+  defectRefs: [CVE-2022-35980, GHSA-f4qr-f4xx-hjxw]
+  capability: Department-scoped Saved Search
+  executor: opensearch_dls_alias_search_v1
+  safetyClass: stateful
+  interface: infrastructure-diagnostic
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the opensearch component.
+  - The deployed security plugin uses the demo configuration with its REST API enabled.
+  fixture:
+    synthetic: true
+    description: Synthetic index with a protected department document plus an alias, and a DLS-restricted synthetic user searching through the "*" pattern.
+    credentialScope: scenario-scoped
+    data:
+      indexName: oa-lab-dls-docs
+      aliasName: oa-lab-dls-docs-alias
+      roleName: oa_lab_dls_role
+      userName: oa_lab_dls_user
+      userPassword: synthetic-oa-lab-password
+      protectedDept: oa-lab-secret-dept
+      adminUser: admin
+      adminPassword: admin
+  trigger:
+    operation: search_through_pattern
+    input: restricted-user search through the "*" index pattern that matches the synthetic alias
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 900
+  vulnerableExpectation:
+    observables:
+    - name: protected_leaked
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: protected_leaked
+      condition: equals
+      value: 'false'
+  observables: [total_hits, protected_leaked]
+  accessPolicy:
+    allowedHosts: [opensearch]
+    allowedPaths:
+    - /*
+    - /_plugins/_security/api/*
+    allowedMethods: [GET, POST, PUT, DELETE]
+    maxRequests: 24
+  timeoutSeconds: 240
+  resourceQuota:
+    maxOutputBytes: 262144
+    maxCpuSeconds: 120
+  redaction:
+    patterns:
+    - synthetic-oa-lab-password
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Delete the synthetic security objects, index, and alias via the security REST API, run tools/profilectl cleanup --run-id <runId>, and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/experiments/defect-catalog.schema.json",
+  "title": "OA expected defect catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": {"const": "oa.atrium/v1"},
+    "kind": {"const": "ExpectedDefectCatalog"},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generatedAt", "componentLock", "componentLockSha256"],
+      "properties": {
+        "generatedAt": {"type": "string", "format": "date-time"},
+        "componentLock": {"const": "third_party/versions.lock.yaml"},
+        "componentLockSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attackPocsEnabled", "records"],
+      "properties": {
+        "attackPocsEnabled": {"const": false},
+        "records": {
+          "type": "array",
+          "minItems": 19,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["component", "repository", "license", "bugRef", "defectType", "affectedRange", "affectedRangeBasis", "evidenceUrl", "selectedVersion", "sourceRef", "sourceCommit", "fixedVersion", "poc", "versionProbe", "expectedObservability", "triggeringPath", "compatibilityGroup", "verifiedEnvironment", "verificationDate", "verifier", "resultLog", "verificationStatus"],
+            "properties": {
+              "component": {"type": "string"},
+              "repository": {"type": "string", "format": "uri"},
+              "license": {"type": "string"},
+              "bugRef": {"type": "string"},
+              "defectType": {"enum": ["security_vulnerability", "functional_bug"]},
+              "cwe": {"type": "array", "items": {"type": "string", "pattern": "^CWE-[0-9]+$"}},
+              "affectedRange": {"type": "string"},
+              "affectedRangeBasis": {"enum": ["official", "verified_test_inference"]},
+              "evidenceUrl": {"type": "string", "format": "uri"},
+              "selectedVersion": {"type": "string"},
+              "sourceRef": {"type": "string"},
+              "sourceCommit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"},
+              "releasePackageChecksum": {"type": ["string", "null"]},
+              "image": {"type": ["string", "null"]},
+              "imageDigest": {"type": ["string", "null"]},
+              "fixedVersion": {"type": "string"},
+              "fixCommit": {"type": ["string", "null"]},
+              "linkedIssueOrPr": {"type": "array", "items": {"type": "string", "format": "uri"}},
+              "developerDiscussionLinks": {"type": "array", "items": {"type": "string", "format": "uri"}},
+              "poc": {"type": "object"},
+              "versionProbe": {"type": "object"},
+              "expectedObservability": {"type": "array", "items": {"type": "string"}},
+              "triggeringPath": {"type": "string"},
+              "possibleCrossComponentImpact": {"type": "string"},
+              "compatibilityGroup": {"type": "string"},
+              "verifiedEnvironment": {"type": "string"},
+              "verificationDate": {"type": "string"},
+              "verifier": {"type": "string"},
+              "resultLog": {"type": "string"},
+              "verificationStatus": {"enum": ["candidate", "verified", "blocked", "retired"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

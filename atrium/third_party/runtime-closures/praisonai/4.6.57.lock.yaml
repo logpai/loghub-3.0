@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: praisonai
+  version: 4.6.57
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: localhost:5001/oa/praisonai:4.6.57
+    digest: sha256:9433986601fe14657ecb5736df06cce53d8b5119a5405dd7a6e0c1ab493f1e4c
+    status: verified
+  dynamicInstallAllowed: false

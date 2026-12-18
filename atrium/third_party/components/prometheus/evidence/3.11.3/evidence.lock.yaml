@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: prometheus
+  version: 3.11.3
+spec:
+  source: https://github.com/prometheus/prometheus/pull/18584
+  finalUrl: https://github.com/prometheus/prometheus/pull/18584
+  contentType: text/html; charset=utf-8
+  sha256: sha256:7e50b5bf00466cb47cb3529403aca2ce1c9fabb2b705ac83e15710eea43d39b7
+  size: 471271
+  acquiredAt: '2026-11-17T02:37:59Z'
+  file: third_party/components/prometheus/evidence/3.11.3/upstream-evidence.snapshot

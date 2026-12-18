@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: opentelemetry-collector-contrib
+  displayName: OpenTelemetry Collector Contrib
+spec:
+  repository: https://github.com/open-telemetry/opentelemetry-collector-contrib
+  license: Apache-2.0
+  category: traditional-supporting
+  ratioCount: true
+  compatibilityGroup: observability
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - opentelemetry-collector-contrib
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/opentelemetry-collector-contrib/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

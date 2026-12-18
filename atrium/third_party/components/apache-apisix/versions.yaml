@@ -1,0 +1,211 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: apache-apisix
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/apache/apisix
+    license: Apache-2.0
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - notice
+    - attribution
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 3.9.0
+    sourceRef: 3.9.0
+    bugRefs:
+    - CVE-2024-32638
+    fixedIn:
+    - 3.9.1
+    evidence: https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+    image: docker.io/apache/apisix:3.9.0-debian
+    sourceCommit: 9bcabaf12769bb3ce4fcfa73e51bafb9d40c3bd9
+    digest: sha256:d3de70b3ea6f29fc0d2d812649c0e4be20ba6c00357e839311eae57ba6bc0059
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:33:37Z'
+      resultLog: docs/component-notes/compatibility/apache-apisix/3.9.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/apache-apisix/checkouts/3.9.0
+      treeSha256: sha256:c799fb8edda0ca808fefe5051b54a6f8af6643f482fe408ff532e53f90a485dd
+    evidenceSnapshot:
+      source: https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+      finalUrl: https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+      contentType: text/html
+      sha256: sha256:0ae655907604302e461af7931056288b6ff883feb14828a0b7ec0d00c76ead61
+      size: 5022
+      acquiredAt: '2026-08-18T14:33:55Z'
+      file: third_party/components/apache-apisix/evidence/3.9.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 9bcabaf12769bb3ce4fcfa73e51bafb9d40c3bd9
+      sourcePath: LICENSE
+      sha256: sha256:f314c26b97520df58cc9f29f30dc1f65f3e0235365b6dce0e3b6adc388958aeb
+      file: third_party/components/apache-apisix/evidence/3.9.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:27Z'
+    runtimeClosure: third_party/runtime-closures/apache-apisix/3.9.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+    reproductionTest: tests/component-compatibility/apache-apisix/forward_auth_request_headers.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/apache-apisix/3.9.0.json
+      resultLogSha256: sha256:3127258374f0ffbfb41d09672acef290e388e0a815c3b4371f866b7e182351a8
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 3.17.0
+    source: https://github.com/apache/apisix/releases
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 3.9.1
+    sourceRef: 3.9.1
+    image: docker.io/apache/apisix:3.9.1-debian
+    sourceCommit: 135b4e2768957d6f8d036662d64ecadc5c3f5121
+    digest: sha256:48ce16399e68a5f31c8b49d802f1e71ec93aea44d8c8ae311dc170e8564d5c4e
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:33:38Z'
+      resultLog: docs/component-notes/compatibility/apache-apisix/3.9.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/apache-apisix/checkouts/3.9.1
+      treeSha256: sha256:268a431f1ed4ec38c02865c519e83f0a80755ca3f31737436b4cd6392559b466
+    evidenceSnapshot:
+      source: https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+      finalUrl: https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+      contentType: text/html
+      sha256: sha256:0ae655907604302e461af7931056288b6ff883feb14828a0b7ec0d00c76ead61
+      size: 5022
+      acquiredAt: '2026-08-18T13:54:29Z'
+      file: third_party/components/apache-apisix/evidence/3.9.1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 135b4e2768957d6f8d036662d64ecadc5c3f5121
+      sourcePath: LICENSE
+      sha256: sha256:f314c26b97520df58cc9f29f30dc1f65f3e0235365b6dce0e3b6adc388958aeb
+      file: third_party/components/apache-apisix/evidence/3.9.1/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:27Z'
+    fixesBugRefs:
+    - CVE-2024-32638
+    fixEvidence: https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+    fixRefs:
+    - https://github.com/apache/apisix/pull/11184
+    - https://github.com/apache/apisix/commit/c1560a806b5e53eaf3a27f5471b4a74227ff56c8
+    fixCommit: c1560a806b5e53eaf3a27f5471b4a74227ff56c8
+    runtimeClosure: third_party/runtime-closures/apache-apisix/3.9.1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/apache-apisix/forward_auth_request_headers.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/apache-apisix/3.9.1.json
+      resultLogSha256: sha256:8d464e304e6b7190571dc9d19869736bd40168d0d515ca4284357891515a4b1f
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions:
+  - version: 2.12.0
+    sourceRef: 2.12.0
+    bugRefs:
+    - CVE-2022-24112
+    fixedIn:
+    - 2.12.1
+    evidence: https://www.openwall.com/lists/oss-security/2022/02/11/3
+    image: docker.io/apache/apisix:2.12.0-alpine
+    sourceCommit: 6193a307d1842b25456aa3e42a33674a724fb427
+    digest: sha256:a9fbab39043cd8c9abcb2bcc901aba6b876bce00edb0b14ada4880e561e97fe5
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-06T14:00:00Z'
+      resultLog: docs/component-notes/compatibility/apache-apisix/2.12.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/apache-apisix/checkouts/2.12.0
+      treeSha256: sha256:0d6d9712c662c5557a1ef7e17bb64e40d20cfabb2b6dbc19db43f0017bfd3292
+    evidenceSnapshot:
+      source: https://www.openwall.com/lists/oss-security/2022/02/11/3
+      finalUrl: https://www.openwall.com/lists/oss-security/2022/02/11/3
+      contentType: text/html; charset=utf-8
+      sha256: sha256:229d2bab8af6ae95d2d4b7bc7238e368fccb9c59d2cad9e341540d791b1cdbd7
+      size: 6173
+      acquiredAt: '2026-11-06T15:00:00Z'
+      file: third_party/components/apache-apisix/evidence/2.12.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 6193a307d1842b25456aa3e42a33674a724fb427
+      sourcePath: LICENSE
+      sha256: sha256:cf090d5c322ffe8c1e22b74a00c2e75e8ef6254b249bfcbf191dac0c7d0713e0
+      file: third_party/components/apache-apisix/evidence/2.12.0/upstream-license.snapshot
+      recordedAt: '2026-11-06T13:55:00Z'
+    runtimeClosure: third_party/runtime-closures/apache-apisix/2.12.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://nvd.nist.gov/vuln/detail/CVE-2022-24112
+    reproductionTest: null
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latestVerifiedCompatible:
+    version: 2.12.1
+    sourceRef: 2.12.1
+    fixedIn: []
+    image: docker.io/apache/apisix:2.12.1-alpine
+    digest: sha256:6840fe58c214d06dadaa6e32e6d0cd0418d65d55471277f24cf8c903f573f496
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixesBugRefs:
+    - CVE-2022-24112
+    - GHSA-2vc7-6w39-6rh2
+    fixEvidence: https://github.com/apache/apisix/security/advisories/GHSA-2vc7-6w39-6rh2
+    fixRefs:
+    - https://github.com/apache/apisix/pull/6251
+    - https://github.com/apache/apisix/commit/48e8a1ee483caa7150f7ad812953730eb50324bb
+    fixCommit: 48e8a1ee483caa7150f7ad812953730eb50324bb
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-06T14:00:00Z'
+      resultLog: docs/component-notes/compatibility/apache-apisix/2.12.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/apache-apisix/checkouts/2.12.1
+      treeSha256: sha256:89895ae96f74b9303567f0ca58974793bd272fa57044fe71eecfbdf906e39c87
+    evidenceSnapshot:
+      source: https://www.openwall.com/lists/oss-security/2022/02/11/3
+      finalUrl: https://www.openwall.com/lists/oss-security/2022/02/11/3
+      contentType: text/html; charset=utf-8
+      sha256: sha256:229d2bab8af6ae95d2d4b7bc7238e368fccb9c59d2cad9e341540d791b1cdbd7
+      size: 6173
+      acquiredAt: '2026-11-06T15:00:00Z'
+      file: third_party/components/apache-apisix/evidence/2.12.1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: f118f5ea7a5d96023a7bd546545f7c1ad6486495
+      sourcePath: LICENSE
+      sha256: sha256:cf090d5c322ffe8c1e22b74a00c2e75e8ef6254b249bfcbf191dac0c7d0713e0
+      file: third_party/components/apache-apisix/evidence/2.12.1/upstream-license.snapshot
+      recordedAt: '2026-11-06T13:55:00Z'
+    runtimeClosure: third_party/runtime-closures/apache-apisix/2.12.1.lock.yaml
+    sourceCommit: f118f5ea7a5d96023a7bd546545f7c1ad6486495
+    affectedRangeEvidence: null
+    reproductionTest: null
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values

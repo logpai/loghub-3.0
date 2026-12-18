@@ -1,0 +1,28 @@
+apiVersion: oa.atrium/v1
+kind: Scenario
+metadata:
+  id: core-acceptance
+spec:
+  profile: k8s-lab-llm-vulnerable-all
+  componentLock: third_party/versions.lock.yaml
+  componentLockSha256: ea088d3b97305939d2fcf4cccc098f39d63c681cce818f9846c2f82d85466e22
+  seed: 20260808
+  steps:
+    - action: verify_integrity
+    - action: verify_runtime
+    - action: health
+    - action: frappe_execute
+      module: oa_hub.testing.phase2_verification.run
+    - action: frappe_execute
+      module: oa_hub.testing.phase6_workflows.run
+    - action: queue_empty
+    - action: search_verify
+      sample: 500
+  assertions:
+    - contract.status == APPROVED
+    - expense.status == APPROVED
+    - leave.status == APPROVED
+    - cloudevents.run_id == run_id
+    - health.ready == 200
+    - rabbitmq.pending == 0
+    - search.mismatches == 0

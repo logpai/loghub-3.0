@@ -1,0 +1,25 @@
+{
+ "actions": [], "autoname": "field:attachment_id", "doctype": "DocType", "engine": "InnoDB",
+ "field_order": ["attachment_id", "parent_doctype", "parent_name", "nextcloud_file_id", "path", "filename", "etag", "approved_etag", "mime_type", "size_bytes", "classification", "owner_sub", "last_synced_at", "sync_status", "sync_error", "is_deleted"],
+ "fields": [
+  {"fieldname": "attachment_id", "fieldtype": "Data", "label": "Attachment ID", "read_only": 1, "reqd": 1, "unique": 1},
+  {"fieldname": "parent_doctype", "fieldtype": "Data", "label": "Parent DocType", "read_only": 1, "reqd": 1},
+  {"fieldname": "parent_name", "fieldtype": "Dynamic Link", "label": "Parent Name", "options": "parent_doctype", "read_only": 1, "reqd": 1},
+  {"fieldname": "nextcloud_file_id", "fieldtype": "Data", "label": "Nextcloud File ID", "read_only": 1},
+  {"fieldname": "path", "fieldtype": "Data", "label": "Canonical Path", "read_only": 1, "reqd": 1},
+  {"fieldname": "filename", "fieldtype": "Data", "in_list_view": 1, "label": "Filename", "read_only": 1, "reqd": 1},
+  {"fieldname": "etag", "fieldtype": "Data", "label": "ETag", "read_only": 1},
+  {"fieldname": "approved_etag", "fieldtype": "Data", "label": "Approved ETag", "read_only": 1},
+  {"fieldname": "mime_type", "fieldtype": "Data", "label": "MIME Type", "read_only": 1, "reqd": 1},
+  {"fieldname": "size_bytes", "fieldtype": "Int", "label": "Size (Bytes)", "non_negative": 1, "read_only": 1, "reqd": 1},
+  {"default": "INTERNAL", "fieldname": "classification", "fieldtype": "Select", "label": "Classification", "options": "INTERNAL\nCONFIDENTIAL\nRESTRICTED", "read_only": 1, "reqd": 1},
+  {"fieldname": "owner_sub", "fieldtype": "Data", "label": "Owner Subject", "read_only": 1, "reqd": 1},
+  {"fieldname": "last_synced_at", "fieldtype": "Datetime", "label": "Last Synced At", "read_only": 1},
+  {"default": "PENDING", "fieldname": "sync_status", "fieldtype": "Select", "in_list_view": 1, "label": "Sync Status", "options": "SYNCED\nPENDING\nERROR\nMISSING\nDELETED", "read_only": 1, "reqd": 1},
+  {"fieldname": "sync_error", "fieldtype": "Small Text", "label": "Sync Error", "read_only": 1},
+  {"default": "0", "fieldname": "is_deleted", "fieldtype": "Check", "hidden": 1, "label": "Logically Deleted", "read_only": 1}
+ ],
+ "module": "OA Hub", "name": "OA Attachment",
+ "permissions": [{"read": 1, "report": 1, "role": "OA Auditor"}, {"read": 1, "report": 1, "role": "OA Business Admin"}],
+ "sort_field": "modified", "sort_order": "DESC", "track_changes": 1
+}

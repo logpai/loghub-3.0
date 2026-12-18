@@ -1,0 +1,21 @@
+# apache-apisix-batch-access-control (CVE-2022-24112): the 2.12 version-pair
+# config. The 2.12 schema differs from the 3.9 platform form (no deployment
+# block; admin plane on the data-plane listener), the Admin API allowlist is
+# narrowed to loopback so the probe network's direct admin access is refused
+# (the bypass control), and batch-requests is enabled explicitly — the 2.12.1
+# image drops it from the default plugin list while 2.12.0 keeps it, so both
+# channels must declare the same list for an identical deployment form.
+etcd:
+  host:
+    - "http://etcd:2379"
+  prefix: /apisix
+plugins:
+  - batch-requests
+apisix:
+  node_listen: 9080
+  allow_admin:
+    - 127.0.0.0/24
+  admin_key:
+    - name: admin
+      key: __APISIX_ADMIN_KEY__
+      role: admin

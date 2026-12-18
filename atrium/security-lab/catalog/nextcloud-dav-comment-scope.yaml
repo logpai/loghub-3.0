@@ -1,0 +1,81 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: nextcloud-dav-comment-scope
+spec:
+  component: nextcloud-server
+  defectRefs: [CVE-2026-45810, GHSA-285v-p9x9-cjhj]
+  capability: File Comment Access Control
+  executor: nextcloud_dav_comment_scope_v1
+  safetyClass: stateful
+  interface: product-route
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the nextcloud-server component.
+  - The per-run stack environment provides the Nextcloud admin password.
+  fixture:
+    synthetic: true
+    description: Two synthetic users; user A uploads a file and comments on it with a harmless marker, then user B walks A's DAV comment collection.
+    credentialScope: scenario-scoped
+    data:
+      userA: oa-lab-owner
+      userB: oa-lab-member
+      userPassword: synthetic-oa-lab-password
+      commentMarker: OA-LAB-COMMENT-MARKER
+      adminUser: admin
+  trigger:
+    operation: cross_user_comment_read
+    input: user B propfinds the DAV comment collection of a file owned by user A
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 900
+    logServices: [nextcloud]
+    logObservables:
+    - name: nextcloud_dav_comment_propfind
+      service: nextcloud
+      pattern: GET /remote.php/dav/comments/files/
+  vulnerableExpectation:
+    observables:
+    - name: cross_user_comment_visible
+      condition: equals
+      value: 'true'
+    - name: nextcloud_dav_comment_propfind
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: cross_user_comment_visible
+      condition: equals
+      value: 'false'
+    - name: nextcloud_dav_comment_propfind
+      condition: equals
+      value: 'true'
+  observables: [cross_user_comment_visible, nextcloud_dav_comment_propfind]
+  accessPolicy:
+    allowedHosts: [nextcloud]
+    allowedPaths:
+    - /ocs/v2.php/cloud/users/*
+    - /remote.php/dav/files/*
+    - /remote.php/dav/comments/*
+    allowedMethods: [GET, POST, PUT, DELETE, PROPFIND]
+    maxRequests: 24
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 262144
+    maxCpuSeconds: 150
+  redaction:
+    patterns:
+    - synthetic-oa-lab-password
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Delete the synthetic users and file via the admin APIs, run tools/profilectl cleanup --run-id <runId>, and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

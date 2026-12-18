@@ -1,0 +1,3 @@
+services:
+  apisix:
+    ports: !reset []

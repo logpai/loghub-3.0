@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: n8n
+  version: 2.29.8
+spec:
+  source: https://github.com/n8n-io/n8n/releases/tag/n8n%402.29.8
+  finalUrl: https://github.com/n8n-io/n8n/releases/tag/n8n%402.29.8
+  contentType: text/html; charset=utf-8
+  sha256: sha256:373ebc077c6706e9d5a2d59b690d15452fd993931981cbd6977eb8e51f2db2d9
+  size: 205496
+  acquiredAt: '2026-08-18T12:30:44Z'
+  file: third_party/components/n8n/evidence/2.29.8/upstream-evidence.snapshot

@@ -1,0 +1,53 @@
+name: oa-platform-dev
+
+services:
+  workspace:
+    image: oa-platform-dev:local
+    build:
+      context: .
+      dockerfile: deploy/compose/Dockerfile
+    working_dir: /workspace
+    command: ["sleep", "infinity"]
+    environment:
+      HOME: /root
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      TZ: UTC
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      OA_ENVIRONMENT: development
+      OA_THIRD_PARTY_ROOT: /workspace/third_party
+    volumes:
+      - .:/workspace
+      - ../benchmark:/benchmark:ro
+      - ../data:/data:ro
+      - ../testbed.py:/testbed.py:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - dev-pip-cache:/root/.cache/pip
+      - dev-uv-cache:/root/.cache/uv
+      - dev-yarn-cache:/usr/local/share/.cache/yarn
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - dev
+
+  component-registry:
+    image: docker.io/library/registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
+    restart: unless-stopped
+    profiles: ["component-build"]
+    ports:
+      - "127.0.0.1:5001:5000"
+    volumes:
+      - component-registry-data:/var/lib/registry
+    networks:
+      - dev
+
+networks:
+  dev:
+    driver: bridge
+
+volumes:
+  dev-pip-cache:
+  dev-uv-cache:
+  dev-yarn-cache:
+  component-registry-data:

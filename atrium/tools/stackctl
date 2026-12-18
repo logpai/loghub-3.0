@@ -1,0 +1,740 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+import secrets
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from typing import Any
+
+import yaml  # type: ignore[import-untyped]
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tools.componentctl_lib.core import ComponentManager  # noqa: E402
+
+
+RUNTIME = Path(os.environ.get("OA_STACK_RUNTIME", ROOT / ".runtime" / "stack")).resolve()
+STACK_ENV = Path(os.environ.get("OA_STACK_ENV", RUNTIME / "stack.env")).resolve()
+IMAGE_ENV = Path(
+    os.environ.get("OA_STACK_IMAGE_ENV", ROOT / "deploy" / "generated" / "component-images.env")
+).resolve()
+LOCK_FILE = Path(
+    os.environ.get("OA_STACK_LOCK", ROOT / "third_party" / "versions.lock.yaml")
+).resolve()
+LLM_ENV = Path(os.environ.get("OA_LLM_ENV", ROOT / ".env.llm")).resolve()
+COMPOSE_FILES = [
+    Path(item).resolve()
+    for item in os.environ.get(
+        "OA_STACK_COMPOSE_FILES", str(ROOT / "deploy" / "compose" / "stack.yaml")
+    ).split(os.pathsep)
+]
+PROFILE = os.environ.get("OA_STACK_PROFILE", "k8s-lab-llm-vulnerable-all")
+PROJECT = os.environ.get("OA_STACK_PROJECT", "oa-platform-llm-vulnerable")
+
+
+def docker_project_root() -> Path:
+    if ROOT != Path("/workspace"):
+        return ROOT
+    output = run(
+        [
+            "docker",
+            "inspect",
+            "--format",
+            '{{range .Mounts}}{{if eq .Destination "/workspace"}}{{.Source}}{{end}}{{end}}',
+            socket.gethostname(),
+        ],
+        capture=True,
+    )
+    if not output:
+        raise SystemExit("Could not resolve the Mac host path mounted at /workspace")
+    # Docker Desktop reports bind sources from inside its Linux VM with a
+    # /host_mnt prefix. BuildKit and Compose expect the macOS client path.
+    if output.startswith("/host_mnt/"):
+        output = output.removeprefix("/host_mnt")
+    return Path(output)
+
+
+SECRET_NAMES = (
+    "OA_DB_ROOT_PASSWORD",
+    "OA_NEXTCLOUD_DB_PASSWORD",
+    "OA_ONYX_DB_PASSWORD",
+    "OA_NEXTCLOUD_ADMIN_PASSWORD",
+    "OA_FRAPPE_ADMIN_PASSWORD",
+    "OA_KEYCLOAK_ADMIN_PASSWORD",
+    "OA_FRAPPE_CLIENT_SECRET",
+    "OA_NEXTCLOUD_CLIENT_SECRET",
+    "OA_APISIX_CLIENT_SECRET",
+    "OA_INTEGRATION_CLIENT_SECRET",
+    "OA_RABBITMQ_OAUTH_CLIENT_SECRET",
+    "OA_LOBEHUB_OIDC_CLIENT_SECRET",
+    "OA_LOBEHUB_DB_PASSWORD",
+    "OA_RABBITMQ_PASSWORD",
+    "OA_APISIX_ADMIN_KEY",
+    "OA_FRAPPE_API_KEY",
+    "OA_FRAPPE_API_SECRET",
+    "OA_OPENSEARCH_PASSWORD",
+    "OA_SERVICE_DELEGATION_SECRET",
+    "OA_DEMO_USER_PASSWORD",
+    "OA_REDIS_PASSWORD",
+)
+
+SERVICE_BY_COMPONENT = {
+    "apache-apisix": "apisix",
+    "keycloak": "keycloak",
+    "frappe": "frappe",
+    "erpnext": "frappe",
+    "nextcloud-server": "nextcloud",
+    "redis": "redis",
+    "rabbitmq": "rabbitmq",
+    "opensearch": "opensearch",
+    "mariadb": "mariadb",
+    "etcd": "etcd",
+    "prometheus": "prometheus",
+    "opentelemetry-collector-contrib": "otel-collector",
+    "ollama": "ollama",
+}
+LLM_SERVICE_BY_COMPONENT = {
+    "dify": "dify",
+    "langflow": "langflow",
+    "open-webui": "open-webui",
+    "anythingllm": "anythingllm",
+    "librechat": "librechat",
+    "ragflow": "ragflow",
+    "onyx": "onyx",
+    "lobehub": "lobehub",
+    "langgraph": "langgraph",
+    "praisonai": "praisonai",
+    "langroid": "langroid",
+    "n8n": "n8n",
+    "autogen-studio": "autogen-studio",
+}
+
+
+def active_llm_application() -> str:
+    application = read_env(LLM_ENV).get("OA_LLM_ACTIVE_APPLICATION", "langgraph")
+    if application not in LLM_SERVICE_BY_COMPONENT:
+        raise SystemExit(f"Unknown OA_LLM_ACTIVE_APPLICATION: {application}")
+    return application
+
+
+def enabled_compose_profiles() -> list[str]:
+    values = read_env(LLM_ENV)
+    profiles = [f"llm-app-{active_llm_application()}"]
+    # A single-target experiment whose target is an LLM application must
+    # activate that application's compose profile, or the target container
+    # never starts regardless of which application is globally active.
+    target = os.environ.get("OA_STACK_TARGET_COMPONENT", "")
+    if target in LLM_SERVICE_BY_COMPONENT:
+        target_profile = f"llm-app-{target}"
+        if target_profile not in profiles:
+            profiles.append(target_profile)
+    if values.get("OA_LLM_PROVIDER", "ollama") == "ollama":
+        profiles.append("model-local")
+    return profiles
+
+
+def run(command: list[str], *, capture: bool = False) -> str:
+    process = subprocess.run(
+        command,
+        cwd=ROOT,
+        check=False,
+        text=True,
+        stdout=subprocess.PIPE if capture else None,
+        stderr=subprocess.PIPE if capture else None,
+    )
+    if process.returncode:
+        detail = (process.stderr or process.stdout or "").strip()
+        raise SystemExit(detail or f"Command failed: {' '.join(command)}")
+    return (process.stdout or "").strip()
+
+
+def compose(*arguments: str, capture: bool = False) -> str:
+    return run(
+        [
+            "docker",
+            "compose",
+            *[value for path in COMPOSE_FILES for value in ("--file", str(path))],
+            "--project-name",
+            PROJECT,
+            "--project-directory",
+            str(docker_project_root()),
+            "--env-file",
+            str(IMAGE_ENV),
+            "--env-file",
+            str(STACK_ENV),
+            "--env-file",
+            str(LLM_ENV),
+            *arguments,
+        ],
+        capture=capture,
+    )
+
+
+def read_env(path: Path) -> dict[str, str]:
+    if not path.is_file():
+        return {}
+    return {
+        key: value
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line and not line.startswith("#")
+        for key, value in [line.split("=", 1)]
+    }
+
+
+def write_private(path: Path, content: str, mode: int = 0o600) -> None:
+    # Secrets stay owner-only. Files bind-mounted into containers need group
+    # and world read access on Linux hosts (macOS bind mounts ignore modes).
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(content, encoding="utf-8")
+    temporary.chmod(mode)
+    os.replace(temporary, path)
+
+
+def prepare() -> dict[str, str]:
+    if not LLM_ENV.is_file():
+        example = ROOT / ".env.llm.example"
+        write_private(LLM_ENV, example.read_text(encoding="utf-8"))
+    manager = ComponentManager(ROOT)
+    errors = manager.verify_integrity(selected_only=True)
+    if LOCK_FILE == manager.lock_path:
+        errors.extend(manager.validate_catalogs(profile=PROFILE))
+    if errors:
+        raise SystemExit("Stack preparation blocked:\n- " + "\n- ".join(errors))
+    return configure_runtime()
+
+
+def prepare_librechat_tls(runtime: Path, profiles: list[str]) -> None:
+    """Keep the lab identity local to this runtime. Clients only mount the trust directory."""
+    tls = runtime / "librechat-tls"
+    tls.mkdir(mode=0o700, parents=True, exist_ok=True)
+    tls.chmod(0o700)
+    trust = tls / "trust"
+    trust.mkdir(exist_ok=True)
+    if "llm-app-librechat" not in profiles:
+        return
+
+    server = tls / "server"
+    key = server / "keycloak.key"
+    cert = server / "keycloak.crt"
+    anchor = trust / "lab-ca.crt"
+    if key.is_file() and cert.is_file() and anchor.is_file():
+        return
+
+    # Trust the self-signed server certificate directly. No CA signing key is needed.
+    with TemporaryDirectory(dir=tls) as temporary:
+        work = Path(temporary)
+        run(
+            [
+                "openssl",
+                "req",
+                "-x509",
+                "-newkey",
+                "rsa:2048",
+                "-nodes",
+                "-sha256",
+                "-days",
+                "3650",
+                "-subj",
+                "/CN=librechat-keycloak",
+                "-addext",
+                "basicConstraints=critical,CA:FALSE",
+                "-addext",
+                "extendedKeyUsage=serverAuth",
+                "-addext",
+                "subjectAltName=DNS:keycloak,DNS:librechat-keycloak,"
+                "DNS:auth.example.test,DNS:localhost",
+                "-keyout",
+                str(work / key.name),
+                "-out",
+                str(work / cert.name),
+            ],
+            capture=True,
+        )
+        # The 0700 parent protects the host key. Only Keycloak mounts this subdirectory.
+        server.mkdir(exist_ok=True)
+        for path in (key, cert):
+            generated = work / path.name
+            generated.chmod(0o644)
+            generated.replace(path)
+        write_private(anchor, cert.read_text(encoding="ascii"), mode=0o644)
+
+
+def configure_runtime() -> dict[str, str]:
+    """Generate runtime files after the caller has validated its deployment inputs."""
+    if not IMAGE_ENV.is_file() or not LOCK_FILE.is_file():
+        raise SystemExit("Generate the component lock and deployment values first")
+
+    lock = yaml.safe_load(LOCK_FILE.read_text(encoding="utf-8"))
+    components = lock.get("spec", {}).get("components", {})
+    if lock.get("metadata", {}).get("status") == "blocked":
+        raise SystemExit("Experiment version profile is blocked")
+    registry = yaml.safe_load((ROOT / "third_party" / "registry.yaml").read_text())
+    expected_count = registry.get("spec", {}).get("inventoryPolicy", {}).get(
+        "topLevelCount", 26
+    )
+    if len(components) != expected_count or any(
+        record.get("verificationStatus") != "verified" for record in components.values()
+    ):
+        raise SystemExit(
+            f"Stack lock must contain {expected_count} verified component records"
+        )
+    values = read_env(STACK_ENV)
+    for name in SECRET_NAMES:
+        # prefix so secrets can never start with "-" or "_": consumers parse
+        # them as CLI option values and config-file tokens, and a leading
+        # dash would be read as an option flag (random draw lottery bug)
+        values.setdefault(name, "oa" + secrets.token_urlsafe(32))
+    values["OA_VERSION_PROFILE_ID"] = str(lock["metadata"]["profileId"])
+    # Keep existing testbed credentials and volumes when upgrading a checkout.
+    if RUNTIME == ROOT.parent / ".runtime" / "testbed":
+        values["OA_STACK_RUNTIME_DIR"] = "../.runtime/testbed"
+    else:
+        values["OA_STACK_RUNTIME_DIR"] = RUNTIME.relative_to(ROOT).as_posix()
+    prepare_librechat_tls(RUNTIME, enabled_compose_profiles())
+    prompt_lock = yaml.safe_load((ROOT / "prompts" / "registry.lock.yaml").read_text())
+    prompt_digest = "sha256:" + hashlib.sha256(
+        (ROOT / "prompts" / "registry.yaml").read_bytes()
+    ).hexdigest()
+    if prompt_lock.get("spec", {}).get("digest") != prompt_digest:
+        raise SystemExit("Prompt registry does not match prompts/registry.lock.yaml")
+    values["OA_PROMPT_BUNDLE_DIGEST"] = prompt_digest
+    # redis deployment form (CVE-2021-32675 scenario pair): when the
+    # experiment lock puts redis on a 6.2.x version pair the server must
+    # require authentication for the unauthenticated RESP allocation guards
+    # to engage on the fixed channel; stackctl then renders the requirepass
+    # config and password-bearing consumer DSNs. On the platform lock the
+    # interpolated values are exactly the pre-scenario literals, so the
+    # platform form is byte-for-byte behavior-preserving.
+    redis_locked = str(components.get("redis", {}).get("version", ""))
+    redis_scenario_pair = redis_locked.startswith("6.2")
+    redis_password = values["OA_REDIS_PASSWORD"]
+    values["OA_REDIS_COMMAND"] = (
+        "redis-server /usr/local/etc/redis/redis.conf"
+        if redis_scenario_pair
+        else "redis-server"
+    )
+    values["OA_REDIS_FRAPPE_DSN"] = (
+        f"redis://:{redis_password}@redis:6379"
+        if redis_scenario_pair
+        else "redis://redis:6379"
+    )
+    values["OA_NEXTCLOUD_REDIS_PASSWORD"] = redis_password if redis_scenario_pair else ""
+    if redis_scenario_pair:
+        redis_conf = (
+            ROOT / "deploy/config/redis/redis-scenario.conf.template"
+        ).read_text(encoding="utf-8")
+        write_private(
+            RUNTIME / "redis-config.conf",
+            redis_conf.replace("__OA_REDIS_PASSWORD__", redis_password),
+            mode=0o644,
+        )
+    else:
+        write_private(
+            RUNTIME / "redis-config.conf",
+            "# Platform form: image-default configuration; this file is only\n"
+            "# referenced by the redis command when the experiment lock puts\n"
+            "# redis on a scenario version pair.\n",
+            mode=0o644,
+        )
+    write_private(
+        STACK_ENV,
+        "# Generated one-time development credentials; do not commit.\n"
+        + "\n".join(
+            f"{name}={values[name]}"
+            for name in (
+                *SECRET_NAMES,
+                "OA_VERSION_PROFILE_ID",
+                "OA_STACK_RUNTIME_DIR",
+                "OA_PROMPT_BUNDLE_DIGEST",
+                "OA_REDIS_COMMAND",
+                "OA_REDIS_FRAPPE_DSN",
+                "OA_NEXTCLOUD_REDIS_PASSWORD",
+            )
+        )
+        + "\n",
+    )
+
+    realm_template = (ROOT / "deploy/compose/keycloak/realm-export.template.json").read_text(
+        encoding="utf-8"
+    )
+    replacements = {
+        "__OA_FRAPPE_CLIENT_SECRET__": values["OA_FRAPPE_CLIENT_SECRET"],
+        "__OA_NEXTCLOUD_CLIENT_SECRET__": values["OA_NEXTCLOUD_CLIENT_SECRET"],
+        "__OA_APISIX_CLIENT_SECRET__": values["OA_APISIX_CLIENT_SECRET"],
+        "__OA_INTEGRATION_CLIENT_SECRET__": values["OA_INTEGRATION_CLIENT_SECRET"],
+        "__OA_RABBITMQ_OAUTH_CLIENT_SECRET__": values["OA_RABBITMQ_OAUTH_CLIENT_SECRET"],
+        "__OA_LOBEHUB_OIDC_CLIENT_SECRET__": values["OA_LOBEHUB_OIDC_CLIENT_SECRET"],
+        "__OA_DEMO_USER_PASSWORD__": values["OA_DEMO_USER_PASSWORD"],
+    }
+    for marker, replacement in replacements.items():
+        realm_template = realm_template.replace(marker, replacement)
+    write_private(RUNTIME / "keycloak-realm.json", realm_template, mode=0o644)
+
+    # Scenarios that exercise a component version pair with a different
+    # config schema declare their own apisix template (the 2.12 pair's
+    # schema and the loopback-only admin allowlist differ from the 3.9
+    # platform form); every other scenario keeps the platform template.
+    # The 2.12 version-pair config (apache-apisix-batch-access-control) is
+    # selected from the experiment lock itself: when the lock puts apisix on
+    # a 2.12.x version pair the platform 3.9 schema cannot be used and the
+    # scenario template (loopback-only admin allowlist, batch-requests
+    # enabled) renders instead.
+    apisix_template = "deploy/config/apisix/config.template.yaml"
+    if LOCK_FILE.is_file():
+        try:
+            lock_components = (yaml.safe_load(LOCK_FILE.read_text(encoding="utf-8"))
+                               .get("spec", {}).get("components", {}))
+            apisix_locked = str(lock_components.get("apache-apisix", {}).get("version", ""))
+            if apisix_locked.startswith("2.12"):
+                apisix_template = "deploy/config/apisix/batch-2.12.template.yaml"
+        except yaml.YAMLError:
+            pass
+    apisix = (ROOT / apisix_template).read_text(encoding="utf-8")
+    apisix = apisix.replace("__APISIX_ADMIN_KEY__", values["OA_APISIX_ADMIN_KEY"])
+    write_private(RUNTIME / "apisix-config.yaml", apisix, mode=0o644)
+
+    ragflow_template = (ROOT / "deploy/config/ragflow/service_conf.yaml.template").read_text(
+        encoding="utf-8"
+    )
+    write_private(RUNTIME / "ragflow-service-conf.yaml", ragflow_template, mode=0o644)
+
+    rabbitmq_conf_template = (ROOT / "deploy/config/rabbitmq/rabbitmq.conf.template").read_text(
+        encoding="utf-8"
+    )
+    rabbitmq_conf = rabbitmq_conf_template.replace(
+        "${OA_RABBITMQ_OAUTH_CLIENT_SECRET}", values["OA_RABBITMQ_OAUTH_CLIENT_SECRET"]
+    )
+    (RUNTIME / "rabbitmq-conf").mkdir(parents=True, exist_ok=True)
+    write_private(RUNTIME / "rabbitmq-conf/rabbitmq.conf", rabbitmq_conf, mode=0o644)
+    compose("config", "--quiet")
+    return values
+
+
+def wait_for_nextcloud() -> None:
+    for _ in range(120):
+        result = subprocess.run(
+            [
+                *compose_prefix(),
+                "exec",
+                "-T",
+                "nextcloud",
+                "curl",
+                "-fsS",
+                "http://127.0.0.1/status.php",
+            ],
+            cwd=ROOT,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+        if result.returncode == 0:
+            return
+        import time
+
+        time.sleep(2)
+    raise SystemExit("Nextcloud did not become ready")
+
+
+def build_first_party_services() -> None:
+    for image, directory in (
+        ("oa-integration-service:local", "oa_integration_service"),
+        ("oa-llm-gateway-service:local", "llm_gateway_service"),
+        ("oa-agent-control-service:local", "agent_control_service"),
+    ):
+        context = ROOT / "services" / directory
+        run(
+            [
+                "docker",
+                "build",
+                "--tag",
+                image,
+                "--file",
+                str(context / "Dockerfile"),
+                str(context),
+            ]
+        )
+def compose_prefix() -> list[str]:
+    return [
+        "docker",
+        "compose",
+        *[value for path in COMPOSE_FILES for value in ("--file", str(path))],
+        "--project-name",
+        PROJECT,
+        "--project-directory",
+        str(docker_project_root()),
+        "--env-file",
+        str(IMAGE_ENV),
+        "--env-file",
+        str(STACK_ENV),
+        "--env-file",
+        str(LLM_ENV),
+    ]
+
+
+def initialize(values: dict[str, str]) -> None:
+    wait_for_nextcloud()
+    occ = [*compose_prefix(), "exec", "-T", "--user", "www-data", "nextcloud", "php", "occ"]
+    for arguments in (
+        ["config:system:set", "default_language", "--value=en"],
+        ["config:system:set", "default_locale", "--value=en_US"],
+        ["config:system:set", "logtimezone", "--value=UTC"],
+    ):
+        run([*occ, *arguments])
+
+    admin_key = values["OA_APISIX_ADMIN_KEY"]
+    # Platform routes live on the 3.9 admin plane; scenarios that exercise a
+    # different version pair with a loopback-only admin allowlist and no
+    # separate admin listener (the apisix 2.12 pair) register no platform
+    # routes — their probes address the apisix service directly. Read from
+    # the experiment lock, which carries the scenario's version pair.
+    scenario_routes_skipped = False
+    if LOCK_FILE.is_file():
+        try:
+            lock_components = (yaml.safe_load(LOCK_FILE.read_text(encoding="utf-8"))
+                               .get("spec", {}).get("components", {}))
+            scenario_routes_skipped = str(
+                lock_components.get("apache-apisix", {}).get("version", "")
+            ).startswith("2.12")
+        except yaml.YAMLError:
+            pass
+    routes = {
+        "oa-frappe": {
+            "uri": "/*",
+            "host": "oa.example.test",
+            "plugins": {
+                "request-id": {},
+                "proxy-rewrite": {
+                    "host": "oa.localhost",
+                    "headers": {"remove": ["X-Run-ID"]},
+                },
+            },
+            "upstream": {"type": "roundrobin", "nodes": {"frappe:8000": 1}},
+        },
+        "oa-files": {
+            "uri": "/*",
+            "host": "files.example.test",
+            "plugins": {"request-id": {}},
+            "upstream": {"type": "roundrobin", "nodes": {"nextcloud:80": 1}},
+        },
+        "oa-auth": {
+            "uri": "/*",
+            "host": "auth.example.test",
+            "plugins": {"request-id": {}},
+            "upstream": {"type": "roundrobin", "nodes": {"keycloak:8080": 1}},
+        },
+        "oa-api": {
+            "uri": "/*",
+            "host": "api.example.test",
+            "plugins": {
+                "request-id": {},
+                "proxy-rewrite": {
+                    "headers": {"remove": ["X-User-Sub", "X-User-Roles", "X-Run-ID"]}
+                },
+            },
+            "upstream": {"type": "roundrobin", "nodes": {"integration:8080": 1}},
+        },
+        "oa-ai-catalog": {
+            "uri": "/llm/*",
+            "host": "api.example.test",
+            "priority": 100,
+            "plugins": {
+                "request-id": {},
+                "openid-connect": {
+                    "client_id": "oa-apisix-api",
+                    "client_secret": values["OA_APISIX_CLIENT_SECRET"],
+                    "discovery": "http://auth.example.test:9080/realms/oa/.well-known/openid-configuration",
+                    "bearer_only": True,
+                    "use_jwks": True,
+                    "realm": "oa",
+                    "ssl_verify": False,
+                },
+                "limit-count": {"count": 60, "time_window": 60, "rejected_code": 429},
+                "proxy-rewrite": {
+                    "regex_uri": ["^/llm/(.*)", "/$1"],
+                    "headers": {"remove": ["X-User-Sub", "X-User-Roles", "X-Run-ID"]},
+                },
+            },
+            "upstream": {"type": "roundrobin", "nodes": {"llm-gateway:8080": 1}},
+        },
+        "oa-agent-control": {
+            "uri": "/agents/*",
+            "host": "api.example.test",
+            "priority": 100,
+            "plugins": {
+                "request-id": {},
+                "openid-connect": {
+                    "client_id": "oa-apisix-api",
+                    "client_secret": values["OA_APISIX_CLIENT_SECRET"],
+                    "discovery": "http://auth.example.test:9080/realms/oa/.well-known/openid-configuration",
+                    "bearer_only": True,
+                    "use_jwks": True,
+                    "realm": "oa",
+                    "ssl_verify": False,
+                },
+                "proxy-rewrite": {"regex_uri": ["^/agents/(.*)", "/$1"]},
+            },
+            "upstream": {"type": "roundrobin", "nodes": {"agent-control:8080": 1}},
+        },
+    }
+    for route_id, route in (() if scenario_routes_skipped else routes.items()):
+        # APISIX Admin API requires JSON; YAML's flow form is not JSON.
+        import json
+
+        payload = json.dumps(route, separators=(",", ":"))
+        for attempt in range(30):
+            try:
+                compose(
+                    "--profile",
+                    "tools",
+                    "run",
+                    "--rm",
+                    "toolbox",
+                    "curl",
+                    "-fsS",
+                    "-X",
+                    "PUT",
+                    "-H",
+                    f"X-API-KEY: {admin_key}",
+                    "-H",
+                    "Content-Type: application/json",
+                    "--data",
+                    payload,
+                    f"http://apisix:9180/apisix/admin/routes/{route_id}",
+                    capture=True,
+                )
+                break
+            except SystemExit as exc:
+                if attempt == 29:
+                    raise SystemExit(
+                        f"APISIX Admin API did not accept route {route_id} after 30 attempts: {exc}"
+                    ) from exc
+                time.sleep(1)
+
+
+def verify() -> None:
+    lock = yaml.safe_load(LOCK_FILE.read_text(encoding="utf-8"))
+    components: dict[str, Any] = {}
+    for component_id, locked in lock["spec"]["components"].items():
+        service = SERVICE_BY_COMPONENT.get(component_id)
+        active = active_llm_application()
+        if component_id in LLM_SERVICE_BY_COMPONENT:
+            service = LLM_SERVICE_BY_COMPONENT[component_id] if component_id == active else None
+        if service:
+            container_id = compose("ps", "--quiet", service, capture=True)
+            if not container_id:
+                raise SystemExit(f"{component_id}: service {service} is not running")
+            actual_image = run(
+                ["docker", "inspect", "--format", "{{.Config.Image}}", container_id], capture=True
+            )
+            expected_image = f"{locked['image']}@{locked['digest']}"
+            if actual_image != expected_image:
+                raise SystemExit(f"{component_id}: image {actual_image} != {expected_image}")
+        components[component_id] = {
+            field: locked.get(field)
+            for field in ("version", "sourceCommit", "digest", "artifactDigest")
+        } | {"runtimeStatus": "running" if service else "locked-inactive"}
+
+    runtime_manifest = {"components": components}
+    manifest_path = RUNTIME / "runtime-manifest.yaml"
+    write_private(manifest_path, yaml.safe_dump(runtime_manifest, sort_keys=False))
+    errors: list[str] = []
+    for component_id, locked in lock["spec"]["components"].items():
+        actual = components.get(component_id, {})
+        for field in ("version", "sourceCommit", "digest", "artifactDigest"):
+            if actual.get(field) != locked.get(field):
+                errors.append(
+                    f"{component_id}: runtime {field} {actual.get(field)!r} "
+                    f"!= lock {locked.get(field)!r}"
+                )
+    if errors:
+        raise SystemExit("Runtime lock verification failed:\n- " + "\n- ".join(errors))
+    print(
+        "Runtime verification passed for the complete core and active LLM application "
+        f"{active_llm_application()}; inactive LLM applications remain digest-locked"
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Operate the lock-driven OA Compose profile")
+    parser.add_argument(
+        "command",
+        choices=(
+            "prepare",
+            "config",
+            "up",
+            "down",
+            "cleanup",
+            "status",
+            "verify",
+            "recreate-integration",
+        ),
+    )
+    args = parser.parse_args()
+    if args.command in {"prepare", "config", "up"}:
+        values = prepare()
+    else:
+        values = read_env(STACK_ENV)
+        if not values:
+            raise SystemExit("Run stack prepare first")
+    if args.command == "prepare":
+        print(f"Prepared private runtime configuration in {RUNTIME.relative_to(ROOT)}")
+    elif args.command == "config":
+        compose("config", "--quiet")
+        print("Lock-driven Compose configuration is valid")
+    elif args.command == "up":
+        build_first_party_services()
+        profile_arguments = [
+            value for profile in enabled_compose_profiles() for value in ("--profile", profile)
+        ]
+        compose(
+            *profile_arguments,
+            "up",
+            "--detach",
+            "--wait",
+            "--wait-timeout",
+            "900",
+        )
+        initialize(values)
+        verify()
+    elif args.command in {"down", "cleanup"}:
+        # Tear down the same compose profiles that `up` activated, otherwise
+        # the active LLM application and model-local init containers remain.
+        profile_arguments = [
+            value for profile in enabled_compose_profiles() for value in ("--profile", profile)
+        ]
+        if args.command == "down":
+            compose(*profile_arguments, "down", "--remove-orphans")
+        else:
+            compose(*profile_arguments, "down", "--volumes", "--remove-orphans")
+    elif args.command == "status":
+        compose("ps")
+    elif args.command == "verify":
+        verify()
+    elif args.command == "recreate-integration":
+        run(
+            [
+                "docker",
+                "build",
+                "--tag",
+                "oa-integration-service:local",
+                "--file",
+                str(ROOT / "services" / "oa_integration_service" / "Dockerfile"),
+                str(ROOT / "services" / "oa_integration_service"),
+            ]
+        )
+        compose("up", "--detach", "--no-deps", "--force-recreate", "--wait", "integration")
+        print("Integration Service rebuilt, recreated, and healthy")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

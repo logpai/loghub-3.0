@@ -1,0 +1,86 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: keycloak-ldap-referral
+  labels:
+    purpose: product-defect
+spec:
+  component: keycloak
+  defectRefs: [GitHub-43738]
+  capability: Corporate Directory Federation
+  executor: keycloak_update_email_flip_v1
+  safetyClass: stateful
+  interface: native-application-api
+  executionPath: native-application
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the keycloak component (the
+    deployed server runs with --features=update-email per the documented
+    deployment-form adaptation).
+  fixture:
+    synthetic: true
+    description: A synthetic realm (oalab) with a verified user, an SMTP transport
+      pointing at the probe's in-process sink, and the UPDATE_EMAIL required
+      action armed; the realm is deleted by the probe after the observation.
+    credentialScope: none
+    data:
+      realm: oalab
+      userEmail: oa-lab-user
+      userPassword: oa-lab-user-password
+      oldEmail: oa-lab-old@example.invalid
+      newEmail: oa-lab-new@example.invalid
+  trigger:
+    operation: probe_email_change_flip
+    input: Sign the verified synthetic user in through the product's own login
+      flow (UPDATE_EMAIL required action fires), submit the email change on the
+      product's required-action form, and read emailVerified through the Admin
+      REST API after the confirmation mail is accepted by the sink.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: email_verified_flipped_on_change
+      condition: equals
+      value: 'true'
+    - name: confirmation_email_sent
+      condition: equals
+      value: 'true'
+    - name: email_pending_unchanged
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: email_verified_flipped_on_change
+      condition: equals
+      value: 'false'
+    - name: confirmation_email_sent
+      condition: equals
+      value: 'true'
+    - name: email_pending_unchanged
+      condition: equals
+      value: 'true'
+  observables: [email_verified_flipped_on_change, confirmation_email_sent, email_pending_unchanged]
+  accessPolicy:
+    allowedHosts: [keycloak, integration]
+    allowedPaths: [/realms/, /admin/]
+    allowedMethods: [GET, POST, PUT, DELETE]
+    maxRequests: 32
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

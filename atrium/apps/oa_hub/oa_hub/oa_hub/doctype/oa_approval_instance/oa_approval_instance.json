@@ -1,0 +1,21 @@
+{
+ "actions": [], "autoname": "format:API-{YYYY}-{#####}", "doctype": "DocType", "engine": "InnoDB",
+ "field_order": ["target_doctype", "target_name", "template", "template_version", "current_step", "state", "started_at", "completed_at", "business_version"],
+ "fields": [
+  {"fieldname": "target_doctype", "fieldtype": "Data", "in_list_view": 1, "label": "Target DocType", "read_only": 1, "reqd": 1},
+  {"fieldname": "target_name", "fieldtype": "Dynamic Link", "in_list_view": 1, "label": "Target Name", "options": "target_doctype", "read_only": 1, "reqd": 1},
+  {"fieldname": "template", "fieldtype": "Link", "label": "Template", "options": "OA Approval Template", "read_only": 1, "reqd": 1},
+  {"fieldname": "template_version", "fieldtype": "Int", "label": "Template Version", "read_only": 1, "reqd": 1},
+  {"fieldname": "current_step", "fieldtype": "Int", "label": "Current Step", "read_only": 1},
+  {"default": "PENDING", "fieldname": "state", "fieldtype": "Select", "in_list_view": 1, "label": "State", "options": "PENDING\nIN_PROGRESS\nCOMPLETED\nREJECTED\nCHANGES_REQUESTED\nWITHDRAWN\nCANCELLED", "read_only": 1, "reqd": 1},
+  {"fieldname": "started_at", "fieldtype": "Datetime", "label": "Started At", "read_only": 1},
+  {"fieldname": "completed_at", "fieldtype": "Datetime", "label": "Completed At", "read_only": 1},
+  {"fieldname": "business_version", "fieldtype": "Int", "label": "Business Version", "read_only": 1, "reqd": 1}
+ ],
+ "module": "OA Hub", "name": "OA Approval Instance",
+ "permissions": [
+  {"read": 1, "report": 1, "role": "OA Auditor"},
+  {"read": 1, "report": 1, "role": "OA Business Admin"}
+ ],
+ "sort_field": "modified", "sort_order": "DESC", "track_changes": 1
+}

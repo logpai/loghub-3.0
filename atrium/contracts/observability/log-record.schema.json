@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/observability/log-record.schema.json",
+  "title": "OA structured log record",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["timestamp", "severity", "service", "environment", "component_version", "message", "request_id", "trace_id", "span_id", "run_id", "event_id", "actor_sub_hash", "route", "operation", "aggregate_type", "aggregate_id", "result", "error_code", "duration_ms", "version_profile_id"],
+  "properties": {
+    "timestamp": {"type": "string", "format": "date-time"},
+    "severity": {"type": "string", "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]},
+    "service": {"const": "oa_integration_service"},
+    "environment": {"type": "string"},
+    "component_version": {"type": "string"},
+    "message": {"type": "string"},
+    "request_id": {"type": ["string", "null"]},
+    "trace_id": {"type": ["string", "null"]},
+    "span_id": {"type": ["string", "null"]},
+    "event_id": {"type": ["string", "null"]},
+    "run_id": {"type": ["string", "null"]},
+    "version_profile_id": {"type": "string"},
+    "actor_sub_hash": {"type": ["string", "null"]},
+    "route": {"type": ["string", "null"]},
+    "operation": {"type": ["string", "null"]},
+    "aggregate_type": {"type": ["string", "null"]},
+    "aggregate_id": {"type": ["string", "null"]},
+    "result": {"type": ["string", "null"]},
+    "error_code": {"type": ["string", "null"]},
+    "duration_ms": {"type": ["number", "null"], "minimum": 0},
+    "error_class": {"type": ["string", "null"]}
+  }
+}

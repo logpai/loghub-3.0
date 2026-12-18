@@ -1,0 +1,258 @@
+apiVersion: oa.atrium/v1
+kind: ComponentRegistry
+metadata:
+  generatedAt: '2026-08-18T14:33:53Z'
+  generatorVersion: componentctl/0.2.0
+spec:
+  root: third_party/components
+  immutable: true
+  inventoryPolicy:
+    topLevelCount: 27
+    categoryCounts:
+      traditional-supporting: 14
+      llm-agent-application: 13
+    requiredLlmApplicationRatio: 0.48
+  components:
+  - id: apache-apisix
+    catalog: components/apache-apisix/versions.yaml
+    metadata: components/apache-apisix/component.yaml
+    compatibilityGroup: edge-auth
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - apache-apisix
+    category: traditional-supporting
+    ratioCount: true
+  - id: etcd
+    catalog: components/etcd/versions.yaml
+    metadata: components/etcd/component.yaml
+    compatibilityGroup: edge-auth
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - etcd
+    category: traditional-supporting
+    ratioCount: true
+  - id: keycloak
+    catalog: components/keycloak/versions.yaml
+    metadata: components/keycloak/component.yaml
+    compatibilityGroup: edge-auth
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - keycloak
+    category: traditional-supporting
+    ratioCount: true
+  - id: frappe
+    catalog: components/frappe/versions.yaml
+    metadata: components/frappe/component.yaml
+    compatibilityGroup: frappe-stack
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - frappe
+    category: traditional-supporting
+    ratioCount: true
+  - id: erpnext
+    catalog: components/erpnext/versions.yaml
+    metadata: components/erpnext/component.yaml
+    compatibilityGroup: frappe-stack
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - erpnext
+    category: traditional-supporting
+    ratioCount: true
+  - id: mariadb
+    catalog: components/mariadb/versions.yaml
+    metadata: components/mariadb/component.yaml
+    compatibilityGroup: data
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - mariadb
+    category: traditional-supporting
+    ratioCount: true
+  - id: redis
+    catalog: components/redis/versions.yaml
+    metadata: components/redis/component.yaml
+    compatibilityGroup: frappe-stack
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - redis
+    category: traditional-supporting
+    ratioCount: true
+  - id: rabbitmq
+    catalog: components/rabbitmq/versions.yaml
+    metadata: components/rabbitmq/component.yaml
+    compatibilityGroup: messaging
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - rabbitmq
+    category: traditional-supporting
+    ratioCount: true
+  - id: opensearch
+    catalog: components/opensearch/versions.yaml
+    metadata: components/opensearch/component.yaml
+    compatibilityGroup: search
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - opensearch
+    category: traditional-supporting
+    ratioCount: true
+  - id: nextcloud-server
+    catalog: components/nextcloud-server/versions.yaml
+    metadata: components/nextcloud-server/component.yaml
+    compatibilityGroup: collaboration
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - nextcloud-server
+    category: traditional-supporting
+    ratioCount: true
+  - id: opentelemetry-collector-contrib
+    catalog: components/opentelemetry-collector-contrib/versions.yaml
+    metadata: components/opentelemetry-collector-contrib/component.yaml
+    compatibilityGroup: observability
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - opentelemetry-collector-contrib
+    category: traditional-supporting
+    ratioCount: true
+  - id: prometheus
+    catalog: components/prometheus/versions.yaml
+    metadata: components/prometheus/component.yaml
+    compatibilityGroup: observability
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - prometheus
+    category: traditional-supporting
+    ratioCount: true
+  - id: ollama
+    catalog: components/ollama/versions.yaml
+    metadata: components/ollama/component.yaml
+    compatibilityGroup: model-runtime
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - ollama
+    category: traditional-supporting
+    ratioCount: true
+  - id: dify
+    catalog: components/dify/versions.yaml
+    metadata: components/dify/component.yaml
+    compatibilityGroup: llm-workflow
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - dify
+    category: llm-agent-application
+    ratioCount: true
+  - id: langflow
+    catalog: components/langflow/versions.yaml
+    metadata: components/langflow/component.yaml
+    compatibilityGroup: llm-workflow
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - langflow
+    category: llm-agent-application
+    ratioCount: true
+  - id: open-webui
+    catalog: components/open-webui/versions.yaml
+    metadata: components/open-webui/component.yaml
+    compatibilityGroup: llm-chat
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - open-webui
+    category: llm-agent-application
+    ratioCount: true
+  - id: anythingllm
+    catalog: components/anythingllm/versions.yaml
+    metadata: components/anythingllm/component.yaml
+    compatibilityGroup: llm-rag
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - anythingllm
+    category: llm-agent-application
+    ratioCount: true
+  - id: librechat
+    catalog: components/librechat/versions.yaml
+    metadata: components/librechat/component.yaml
+    compatibilityGroup: llm-chat
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - librechat
+    category: llm-agent-application
+    ratioCount: true
+  - id: ragflow
+    catalog: components/ragflow/versions.yaml
+    metadata: components/ragflow/component.yaml
+    compatibilityGroup: llm-rag
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - ragflow
+    category: llm-agent-application
+    ratioCount: true
+  - id: onyx
+    catalog: components/onyx/versions.yaml
+    metadata: components/onyx/component.yaml
+    compatibilityGroup: llm-rag
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - onyx
+    category: llm-agent-application
+    ratioCount: true
+  - id: lobehub
+    catalog: components/lobehub/versions.yaml
+    metadata: components/lobehub/component.yaml
+    compatibilityGroup: llm-chat
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - lobehub
+    category: llm-agent-application
+    ratioCount: true
+  - id: langgraph
+    catalog: components/langgraph/versions.yaml
+    metadata: components/langgraph/component.yaml
+    compatibilityGroup: llm-agent-runtime
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - langgraph
+    category: llm-agent-application
+    ratioCount: true
+  - id: praisonai
+    catalog: components/praisonai/versions.yaml
+    metadata: components/praisonai/component.yaml
+    compatibilityGroup: llm-agent-runtime
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - praisonai
+    category: llm-agent-application
+    ratioCount: true
+  - id: langroid
+    catalog: components/langroid/versions.yaml
+    metadata: components/langroid/component.yaml
+    compatibilityGroup: llm-agent-runtime
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - langroid
+    category: llm-agent-application
+    ratioCount: true
+  - id: n8n
+    catalog: components/n8n/versions.yaml
+    metadata: components/n8n/component.yaml
+    compatibilityGroup: llm-automation
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - n8n
+    category: llm-agent-application
+    ratioCount: true
+  - id: autogen-studio
+    catalog: components/autogen-studio/versions.yaml
+    metadata: components/autogen-studio/component.yaml
+    compatibilityGroup: llm-agent-runtime
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - autogen-studio
+    category: llm-agent-application
+    ratioCount: true
+  - id: grafana
+    catalog: components/grafana/versions.yaml
+    metadata: components/grafana/component.yaml
+    compatibilityGroup: observability
+    compatibilityTest:
+    - tests/compatibility/verify_phase_l1_component.py
+    - grafana
+    category: traditional-supporting
+    ratioCount: true

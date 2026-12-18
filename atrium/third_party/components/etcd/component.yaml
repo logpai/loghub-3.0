@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: etcd
+  displayName: etcd
+spec:
+  repository: https://github.com/etcd-io/etcd
+  license: Apache-2.0
+  category: traditional-supporting
+  ratioCount: true
+  compatibilityGroup: edge-auth
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - etcd
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/etcd/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

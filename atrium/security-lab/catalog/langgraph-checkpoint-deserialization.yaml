@@ -1,0 +1,83 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: langgraph-checkpoint-deserialization
+  labels:
+    purpose: product-defect
+spec:
+  component: langgraph
+  defectRefs: [CVE-2025-64439, GHSA-wwqv-p2pp-99h5]
+  capability: Resumable Approval Assistant Draft
+  executor: langgraph_checkpoint_deserialization_v1
+  safetyClass: read-only
+  interface: native-library-worker
+  executionPath: native-library-worker
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the langgraph component (the
+    package runtime container ships the locked langgraph-checkpoint wheel; no
+    dependency services are required).
+  fixture:
+    synthetic: true
+    description: A crafted checkpoint metadata blob whose lc constructor gadget
+      instantiates a harmless stdlib class (string.Formatter); the gadget proves
+      arbitrary import + instantiation from checkpoint bytes and never touches
+      anything outside the probe process.
+    credentialScope: none
+    data:
+      markerModule: string
+      markerClass: Formatter
+  trigger:
+    operation: resume_crafted_checkpoint
+    input: Persist a checkpoint whose metadata blob carries the lc constructor
+      gadget into the product's own MemorySaver storage and resume it through
+      MemorySaver.get_tuple.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: arbitrary_class_revived
+      condition: equals
+      value: 'true'
+    - name: constructor_stays_inert_dict
+      condition: equals
+      value: 'false'
+    - name: resume_completed
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: arbitrary_class_revived
+      condition: equals
+      value: 'false'
+    - name: constructor_stays_inert_dict
+      condition: equals
+      value: 'true'
+    - name: resume_completed
+      condition: equals
+      value: 'true'
+  observables: [arbitrary_class_revived, constructor_stays_inert_dict, resume_completed]
+  accessPolicy:
+    allowedHosts: []
+    allowedPaths: []
+    allowedMethods: []
+    maxRequests: 1
+  timeoutSeconds: 180
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 60
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

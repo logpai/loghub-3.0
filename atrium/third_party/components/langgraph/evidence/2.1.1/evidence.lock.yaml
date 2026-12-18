@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: langgraph
+  version: 2.1.1
+spec:
+  source: https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+  finalUrl: https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+  contentType: text/html; charset=utf-8
+  sha256: sha256:6dfd0f82446a7e44bc97d06052698ed80cdb68fbfebd6cf51ac984bb0d0b221b
+  size: 217742
+  acquiredAt: '2026-08-18T11:26:35Z'
+  file: third_party/components/langgraph/evidence/2.1.1/upstream-evidence.snapshot

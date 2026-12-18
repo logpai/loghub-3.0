@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: apache-apisix
+  version: 3.9.1
+spec:
+  source: https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+  finalUrl: https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+  contentType: text/html
+  sha256: sha256:0ae655907604302e461af7931056288b6ff883feb14828a0b7ec0d00c76ead61
+  size: 5022
+  acquiredAt: '2026-08-18T13:54:29Z'
+  file: third_party/components/apache-apisix/evidence/3.9.1/upstream-evidence.snapshot

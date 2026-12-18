@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: anythingllm
+  version: 1.12.1
+spec:
+  source: https://github.com/Mintplex-Labs/anything-llm/commit/f5fa03f4728e483949f6360093bc3ea1ef555535
+  finalUrl: https://github.com/Mintplex-Labs/anything-llm/commit/f5fa03f4728e483949f6360093bc3ea1ef555535
+  contentType: text/html; charset=utf-8
+  sha256: sha256:005a2bd0844be2f64b8e0a90991541aa322da19795dec65b3d29ad1f903db3c8
+  size: 317287
+  acquiredAt: '2026-11-05T14:23:00Z'
+  file: third_party/components/anythingllm/evidence/1.12.1/upstream-evidence.snapshot

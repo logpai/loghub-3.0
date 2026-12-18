@@ -1,0 +1,72 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: erpnext-genericode-import
+spec:
+  component: erpnext
+  defectRefs: [CVE-2026-44445, GHSA-mhm9-75w7-423r]
+  capability: Supplier EDI Code-list Import
+  executor: erpnext_genericode_import_v1
+  safetyClass: stateful
+  interface: product-route
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the erpnext component.
+  - The per-run stack environment provides the scenario-scoped site administrator credential.
+  fixture:
+    synthetic: true
+    description: Bounded genericode document whose CanonicalVersionUri embeds an internal XML entity.
+    credentialScope: scenario-scoped
+    data:
+      entityValue: SYNTHETIC-ENTITY-EXPANSION
+      fileName: synthetic-code-list.xml
+  trigger:
+    operation: import_genericode
+    input: authenticated genericode import through the product upload route
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 900
+  vulnerableExpectation:
+    observables:
+    - name: import_succeeded
+      condition: equals
+      value: 'true'
+    - name: entity_expanded
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: import_succeeded
+      condition: equals
+      value: 'true'
+    - name: entity_expanded
+      condition: equals
+      value: 'false'
+  observables: [import_succeeded, code_list_name, entity_expanded]
+  accessPolicy:
+    allowedHosts: [frappe]
+    allowedPaths:
+    - /api/method/login
+    - /api/method/upload_file
+    - /api/method/frappe.client.delete
+    allowedMethods: [POST]
+    maxRequests: 5
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 131072
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Delete the synthetic Code List and File documents, run tools/profilectl cleanup --run-id <runId>, and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

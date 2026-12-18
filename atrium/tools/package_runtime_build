@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Rebuild and verify a dependency-locked package runtime image."""
+
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+from pathlib import Path
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "third_party/runtime-builds/manifest.yaml"
+
+
+def run(*command: str, capture: bool = False) -> str:
+    result = subprocess.run(
+        command,
+        cwd=ROOT,
+        check=True,
+        text=True,
+        stdout=subprocess.PIPE if capture else None,
+        stderr=subprocess.STDOUT if capture else None,
+    )
+    return result.stdout or ""
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("component")
+    parser.add_argument("version")
+    parser.add_argument(
+        "--index-url",
+        help="Optional PyPI index URL passed to the build as PIP_INDEX_URL; "
+        "hash-locked requirements are unaffected",
+    )
+    arguments = parser.parse_args()
+
+    manifest = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))
+    matches = [
+        item
+        for item in manifest["spec"]["builds"]
+        if item["component"] == arguments.component and str(item["version"]) == arguments.version
+    ]
+    if len(matches) != 1:
+        parser.error(f"unregistered package runtime: {arguments.component} {arguments.version}")
+    build = matches[0]
+    context = ROOT / build["context"]
+    requirements = context / "requirements.lock"
+    if not requirements.is_file() or "--hash=sha256:" not in requirements.read_text():
+        parser.error(f"hashed dependency lock is missing: {requirements}")
+
+    catalog = yaml.safe_load(
+        (ROOT / f"third_party/components/{arguments.component}/versions.yaml").read_text()
+    )["spec"]
+    records = [catalog["current"], catalog["referenceFixed"]]
+    selected = [record for record in records if str(record["version"]) == arguments.version]
+    if len(selected) != 1:
+        parser.error("version is not a current or reference boundary")
+    expected_digest = selected[0].get("digest")
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", str(expected_digest)):
+        parser.error("catalog image digest is not locked")
+
+    build_command = [
+        "docker",
+        "buildx",
+        "build",
+        "--platform",
+        build["platform"],
+        "--provenance=false",
+        "--sbom=false",
+        "--push",
+        "--tag",
+        build["image"],
+    ]
+    if arguments.index_url:
+        build_command += ["--build-arg", f"PIP_INDEX_URL={arguments.index_url}"]
+    build_command.append(str(context))
+    run(*build_command)
+    inspection = run("docker", "buildx", "imagetools", "inspect", build["image"], capture=True)
+    match = re.search(r"^Digest:\s+(sha256:[0-9a-f]{64})$", inspection, re.MULTILINE)
+    actual_digest = match.group(1) if match else None
+    if actual_digest != expected_digest:
+        raise SystemExit(
+            f"runtime digest mismatch: expected {expected_digest}, got {actual_digest or 'missing'}"
+        )
+
+    distribution_version = str(build.get("distributionVersion", arguments.version))
+    import_module = build["importModule"]
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*", import_module):
+        parser.error("importModule is not a valid Python module name")
+    assertion = (
+        "from importlib import import_module; from importlib.metadata import version; "
+        f"assert version({build['distribution']!r}) == {distribution_version!r}; "
+        f"import_module({import_module!r})"
+    )
+    run("docker", "run", "--rm", f"{build['image']}@{actual_digest}", "python", "-c", assertion)
+    print(f"Verified {arguments.component} {arguments.version}: {actual_digest}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

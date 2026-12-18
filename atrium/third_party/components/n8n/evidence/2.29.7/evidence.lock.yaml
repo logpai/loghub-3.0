@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: n8n
+  version: 2.29.7
+spec:
+  source: https://api.github.com/advisories/GHSA-gq66-9cw5-j5jm
+  finalUrl: https://api.github.com/advisories/GHSA-gq66-9cw5-j5jm
+  contentType: application/json; charset=utf-8
+  sha256: sha256:6318ce7a0f49a4e63a6fbf2ca128190f6a36a18138547b000fd5d2948bb0058c
+  size: 4111
+  acquiredAt: '2026-11-09T07:36:59Z'
+  file: third_party/components/n8n/evidence/2.29.7/upstream-evidence.snapshot

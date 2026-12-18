@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: langgraph
+  displayName: LangGraph Checkpoint
+spec:
+  repository: https://github.com/langchain-ai/langgraph
+  license: MIT
+  category: llm-agent-application
+  ratioCount: true
+  compatibilityGroup: llm-agent-runtime
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - langgraph
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/langgraph/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+from typing import Any
+import urllib.error
+import urllib.request
+import uuid
+
+import yaml  # type: ignore[import-untyped]
+
+
+ROOT = Path(__file__).resolve().parents[1]
+STACK_ENV = Path(os.environ.get("OA_STACK_ENV", str(ROOT / ".runtime" / "stack" / "stack.env")))
+STACKCTL = ROOT / "tools" / "stackctl"
+STACK_PROJECT = os.environ.get("OA_STACK_PROJECT", "oa-platform-llm-vulnerable")
+CONTAINER_PREFIX = STACK_PROJECT + "-"
+ISOLATED = STACK_PROJECT != "oa-platform-llm-vulnerable"
+
+
+def docker(*args: str) -> str:
+    result = subprocess.run(
+        ["docker", *args], text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False
+    )
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or f"docker {' '.join(args)} failed")
+    return result.stdout + result.stderr
+
+
+def gateway_request(path: str, headers: dict[str, str] | None = None) -> tuple[int, str]:
+    if ISOLATED:
+        header_args: list[str] = ["-H", "Host: api.example.test"]
+        for name, value in (headers or {}).items():
+            header_args.extend(["-H", f"{name}: {value}"])
+        output = docker(
+            "exec",
+            f"{CONTAINER_PREFIX}apisix-1",
+            "curl",
+            "-sS",
+            "-o",
+            "/tmp/oa-security-response",
+            "-w",
+            "%{http_code}",
+            *header_args,
+            f"http://127.0.0.1:9080{path}",
+        ).strip()
+        body = docker("exec", f"{CONTAINER_PREFIX}apisix-1", "cat", "/tmp/oa-security-response")
+        return int(output), body
+    request = urllib.request.Request(
+        f"http://host.docker.internal:9080{path}",
+        headers={"Host": "api.example.test", **(headers or {})},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=5) as response:
+            return response.status, response.read().decode()
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read().decode()
+
+
+def running_containers() -> list[str]:
+    names = docker("ps", "--format", "{{.Names}}").splitlines()
+    return sorted(name for name in names if name.startswith(CONTAINER_PREFIX))
+
+
+def security_unit_tests() -> dict[str, str]:
+    commands = [
+        (
+            [
+                "uv",
+                "run",
+                "--directory",
+                str(ROOT / "services" / "oa_integration_service"),
+                "pytest",
+                "-q",
+                "tests/test_auth_security.py",
+                "tests/test_domain.py",
+                "tests/test_search_policy.py",
+            ],
+            None,
+            "integration",
+        ),
+        (
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                "-q",
+                "apps/oa_hub/tests/test_files.py",
+                "apps/oa_hub/tests/test_idempotency.py",
+                "apps/oa_hub/tests/test_state_machine.py",
+            ],
+            {**os.environ, "PYTHONPATH": str(ROOT / "apps" / "oa_hub")},
+            "oa_hub",
+        ),
+        (
+            [
+                "uv",
+                "run",
+                "--directory",
+                str(ROOT / "services" / "llm_gateway_service"),
+                "pytest",
+                "-q",
+            ],
+            None,
+            "llm_gateway",
+        ),
+        (
+            [
+                "uv",
+                "run",
+                "--directory",
+                str(ROOT / "services" / "agent_control_service"),
+                "pytest",
+                "-q",
+            ],
+            None,
+            "agent_control",
+        ),
+    ]
+    summaries: dict[str, str] = {}
+    for command, environment, name in commands:
+        result = subprocess.run(
+            command,
+            cwd=ROOT,
+            env=environment,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+        if result.returncode:
+            raise RuntimeError(result.stdout.strip() or result.stderr.strip())
+        summaries[name] = result.stdout.strip().splitlines()[-1]
+    return summaries
+
+
+def verify_host_ports(containers: list[str]) -> dict[str, list[str]]:
+    exposed: dict[str, list[str]] = {}
+    for name in containers:
+        value = json.loads(docker("inspect", name))[0]
+        bindings = value.get("NetworkSettings", {}).get("Ports", {}) or {}
+        rendered: list[str] = []
+        for container_port, entries in bindings.items():
+            for entry in entries or []:
+                rendered.append(f"{entry['HostIp']}:{entry['HostPort']}->{container_port}")
+                if entry["HostIp"] not in {"127.0.0.1", "::1"}:
+                    raise AssertionError(f"non-loopback port published by {name}")
+        if rendered:
+            exposed[name] = sorted(rendered)
+    expected = (
+        {}
+        if ISOLATED
+        else {f"{CONTAINER_PREFIX}apisix-1": ["127.0.0.1:9080->9080/tcp"]}
+    )
+    if exposed != expected:
+        raise AssertionError(f"unexpected host port surface: {exposed}")
+    return exposed
+
+
+def secret_values() -> list[str]:
+    values: list[str] = []
+    for line in STACK_ENV.read_text(encoding="utf-8").splitlines():
+        if "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        if re.search(r"(?:PASSWORD|SECRET|TOKEN|JWT|API_KEY)", key) and len(value) >= 8:
+            values.append(value)
+    return values
+
+
+def verify_logs(containers: list[str]) -> int:
+    logs = "\n".join(docker("logs", "--since", "30m", name) for name in containers)
+    if any(secret in logs for secret in secret_values()):
+        raise AssertionError("a configured secret value was found in container logs")
+    forbidden = re.compile(
+        r"(?i)(?:authorization|cookie|set-cookie)\s*[:=]\s*(?:bearer\s+|[^\s]{12,})"
+    )
+    if forbidden.search(logs):
+        raise AssertionError("an authorization token or cookie-like value was found in logs")
+    return len(logs.encode())
+
+
+def verify_run_id_stripping() -> str:
+    request_id = str(uuid.uuid4())
+    forged_run_id = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    status, _ = gateway_request(
+        "/health/live",
+        {"X-Request-ID": request_id, "X-Run-ID": forged_run_id},
+    )
+    if status != 200:
+        raise AssertionError(f"gateway health probe returned {status}")
+    time.sleep(0.2)
+    logs = docker("logs", "--since", "2m", f"{CONTAINER_PREFIX}integration-1")
+    matching = [line for line in logs.splitlines() if request_id in line]
+    if not matching:
+        raise AssertionError("correlated Integration Service log was not found")
+    for line in matching:
+        try:
+            record: dict[str, Any] = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if record.get("run_id"):
+            raise AssertionError("external X-Run-ID reached the Integration Service")
+        return request_id
+    raise AssertionError("correlated structured log was not found")
+
+
+def main() -> int:
+    try:
+        if not STACK_ENV.exists():
+            raise RuntimeError("the lock-driven stack has not been prepared")
+        containers = running_containers()
+        if len(containers) < 16:
+            raise RuntimeError(f"expected the running OA stack, found {len(containers)} containers")
+        unit_tests = security_unit_tests()
+        status, body = gateway_request("/v1/search?q=security-negative")
+        if status != 401 or "OA_AUTH_REQUIRED" not in body:
+            raise AssertionError(f"unauthenticated gateway request was not rejected: {status}")
+        request_id = verify_run_id_stripping()
+        ports = verify_host_ports(containers)
+        scanned_bytes = verify_logs(containers)
+
+        source = STACKCTL.read_text(encoding="utf-8")
+        if source.count('"remove": ["X-Run-ID"]') < 1 or '"X-Run-ID"' not in source:
+            raise AssertionError("trusted run-ID stripping is absent from gateway configuration")
+
+        result = {
+            "status": "passed",
+            "checks": {
+                "unauthenticated_request": "401 OA_AUTH_REQUIRED",
+                "security_unit_tests": unit_tests,
+                "external_run_id_stripped": request_id,
+                "gateway_bypass_ports": ports,
+                "log_secret_scan_bytes": scanned_bytes,
+                "poc_executed": False,
+            },
+        }
+        print(json.dumps(result, sort_keys=True))
+        return 0
+    except (AssertionError, OSError, RuntimeError, ValueError, yaml.YAMLError) as exc:
+        print(json.dumps({"status": "failed", "error": str(exc)}), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

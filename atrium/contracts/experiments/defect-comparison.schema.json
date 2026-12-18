@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/experiments/defect-comparison.schema.json",
+  "title": "OA defect scenario differential comparison manifest",
+  "description": "Sequential vulnerable-versus-reference-fixed result for the same DefectScenario manifest, fixture, and executor.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "comparisonId",
+    "scenarioId",
+    "scenarioSha256",
+    "component",
+    "executor",
+    "safetyClass",
+    "vulnerableChannel",
+    "fixedChannel",
+    "startedAt",
+    "completedAt",
+    "status",
+    "vulnerableRun",
+    "fixedRun",
+    "differences",
+    "cleanupConfirmed",
+    "evidence"
+  ],
+  "properties": {
+    "comparisonId": {"type": "string", "format": "uuid"},
+    "scenarioId": {"type": "string"},
+    "scenarioSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "component": {"type": "string"},
+    "executor": {"type": "string"},
+    "safetyClass": {"enum": ["read-only", "stateful", "disruptive", "build-time"]},
+    "vulnerableChannel": {"enum": ["current", "referenceFixed"]},
+    "fixedChannel": {"const": "referenceFixed"},
+    "startedAt": {"type": "string", "format": "date-time"},
+    "completedAt": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["differential-verified", "failed", "invalid"]},
+    "vulnerableRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runId", "status", "runManifestSha256"],
+      "properties": {
+        "runId": {"type": "string", "format": "uuid"},
+        "status": {"enum": ["passed", "failed", "invalid"]},
+        "runManifestSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "fixedRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runId", "status", "runManifestSha256"],
+      "properties": {
+        "runId": {"type": "string", "format": "uuid"},
+        "status": {"enum": ["passed", "failed", "invalid"]},
+        "runManifestSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "distinct"],
+        "properties": {
+          "name": {"type": "string"},
+          "vulnerableValue": {"type": "string"},
+          "fixedValue": {"type": "string"},
+          "distinct": {"type": "boolean"}
+        }
+      }
+    },
+    "cleanupConfirmed": {"type": "boolean"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}

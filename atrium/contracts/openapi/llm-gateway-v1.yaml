@@ -1,0 +1,26 @@
+openapi: 3.1.0
+info: {title: OA LLM Gateway API, version: 1.0.0}
+servers: [{url: "http://api.example.test/llm"}]
+security: [{oidc: []}]
+paths:
+  /v1/applications:
+    get: {operationId: listApplications, responses: {"200": {description: Approved application catalog}}}
+  /v1/conversations:
+    post: {operationId: createConversation, responses: {"201": {description: Conversation created}}}
+  /v1/responses:
+    post: {operationId: generateResponse, responses: {"200": {description: Normalized response}, "503": {description: Model unavailable}}}
+  /v1/responses/stream:
+    post: {operationId: streamResponse, responses: {"200": {description: Server-sent event stream}}}
+  /v1/runs/{run_id}/cancel:
+    post:
+      operationId: cancelRun
+      parameters: [{name: run_id, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses: {"200": {description: Cancellation status}}
+  /v1/runs/{run_id}/evidence:
+    get:
+      operationId: exportEvidence
+      parameters: [{name: run_id, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses: {"200": {description: Redacted normalized run evidence}}
+components:
+  securitySchemes:
+    oidc: {type: openIdConnect, openIdConnectUrl: "http://auth.example.test/realms/oa/.well-known/openid-configuration"}

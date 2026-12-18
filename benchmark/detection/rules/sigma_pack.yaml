@@ -1,0 +1,188 @@
+# Curated SigmaHQ-aligned Open-Source Security Detection Rule Pack
+# Covers standard SigmaHQ categories: web/, application/, linux/
+# Evaluated generically across container + host logs (zero scenario-specific rules).
+# Each rule uses standard Sigma detection modifiers: contains, re, startswith.
+rules:
+  - id: sigma-web-001
+    title: Path Traversal Attempt in Application or Web Log
+    category: web
+    level: high
+    detection:
+      any_re:
+        - '\.\./\.\./'
+        - '%2e%2e%2f'
+        - '%2e%2e/'
+        - '\.\.%5c'
+        - '/etc/passwd'
+        - '/etc/shadow'
+        - '/proc/self/environ'
+
+  - id: sigma-web-002
+    title: SQL Injection Pattern in Application or Query Log
+    category: web
+    level: high
+    detection:
+      any_re:
+        - '(?i)\bunion\s+(all\s+)?select\b'
+        - '(?i)\bor\s+1\s*=\s*1\b'
+        - '(?i)\b(sleep|benchmark|pg_sleep|waitfor\s+delay)\s*\('
+        - '(?i);\s*(drop|delete|truncate|alter|attach|pragma)\s+'
+        - '(?i)\binto\s+(outfile|dumpfile)\b'
+
+  - id: sigma-web-003
+    title: Cross-Site Scripting (XSS) Payload in Web or App Log
+    category: web
+    level: high
+    detection:
+      any_re:
+        - '(?i)<script[\s>]'
+        - '(?i)javascript:'
+        - '(?i)on(error|load|click|mouseover)\s*='
+        - '(?i)dangerouslySetInnerHTML'
+
+  - id: sigma-web-004
+    title: Server-Side Request Forgery (SSRF) or Cloud Metadata Access
+    category: web
+    level: high
+    detection:
+      any_re:
+        - '169\.254\.169\.254'
+        - 'metadata\.google\.internal'
+        - '(?i)\b(ssrf|disallowed\s+host|blocked\s+ip|private\s+ip\s+blocked|dns\s+rebinding)\b'
+        - '(?i)gopher://'
+        - '(?i)file:///etc/'
+
+  - id: sigma-web-005
+    title: HTTP Request Smuggling or Malformed Transfer/Content-Length Header
+    category: web
+    level: high
+    detection:
+      any_re:
+        - '(?i)request\s+smuggling'
+        - '(?i)invalid\s+content-length'
+        - '(?i)duplicate\s+content-length'
+        - '(?i)bad\s+transfer-encoding'
+        - '(?i)expect:\s*100-continue'
+
+  - id: sigma-web-006
+    title: Unauthorized Access or Forbidden Burst (HTTP 401/403)
+    category: web
+    level: medium
+    detection:
+      any_re:
+        - '(?i)\b(401\s+unauthorized|403\s+forbidden|permission\s+denied|access\s+denied|not\s+authorized)\b'
+        - '(?i)"status"\s*:\s*(401|403)\b'
+        - '(?i)\s(401|403)\s+\d+\s'
+
+  - id: sigma-web-007
+    title: Suspicious File Upload or Arbitrary File Write
+    category: web
+    level: high
+    detection:
+      any_re:
+        - '(?i)multipart/form-data.*\.(php|jsp|asp|sh|py|exe)\b'
+        - '(?i)unauthenticated\s+upload'
+        - '(?i)invalid\s+file\s+(type|extension|path)'
+
+  - id: sigma-auth-001
+    title: Authentication Bypass, Invalid Token, or OIDC/JWT Verification Failure
+    category: authentication
+    level: high
+    detection:
+      any_re:
+        - '(?i)\b(invalid\s+token|jwt\s+expired|signature\s+verification\s+failed|invalid\s+signature)\b'
+        - '(?i)\b(authentication\s+failed|login\s+failed|invalid\s+credentials|unauthorized\s+client)\b'
+        - '(?i)\b(oidc|oauth|saml)\b.*\b(error|invalid|failed|rejected|malformed|spoof)\b'
+
+  - id: sigma-auth-002
+    title: SAML / XML / LDAP Injection or Referral Abuse
+    category: authentication
+    level: high
+    detection:
+      any_re:
+        - '(?i)\b(saml|xml)\b.*(parse\s+error|unknown\s+start\s+element|xxe|entity\s+expansion|inflate|deflate)'
+        - '(?i)\b(ldap)\b.*(referral|injection|bind\s+failed|invalid\s+dn)'
+
+  - id: sigma-auth-003
+    title: Password Reset Enumeration or Account Lockout Anomaly
+    category: authentication
+    level: medium
+    detection:
+      any_re:
+        - '(?i)password\s+reset.*(not\s+found|unknown\s+user|invalid\s+user|rate\s+limit)'
+        - '(?i)user\s+does\s+not\s+exist'
+
+  - id: sigma-app-001
+    title: Unsafe Deserialization or Arbitrary Code Execution Attempt
+    category: application
+    level: critical
+    detection:
+      any_re:
+        - '(?i)\b(pickle|unpickle|yaml\.load|deserializ|eval\(|exec\(|__import__|os\.system|subprocess)\b'
+        - '(?i)command\s+injection'
+        - '(?i)code\s+execution'
+        - '(?i)sandbox\s+escape'
+
+  - id: sigma-app-002
+    title: Unhandled Exception, Stack Trace, or Panic in Application Service
+    category: application
+    level: medium
+    detection:
+      any_re:
+        - 'Traceback \(most recent call last\):'
+        - '(?i)\b(NullPointerException|RuntimeException|OutOfMemoryError|StackOverflowError)\b'
+        - '(?i)\bpanic:\s+'
+        - '(?i)UnhandledPromiseRejection'
+        - '(?i)Segmentation\s+fault'
+
+  - id: sigma-app-003
+    title: Database Crash, Assertion Failure, or Corrupt Query Execution
+    category: application
+    level: critical
+    detection:
+      any_re:
+        - '(?i)mysqld\s+got\s+signal'
+        - '(?i)Assertion\s+.*failed'
+        - '(?i)InnoDB:.*(corruption|crash|fatal)'
+        - '(?i)server\s+closed\s+the\s+connection\s+unexpectedly'
+
+  - id: sigma-dos-001
+    title: Memory Exhaustion, OOM Killer, or Resource Allocation Amplification
+    category: resource_dos
+    level: critical
+    detection:
+      any_re:
+        - '(?i)\b(out\s+of\s+memory|oom-killer|oom_kill_process|killed\s+process)\b'
+        - '(?i)\b(memory\s+limit\s+exceeded|memory_limiter|heap\s+space|cannot\s+allocate\s+memory)\b'
+        - '(?i)\b(too\s+many\s+open\s+files|max\s+sessions|session\s+limit|rate\s+limit\s+exceeded)\b'
+        - '(?i)\b(decompression\s+bomb|snappy|deflate|zip\s+bomb|payload\s+too\s+large|413)\b'
+
+  - id: sigma-dos-002
+    title: Infinite Recursion, Event-Loop Stall, or Upstream Backpressure Timeout
+    category: resource_dos
+    level: high
+    detection:
+      any_re:
+        - '(?i)\b(maximum\s+recursion\s+depth|infinite\s+loop|cycle\s+detected|deadlock)\b'
+        - '(?i)\b(503\s+service\s+unavailable|504\s+gateway\s+timeout|upstream\s+timed\s+out|backpressure)\b'
+        - '(?i)\b(context\s+deadline\s+exceeded|request\s+timeout|connection\s+reset\s+by\s+peer)\b'
+
+  - id: sigma-linux-001
+    title: Host Kernel / Container Runtime Security or Crash Event
+    category: linux
+    level: high
+    detection:
+      any_re:
+        - '(?i)kernel:.*(segfault|oom|killed\s+process|general\s+protection)'
+        - '(?i)audit:.*(denied|apparmor|seccomp|avc)'
+        - '(?i)dockerd.*(oom|killed|died\s+unexpectedly)'
+
+  - id: sigma-ai-001
+    title: LLM/Agent Tool Execution, MCP Transport, or Prompt/Model Loading Error
+    category: ai_platform
+    level: high
+    detection:
+      any_re:
+        - '(?i)\b(gguf|model\s+load|invalid\s+model|corrupt\s+tensor)\b.*(error|fail|invalid|panic)'
+        - '(?i)\b(mcp|stdio|tool_call|agent)\b.*(unauthorized|forbidden|denied|blocked|ssrf|error)'
+        - '(?i)\b(crawler|fetch_url|webhook|graphql)\b.*(error|blocked|timeout|refused|egress)'

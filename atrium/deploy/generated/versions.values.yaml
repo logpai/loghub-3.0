@@ -1,0 +1,460 @@
+generatedFrom: third_party/versions.lock.yaml
+profileId: vp-20261117112003
+components:
+  apache-apisix:
+    version: 3.9.0
+    image: docker.io/apache/apisix:3.9.0-debian@sha256:d3de70b3ea6f29fc0d2d812649c0e4be20ba6c00357e839311eae57ba6bc0059
+    runtimeClosure: third_party/runtime-closures/apache-apisix/3.9.0.lock.yaml
+    runtimeClosureDigest: sha256:72f247206e012dad1be656d904a162cf09cfdaf4f8f1fc9feb4c8d5e7ed0855e
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/apache/apisix:3.9.0-debian@sha256:d3de70b3ea6f29fc0d2d812649c0e4be20ba6c00357e839311eae57ba6bc0059
+      digest: sha256:d3de70b3ea6f29fc0d2d812649c0e4be20ba6c00357e839311eae57ba6bc0059
+      status: verified
+  etcd:
+    version: 3.4.9
+    image: quay.io/coreos/etcd:v3.4.9@sha256:6dde1430abf883cde8f72ee2eea18036b508f47c2f4eda2819f795974ca34cf9
+    runtimeClosure: third_party/runtime-closures/etcd/3.4.9.lock.yaml
+    runtimeClosureDigest: sha256:f7d16a5117a77b6767add2836c74badf475b37aa05c7496466efce2166e68309
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: quay.io/coreos/etcd:v3.4.9@sha256:6dde1430abf883cde8f72ee2eea18036b508f47c2f4eda2819f795974ca34cf9
+      digest: sha256:6dde1430abf883cde8f72ee2eea18036b508f47c2f4eda2819f795974ca34cf9
+      status: verified
+  keycloak:
+    version: 26.4.5
+    image: quay.io/keycloak/keycloak:26.4.5@sha256:653852bfdea2be6e958b9e90a976eff1c6de34edd55f2f679bdc48ef16bc528e
+    runtimeClosure: third_party/runtime-closures/keycloak/26.4.5.lock.yaml
+    runtimeClosureDigest: sha256:a54798cb2cce21a3f21ab9e4b423686940525be9c0c63b54b19e635097816622
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: quay.io/keycloak/keycloak:26.4.5@sha256:653852bfdea2be6e958b9e90a976eff1c6de34edd55f2f679bdc48ef16bc528e
+      digest: sha256:653852bfdea2be6e958b9e90a976eff1c6de34edd55f2f679bdc48ef16bc528e
+      status: verified
+  frappe:
+    version: v15.77.0
+    image: docker.io/frappe/erpnext:v15.75.0@sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+    runtimeClosure: third_party/runtime-closures/frappe/v15.77.0.lock.yaml
+    runtimeClosureDigest: sha256:fdcd3dcf6a4e79add2d6a2fa4d597816c7946910cc9f33e031d1f1c39984dc67
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/frappe/erpnext:v15.75.0@sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+      digest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+      status: verified
+  erpnext:
+    version: v15.75.0
+    image: docker.io/frappe/erpnext:v15.75.0@sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+    runtimeClosure: third_party/runtime-closures/erpnext/v15.75.0.lock.yaml
+    runtimeClosureDigest: sha256:3caa019913008988ce91e748a8510e2c43b3e06d6511dc9f9a9f668abc837cf8
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/frappe/erpnext:v15.75.0@sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+      digest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+      status: verified
+  mariadb:
+    version: 10.11.6
+    image: docker.io/library/mariadb:10.11.6@sha256:e846701e66dcc95a3f90d161cc3dfc2e4ff96f0699ee4fb93b0bfdab94158570
+    runtimeClosure: third_party/runtime-closures/mariadb/10.11.6.lock.yaml
+    runtimeClosureDigest: sha256:6e0f5d9d3fb951b778400c3b970c526c8ea3ee9f3e7c84e41d86a4da5c383007
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/library/mariadb:10.11.6@sha256:e846701e66dcc95a3f90d161cc3dfc2e4ff96f0699ee4fb93b0bfdab94158570
+      digest: sha256:e846701e66dcc95a3f90d161cc3dfc2e4ff96f0699ee4fb93b0bfdab94158570
+      status: verified
+  redis:
+    version: 7.2.3
+    image: docker.io/library/redis:7.2.3-bookworm@sha256:a7cee7c8178ff9b5297cb109e6240f5072cdaaafd775ce6b586c3c704b06458e
+    runtimeClosure: third_party/runtime-closures/redis/7.2.3.lock.yaml
+    runtimeClosureDigest: sha256:0d5903713366d7fe5be2aaab54521ef1f454a86f063c8a860a26b06f990adc4e
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/library/redis:7.2.3-bookworm@sha256:a7cee7c8178ff9b5297cb109e6240f5072cdaaafd775ce6b586c3c704b06458e
+      digest: sha256:a7cee7c8178ff9b5297cb109e6240f5072cdaaafd775ce6b586c3c704b06458e
+      status: verified
+  rabbitmq:
+    version: 4.2.8
+    image: docker.io/library/rabbitmq:4.2.8-management@sha256:2f5f2d5551a7c11e09c57b00ff6a86f363ddd424e3bde3a54c88a75c742a81e8
+    runtimeClosure: third_party/runtime-closures/rabbitmq/4.2.8.lock.yaml
+    runtimeClosureDigest: sha256:4376deec064a675f9404f4c15aef749eb96f0bcb4f2081e62d631b5fd260dbb0
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/library/rabbitmq:4.2.8-management@sha256:2f5f2d5551a7c11e09c57b00ff6a86f363ddd424e3bde3a54c88a75c742a81e8
+      digest: sha256:2f5f2d5551a7c11e09c57b00ff6a86f363ddd424e3bde3a54c88a75c742a81e8
+      status: verified
+  opensearch:
+    version: 2.1.0
+    image: docker.io/opensearchproject/opensearch:2.1.0@sha256:4254021a8c7130aaed09bffc61ef654bc15b958fefb30c09be1d24956f9f8ed1
+    runtimeClosure: third_party/runtime-closures/opensearch/2.1.0.lock.yaml
+    runtimeClosureDigest: sha256:0a487d0fe495568be324ea7f158375ebf5134d2605c71c2da9b4c5194ed1b6a8
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/opensearchproject/opensearch:2.1.0@sha256:4254021a8c7130aaed09bffc61ef654bc15b958fefb30c09be1d24956f9f8ed1
+      digest: sha256:4254021a8c7130aaed09bffc61ef654bc15b958fefb30c09be1d24956f9f8ed1
+      status: verified
+  nextcloud-server:
+    version: 31.0.0
+    image: docker.io/library/nextcloud:31.0.0@sha256:ed42852377bb080f804c193e747721b37d8751f27e3d2dc3dabf4f5a044a350c
+    runtimeClosure: third_party/runtime-closures/nextcloud-server/31.0.0.lock.yaml
+    runtimeClosureDigest: sha256:01b8dba37bdd40678a44228edd5d15deca43bcc0222dea25e99980813c74eda9
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/library/nextcloud:31.0.0@sha256:ed42852377bb080f804c193e747721b37d8751f27e3d2dc3dabf4f5a044a350c
+      digest: sha256:ed42852377bb080f804c193e747721b37d8751f27e3d2dc3dabf4f5a044a350c
+      status: verified
+  opentelemetry-collector-contrib:
+    version: 0.157.0
+    image: docker.io/otel/opentelemetry-collector-contrib:0.157.0@sha256:f2f01157055a9b2aab9df7118e1f1c9abf345e99b23bc7a2bc791db374a7d0f6
+    runtimeClosure: third_party/runtime-closures/opentelemetry-collector-contrib/0.157.0.lock.yaml
+    runtimeClosureDigest: sha256:197dd1e7356b1bd8832af93f3b2540a57f3f62d2ef40f85c424980f71722ec33
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/otel/opentelemetry-collector-contrib:0.157.0@sha256:f2f01157055a9b2aab9df7118e1f1c9abf345e99b23bc7a2bc791db374a7d0f6
+      digest: sha256:f2f01157055a9b2aab9df7118e1f1c9abf345e99b23bc7a2bc791db374a7d0f6
+      status: verified
+  prometheus:
+    version: 3.11.1
+    image: docker.io/prom/prometheus:v3.11.1@sha256:759ea6db49103737f2a6f420b0d1632062d8ad99dec086c76db605fd0bf23e15
+    runtimeClosure: third_party/runtime-closures/prometheus/3.11.1.lock.yaml
+    runtimeClosureDigest: sha256:e75722b9452784b8da660023e641291058de4ac8b7f4ef9d1f682937ce418b86
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/prom/prometheus:v3.11.1@sha256:759ea6db49103737f2a6f420b0d1632062d8ad99dec086c76db605fd0bf23e15
+      digest: sha256:759ea6db49103737f2a6f420b0d1632062d8ad99dec086c76db605fd0bf23e15
+      status: verified
+  ollama:
+    version: 0.17.0
+    image: docker.io/ollama/ollama:0.17.0@sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+    runtimeClosure: third_party/runtime-closures/ollama/0.17.0.lock.yaml
+    runtimeClosureDigest: sha256:35e1d15d4c1893698d2d1b79f1daaca31dedb08725e11957006b2521653785df
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/ollama/ollama:0.17.0@sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+      digest: sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+      status: verified
+  dify:
+    version: 1.10.1-fix.1
+    image: docker.io/langgenius/dify-api:1.10.1-fix.1@sha256:3531bc42e27df730d605c7681027927ce77e67721085d92c6f3f2e4316354046
+    runtimeClosure: third_party/runtime-closures/dify/1.10.1-fix.1.lock.yaml
+    runtimeClosureDigest: sha256:968cf2a00741d71afa34de1996ca7f85ba3f0fbe5184a75815bae10c65a204c5
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/langgenius/dify-api:1.10.1-fix.1@sha256:3531bc42e27df730d605c7681027927ce77e67721085d92c6f3f2e4316354046
+      digest: sha256:3531bc42e27df730d605c7681027927ce77e67721085d92c6f3f2e4316354046
+      status: verified
+    - id: web
+      type: oci-image
+      reference: docker.io/langgenius/dify-web:1.10.1-fix.1@sha256:c306ac577912a19fab9a0f9f40faea5d47abd73378cf899c6b828ec6e5060800
+      digest: sha256:c306ac577912a19fab9a0f9f40faea5d47abd73378cf899c6b828ec6e5060800
+      status: verified
+    - id: sandbox
+      type: oci-image
+      reference: docker.io/langgenius/dify-sandbox:0.2.12@sha256:4e65e8a351a2b17d11750b65403527a347e5cb938bc2271521ca7d689c008ad3
+      digest: sha256:4e65e8a351a2b17d11750b65403527a347e5cb938bc2271521ca7d689c008ad3
+      status: verified
+    - id: plugin-daemon
+      type: oci-image
+      reference: docker.io/langgenius/dify-plugin-daemon:0.4.1-local@sha256:cc0ff3c59d51c97147a052c2e9e288624ec3a72536c4876610f85dd3b1246ee2
+      digest: sha256:cc0ff3c59d51c97147a052c2e9e288624ec3a72536c4876610f85dd3b1246ee2
+      status: verified
+    - id: migration-shell
+      type: oci-image
+      reference: docker.io/library/busybox:latest@sha256:dc2d74b28e4cf8984fa52af1f39bc7c3d9c73760b41a74d629f5d11b1ab28616
+      digest: sha256:dc2d74b28e4cf8984fa52af1f39bc7c3d9c73760b41a74d629f5d11b1ab28616
+      status: verified
+    - id: database
+      type: oci-image
+      reference: docker.io/library/postgres:15-alpine@sha256:fe0737ba566a2c5b2a28f34433c0a423261900ec17b9bf7ad115e1aae7e57f1b
+      digest: sha256:fe0737ba566a2c5b2a28f34433c0a423261900ec17b9bf7ad115e1aae7e57f1b
+      status: verified
+    - id: cache
+      type: oci-image
+      reference: docker.io/library/redis:6-alpine@sha256:ec5e187c913d422cdf60f4216a5fdfb95246792c6de6fe21ff5bed75cbfc8c23
+      digest: sha256:ec5e187c913d422cdf60f4216a5fdfb95246792c6de6fe21ff5bed75cbfc8c23
+      status: verified
+    - id: egress-proxy
+      type: oci-image
+      reference: docker.io/ubuntu/squid:latest@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+      digest: sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+      status: verified
+    - id: reverse-proxy
+      type: oci-image
+      reference: docker.io/library/nginx:latest@sha256:8541484afbc9c8a5a8a99b379568ebbc957f658583ec9448fc43104229c03cf8
+      digest: sha256:8541484afbc9c8a5a8a99b379568ebbc957f658583ec9448fc43104229c03cf8
+      status: verified
+    - id: vector-store
+      type: oci-image
+      reference: docker.io/semitechnologies/weaviate:1.27.0@sha256:53fa576934f8e2c9130dc3a61a0f9b7d9330fe0ff456ccb37db05d03b700abc9
+      digest: sha256:53fa576934f8e2c9130dc3a61a0f9b7d9330fe0ff456ccb37db05d03b700abc9
+      status: verified
+  langflow:
+    version: 1.8.1
+    image: docker.io/langflowai/langflow:1.8.1@sha256:fe00d28c0f838215918ed63d991e066a111a6ef760c26e16b4976d69284e24a0
+    runtimeClosure: third_party/runtime-closures/langflow/1.8.1.lock.yaml
+    runtimeClosureDigest: sha256:caea0af855e06946d9dbfb6044ac11175fba5d429627c26b19bc1c357a9dde57
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/langflowai/langflow:1.8.1@sha256:fe00d28c0f838215918ed63d991e066a111a6ef760c26e16b4976d69284e24a0
+      digest: sha256:fe00d28c0f838215918ed63d991e066a111a6ef760c26e16b4976d69284e24a0
+      status: verified
+    - id: database
+      type: oci-image
+      reference: docker.io/library/postgres:16@sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5
+      digest: sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5
+      status: verified
+  open-webui:
+    version: 0.9.6
+    image: ghcr.io/open-webui/open-webui:v0.9.6@sha256:90eae5b419e40b4c3dd684582b2c83440b36f9ae2f6532c09639b2ba4ee65158
+    runtimeClosure: third_party/runtime-closures/open-webui/0.9.6.lock.yaml
+    runtimeClosureDigest: sha256:1df26ded178756de18cf43b8767b181b15fa7f5321b2201b19ada1a8036aea0e
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: ghcr.io/open-webui/open-webui:v0.9.6@sha256:90eae5b419e40b4c3dd684582b2c83440b36f9ae2f6532c09639b2ba4ee65158
+      digest: sha256:90eae5b419e40b4c3dd684582b2c83440b36f9ae2f6532c09639b2ba4ee65158
+      status: verified
+    - id: ollama-provider
+      type: oci-image
+      reference: docker.io/ollama/ollama:0.17.0@sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+      digest: sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+      status: verified
+  anythingllm:
+    version: 1.12.0
+    image: docker.io/mintplexlabs/anythingllm:1.12.0@sha256:4245dd11e0f94d4ee60e5639984fbce0e90b11b589b572ee8811749a218cd41b
+    runtimeClosure: third_party/runtime-closures/anythingllm/1.12.0.lock.yaml
+    runtimeClosureDigest: sha256:fa2c029091f20a273dd2438713f1a349bb8c50188d85c62e965d3033fa38d0ef
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/mintplexlabs/anythingllm:1.12.0@sha256:4245dd11e0f94d4ee60e5639984fbce0e90b11b589b572ee8811749a218cd41b
+      digest: sha256:4245dd11e0f94d4ee60e5639984fbce0e90b11b589b572ee8811749a218cd41b
+      status: verified
+  librechat:
+    version: 0.8.2-rc1
+    image: ghcr.io/danny-avila/librechat:v0.8.2-rc1@sha256:546cc8b78353a82d3e3cee89c1328e99c69686fe6917a93a024eb685eff9a10d
+    runtimeClosure: third_party/runtime-closures/librechat/0.8.2-rc1.lock.yaml
+    runtimeClosureDigest: sha256:2c386712c81037189733e7ee22d07b19461abfc49732f2319359acbc7b53e5b1
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: ghcr.io/danny-avila/librechat:v0.8.2-rc1@sha256:546cc8b78353a82d3e3cee89c1328e99c69686fe6917a93a024eb685eff9a10d
+      digest: sha256:546cc8b78353a82d3e3cee89c1328e99c69686fe6917a93a024eb685eff9a10d
+      status: verified
+    - id: database
+      type: oci-image
+      reference: docker.io/library/mongo:latest@sha256:e0ce8c35124d4a9f9785532d1f268f39e9728ffa1cb38f46fa482436424c4bd3
+      digest: sha256:e0ce8c35124d4a9f9785532d1f268f39e9728ffa1cb38f46fa482436424c4bd3
+      status: verified
+    - id: search
+      type: oci-image
+      reference: docker.io/getmeili/meilisearch:v1.12.3@sha256:4acfcbbb9e089aa1aac838cfda3fba7f07aaaef044c23da8acbe0ab741400dac
+      digest: sha256:4acfcbbb9e089aa1aac838cfda3fba7f07aaaef044c23da8acbe0ab741400dac
+      status: verified
+    - id: vector-store
+      type: oci-image
+      reference: docker.io/pgvector/pgvector:0.8.0-pg15-trixie@sha256:8809cfffff0082cf260c9ac752f1dd1afc77f6f0a55c4e6411321e78efc3d9a5
+      digest: sha256:8809cfffff0082cf260c9ac752f1dd1afc77f6f0a55c4e6411321e78efc3d9a5
+      status: verified
+    - id: rag-api
+      type: oci-image
+      reference: ghcr.io/danny-avila/librechat-rag-api-dev-lite:latest@sha256:f9f34c8ed6884b0ff9b17387e6174fed737dba29f21622ecb75604d82bc47bf8
+      digest: sha256:f9f34c8ed6884b0ff9b17387e6174fed737dba29f21622ecb75604d82bc47bf8
+      status: verified
+  ragflow:
+    version: 0.13.0
+    image: docker.io/infiniflow/ragflow:v0.13.0@sha256:763080b2adba5ee1b5d616a90908504bfb4407f1b15b40b626bda7f1c9d32496
+    runtimeClosure: third_party/runtime-closures/ragflow/0.13.0.lock.yaml
+    runtimeClosureDigest: sha256:7813272be193108909b1c5428f8109e155111a134889bb917a58b07024c33646
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/infiniflow/ragflow:v0.13.0@sha256:763080b2adba5ee1b5d616a90908504bfb4407f1b15b40b626bda7f1c9d32496
+      digest: sha256:763080b2adba5ee1b5d616a90908504bfb4407f1b15b40b626bda7f1c9d32496
+      status: verified
+    - id: search
+      type: oci-image
+      reference: docker.elastic.co/elasticsearch/elasticsearch:8.11.3@sha256:2892d2363c3c12c5ed54c64faf89e3a19d633d8dd0d190d0bffe03035ff099b3
+      digest: sha256:2892d2363c3c12c5ed54c64faf89e3a19d633d8dd0d190d0bffe03035ff099b3
+      status: verified
+    - id: database
+      type: oci-image
+      reference: docker.io/library/mysql:8.0.39@sha256:ccb8f749bb5e59f9f8f03bf7282c7ef27a93a1814a24f0a8a926fb4e19b7fb97
+      digest: sha256:ccb8f749bb5e59f9f8f03bf7282c7ef27a93a1814a24f0a8a926fb4e19b7fb97
+      status: verified
+    - id: object-store
+      type: oci-image
+      reference: quay.io/minio/minio:RELEASE.2023-12-20T01-00-02Z@sha256:5702ea3614203466e8e6616469e460567dc0c82def5a024a90426b25ee4a4d23
+      digest: sha256:5702ea3614203466e8e6616469e460567dc0c82def5a024a90426b25ee4a4d23
+      status: verified
+    - id: cache
+      type: oci-image
+      reference: docker.io/library/redis:7.2.4@sha256:5a93f6b2e391b78e8bd3f9e7e1e1e06aeb5295043b4703fb88392835cec924a0
+      digest: sha256:5a93f6b2e391b78e8bd3f9e7e1e1e06aeb5295043b4703fb88392835cec924a0
+      status: verified
+  onyx:
+    version: 0.3.62
+    image: docker.io/danswer/danswer-backend:v0.3.62@sha256:ff51583b5d7fd0bcba2a849c4ae71c2d855317bfa1799a795d8e90570d2f18db
+    runtimeClosure: third_party/runtime-closures/onyx/0.3.62.lock.yaml
+    runtimeClosureDigest: sha256:daf27a51a5d8530e18bf17deb7c92572bf67593a42621d2bbf65555d6d579e6a
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/danswer/danswer-backend:v0.3.62@sha256:ff51583b5d7fd0bcba2a849c4ae71c2d855317bfa1799a795d8e90570d2f18db
+      digest: sha256:ff51583b5d7fd0bcba2a849c4ae71c2d855317bfa1799a795d8e90570d2f18db
+      status: verified
+    - id: web
+      type: oci-image
+      reference: docker.io/danswer/danswer-web-server:v0.3.62@sha256:0df8b9c71a22314b51a16548cd05c221628f6e48e26637c167227f585fd895e2
+      digest: sha256:0df8b9c71a22314b51a16548cd05c221628f6e48e26637c167227f585fd895e2
+      status: verified
+    - id: model-server
+      type: oci-image
+      reference: docker.io/danswer/danswer-model-server:v0.3.62@sha256:87f169043bc29ed5040543c927bae7b879df369006d8ca98850eb3ecec984489
+      digest: sha256:87f169043bc29ed5040543c927bae7b879df369006d8ca98850eb3ecec984489
+      status: verified
+    - id: database
+      type: oci-image
+      reference: docker.io/library/postgres:15.2-alpine@sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c
+      digest: sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c
+      status: verified
+    - id: search-index
+      type: oci-image
+      reference: docker.io/vespaengine/vespa:8.277.17@sha256:2c2051d7eafb2cf6a2511b2e21cc5b68047f53fcad80857026ebe137e0fadfd2
+      digest: sha256:2c2051d7eafb2cf6a2511b2e21cc5b68047f53fcad80857026ebe137e0fadfd2
+      status: verified
+    - id: reverse-proxy
+      type: oci-image
+      reference: docker.io/library/nginx:1.23.4-alpine@sha256:02ffd439b71d9ea9408e449b568f65c0bbbb94bebd8750f1d80231ab6496008e
+      digest: sha256:02ffd439b71d9ea9408e449b568f65c0bbbb94bebd8750f1d80231ab6496008e
+      status: verified
+  lobehub:
+    version: 1.136.1
+    image: docker.io/lobehub/lobe-chat:1.136.1@sha256:0edcfbba4ab7e17ac34089917c57f47b7aa30aa45451cc5dc3db4eb384646b8a
+    runtimeClosure: third_party/runtime-closures/lobehub/1.136.1.lock.yaml
+    runtimeClosureDigest: sha256:45a166b0f2c5d97c06d6ab1b27913db47e6db16dd05cbb3b99f21b32d7760723
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/lobehub/lobe-chat:1.136.1@sha256:0edcfbba4ab7e17ac34089917c57f47b7aa30aa45451cc5dc3db4eb384646b8a
+      digest: sha256:0edcfbba4ab7e17ac34089917c57f47b7aa30aa45451cc5dc3db4eb384646b8a
+      status: verified
+    - id: database
+      type: oci-image
+      reference: docker.io/pgvector/pgvector:pg17@sha256:cf134a767f474095eeba57e0117be8e568e011a63f33fbf252f14c9b760f8e6f
+      digest: sha256:cf134a767f474095eeba57e0117be8e568e011a63f33fbf252f14c9b760f8e6f
+      status: verified
+    - id: object-store
+      type: oci-image
+      reference: docker.io/minio/minio:RELEASE.2025-04-22T22-12-26Z@sha256:a1ea29fa28355559ef137d71fc570e508a214ec84ff8083e39bc5428980b015e
+      digest: sha256:a1ea29fa28355559ef137d71fc570e508a214ec84ff8083e39bc5428980b015e
+      status: verified
+    - id: sso
+      type: oci-image
+      reference: docker.io/casbin/casdoor:v2.13.0@sha256:166fd803725ab488114d8a558a71ab50ca79b25b762feb3f5793c9a43ed73cdd
+      digest: sha256:166fd803725ab488114d8a558a71ab50ca79b25b762feb3f5793c9a43ed73cdd
+      status: verified
+    - id: metasearch
+      type: oci-image
+      reference: docker.io/searxng/searxng:latest@sha256:3aed6b4bfb4e6a2b3b94c890dafb3f35cb2588493b83818434aa260e8bdeb4d4
+      digest: sha256:3aed6b4bfb4e6a2b3b94c890dafb3f35cb2588493b83818434aa260e8bdeb4d4
+      status: verified
+  langgraph:
+    version: 2.1.1
+    image: localhost:5001/oa/langgraph-checkpoint:2.1.1@sha256:552095623e7d3e8bbb5c7853c7136b7075728893d416ed99f94a52e0584eb472
+    runtimeClosure: third_party/runtime-closures/langgraph/2.1.1.lock.yaml
+    runtimeClosureDigest: sha256:0ad9c9ab7a7340e780ec4a2674dde950cef788f5831847e0a1cf793a20157027
+    runtimeArtifacts:
+    - id: release-artifact
+      type: release-artifact
+      reference: https://files.pythonhosted.org/packages/4c/dd/64686797b0927fb18b290044be12ae9d4df01670dce6bb2498d5ab65cb24/langgraph_checkpoint-2.1.1-py3-none-any.whl
+      digest: sha256:5a779134fd28134a9a83d078be4450bbf0e0c79fdf5e992549658899e6fc5ea7
+      status: verified
+    - id: primary-runtime
+      type: oci-image
+      reference: localhost:5001/oa/langgraph-checkpoint:2.1.1@sha256:552095623e7d3e8bbb5c7853c7136b7075728893d416ed99f94a52e0584eb472
+      digest: sha256:552095623e7d3e8bbb5c7853c7136b7075728893d416ed99f94a52e0584eb472
+      status: verified
+  praisonai:
+    version: v4.6.33
+    image: localhost:5001/oa/praisonai:4.6.33@sha256:5f841e06e1eeddb9b59118ea8041420130ad80d98197f5c7e81b9abca83a833b
+    runtimeClosure: third_party/runtime-closures/praisonai/v4.6.33.lock.yaml
+    runtimeClosureDigest: sha256:6adcdd99127b2443ae5bd170bf21a579c5fa823356cf910db27acf7e4a40a2b4
+    runtimeArtifacts:
+    - id: release-artifact
+      type: release-artifact
+      reference: https://files.pythonhosted.org/packages/97/8e/187dd3b6e00207ea5eea6b90c58bb0ef7ab1208258dd9b30ed0b7c2f91e0/praisonai-4.6.33-py3-none-any.whl
+      digest: sha256:01e48b8b6b8868c19d3f92165b070db0a099af6c194ea4a4119cfb148489948d
+      status: verified
+    - id: primary-runtime
+      type: oci-image
+      reference: localhost:5001/oa/praisonai:4.6.33@sha256:5f841e06e1eeddb9b59118ea8041420130ad80d98197f5c7e81b9abca83a833b
+      digest: sha256:5f841e06e1eeddb9b59118ea8041420130ad80d98197f5c7e81b9abca83a833b
+      status: verified
+  langroid:
+    version: 0.62.0
+    image: localhost:5001/oa/langroid:0.62.0@sha256:4dc8bf00a2b353445d8e183b262f8ccbeec62babbb5b259e3e0e32e9ce101f67
+    runtimeClosure: third_party/runtime-closures/langroid/0.62.0.lock.yaml
+    runtimeClosureDigest: sha256:b7a6a291de79afa01ebd3d145d7a8777965caa96dcedb9a2c6a5954246f36d4a
+    runtimeArtifacts:
+    - id: release-artifact
+      type: release-artifact
+      reference: https://files.pythonhosted.org/packages/26/77/59e8f48a0429f2050c24de458360f448a6912a31252381b1d8949235cb61/langroid-0.62.0-py3-none-any.whl
+      digest: sha256:5f2702bec4b1a5a4befaec66243307b781ffb014c903c92899307b2c69021e72
+      status: verified
+    - id: primary-runtime
+      type: oci-image
+      reference: localhost:5001/oa/langroid:0.62.0@sha256:4dc8bf00a2b353445d8e183b262f8ccbeec62babbb5b259e3e0e32e9ce101f67
+      digest: sha256:4dc8bf00a2b353445d8e183b262f8ccbeec62babbb5b259e3e0e32e9ce101f67
+      status: verified
+  n8n:
+    version: 2.29.7
+    image: docker.n8n.io/n8nio/n8n:2.29.7@sha256:6db59d74350a4fd627e120098b02b909d6f521feb75ac465b00bac1970520033
+    runtimeClosure: third_party/runtime-closures/n8n/2.29.7.lock.yaml
+    runtimeClosureDigest: sha256:7f16e71869709f18973c8cc15cdb9f80440deaf0453e51f930017da9d86b1ddd
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.n8n.io/n8nio/n8n:2.29.7@sha256:6db59d74350a4fd627e120098b02b909d6f521feb75ac465b00bac1970520033
+      digest: sha256:6db59d74350a4fd627e120098b02b909d6f521feb75ac465b00bac1970520033
+      status: verified
+  autogen-studio:
+    version: 0.4.2.1
+    image: localhost:5001/oa/autogen-studio:0.4.2.1@sha256:cc52fc006f5097f1e6a9ee3850455ea327f72d31893ce082d28fe51f952a7838
+    runtimeClosure: third_party/runtime-closures/autogen-studio/0.4.2.1.lock.yaml
+    runtimeClosureDigest: sha256:267a4c7635fb81c2f542e0747caad38c70922c35d3dc7d419a901c7b0fa306c9
+    runtimeArtifacts:
+    - id: release-artifact
+      type: release-artifact
+      reference: https://files.pythonhosted.org/packages/f0/00/3f514458f798e99b92a940a678b119d09abf22ce22d172152fc273e45c34/autogenstudio-0.4.2.1-py3-none-any.whl
+      digest: sha256:9eb381c8bad87c724e9bd0e68c8502ead21923973be9e4f5096dc008ab5f0fb6
+      status: verified
+    - id: primary-runtime
+      type: oci-image
+      reference: localhost:5001/oa/autogen-studio:0.4.2.1@sha256:cc52fc006f5097f1e6a9ee3850455ea327f72d31893ce082d28fe51f952a7838
+      digest: sha256:cc52fc006f5097f1e6a9ee3850455ea327f72d31893ce082d28fe51f952a7838
+      status: verified
+  grafana:
+    version: 11.2.0
+    image: docker.io/grafana/grafana:11.2.0@sha256:408afb9726de5122b00a2576763a8a57a3c86d5b0eff5305bc994ceb3eb96c3f
+    runtimeClosure: third_party/runtime-closures/grafana/11.2.0.lock.yaml
+    runtimeClosureDigest: sha256:fa561e8cc1350267470582df3d8d1c108f1f8e99d55bf3ecaeccf6f8def5f288
+    runtimeArtifacts:
+    - id: primary-runtime
+      type: oci-image
+      reference: docker.io/grafana/grafana:11.2.0@sha256:408afb9726de5122b00a2576763a8a57a3c86d5b0eff5305bc994ceb3eb96c3f
+      digest: sha256:408afb9726de5122b00a2576763a8a57a3c86d5b0eff5305bc994ceb3eb96c3f
+      status: verified

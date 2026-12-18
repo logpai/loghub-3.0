@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: apache-apisix
+  version: 2.12.0
+spec:
+  source: https://www.openwall.com/lists/oss-security/2022/02/11/3
+  finalUrl: https://www.openwall.com/lists/oss-security/2022/02/11/3
+  contentType: text/html; charset=utf-8
+  sha256: sha256:229d2bab8af6ae95d2d4b7bc7238e368fccb9c59d2cad9e341540d791b1cdbd7
+  size: 6173
+  acquiredAt: '2026-11-06T15:00:00Z'
+  file: third_party/components/apache-apisix/evidence/2.12.0/upstream-evidence.snapshot

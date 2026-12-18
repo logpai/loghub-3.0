@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oa-integration-service"
+version = "0.1.0"
+description = "File, search, and integration boundary for the OA Composite Platform"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "aio-pika==9.5.7",
+  "fastapi==0.116.1",
+  "httpx==0.28.1",
+  "opentelemetry-api==1.36.0",
+  "opentelemetry-exporter-otlp-proto-http==1.36.0",
+  "opentelemetry-instrumentation-httpx==0.57b0",
+  "opentelemetry-sdk==1.36.0",
+  "prometheus-client==0.22.1",
+  "pydantic-settings==2.10.1",
+  "pyjwt[crypto]==2.10.1",
+  "pymysql==1.1.1",
+  "python-multipart==0.0.20",
+  "python-socketio==5.13.0",
+  "websocket-client==1.8.0",
+  "uvicorn==0.35.0",
+]
+
+[project.scripts]
+oa-admin = "oa_integration_service.cli:main"
+
+[dependency-groups]
+dev = ["mypy==1.17.1", "pytest==8.4.1", "ruff==0.12.7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oa_integration_service"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true

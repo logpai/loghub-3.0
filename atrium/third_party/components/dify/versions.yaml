@@ -1,0 +1,123 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: dify
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/langgenius/dify
+    license: Dify Open Source License
+  governance:
+    licenseClass: source-available/custom-license
+    licenseObligations:
+    - license-review-required
+    - attribution
+    - branding-and-multitenancy-review
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 1.10.1-fix.1
+    sourceRef: 1.10.1-fix.1
+    bugRefs:
+    - CVE-2025-67732
+    - GHSA-phpv-94hg-fv9g
+    fixedIn:
+    - 1.11.0
+    evidence: https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+    image: docker.io/langgenius/dify-api:1.10.1-fix.1
+    sourceCommit: 57dc7e0b2cdee6a4caad4266639ac2c76ed3848c
+    digest: sha256:3531bc42e27df730d605c7681027927ce77e67721085d92c6f3f2e4316354046
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:01Z'
+      resultLog: docs/component-notes/compatibility/dify/1.10.1-fix.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/dify/checkouts/1.10.1-fix.1
+      treeSha256: sha256:b9aee6d8a4231ef707fb48e26c540df4daf73eb6327dd7226d9beda8bf8963a5
+    evidenceSnapshot:
+      source: https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+      finalUrl: https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+      contentType: text/html; charset=utf-8
+      sha256: sha256:241800b47407bed11b38e895d6bc7d4ac5fb40f08bf27069865e85a93e6ffbd3
+      size: 213375
+      acquiredAt: '2026-08-18T11:26:33Z'
+      file: third_party/components/dify/evidence/1.10.1-fix.1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 57dc7e0b2cdee6a4caad4266639ac2c76ed3848c
+      sourcePath: LICENSE
+      sha256: sha256:232cf91474932d5110ed304e53b6b742a58463857c571fae803fdf2ac36d7bb3
+      file: third_party/components/dify/evidence/1.10.1-fix.1/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:29Z'
+    runtimeClosure: third_party/runtime-closures/dify/1.10.1-fix.1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+    reproductionTest: tests/component-compatibility/dify/model_provider_credential_exposure.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/dify/1.10.1-fix.1.json
+      resultLogSha256: sha256:1fbc295c05118b91c5aad1548e38afd052051b28e91eef150d4c314940d99b3b
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 1.16.1
+    source: https://github.com/langgenius/dify/releases/tag/1.16.1
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 1.11.0
+    sourceRef: 1.11.0
+    image: docker.io/langgenius/dify-api:1.11.0
+    sourceCommit: 063b39ada56e0ad1a89559d3466fa82fd372cc6c
+    digest: sha256:e9e699a03f21e1664ab4b1b05805d139ad9bf1d0e5e2c476687982f8a656c2ce
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:06Z'
+      resultLog: docs/component-notes/compatibility/dify/1.11.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/dify/checkouts/1.11.0
+      treeSha256: sha256:4c8d638dde514b6acf8bbe5536376752f9adc3483323a5691dde326a143b5a45
+    evidenceSnapshot:
+      source: https://github.com/langgenius/dify/pull/29425
+      finalUrl: https://github.com/langgenius/dify/pull/29425
+      contentType: text/html; charset=utf-8
+      sha256: sha256:792129465f7a4ffbc6aa1533e4a81021faa344cbd65f41fd6ec633120d7e55d8
+      size: 367734
+      acquiredAt: '2026-08-18T12:13:48Z'
+      file: third_party/components/dify/evidence/1.11.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 063b39ada56e0ad1a89559d3466fa82fd372cc6c
+      sourcePath: LICENSE
+      sha256: sha256:232cf91474932d5110ed304e53b6b742a58463857c571fae803fdf2ac36d7bb3
+      file: third_party/components/dify/evidence/1.11.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    fixesBugRefs:
+    - CVE-2025-67732
+    - GHSA-phpv-94hg-fv9g
+    fixEvidence: https://github.com/langgenius/dify/pull/29425
+    fixRefs:
+    - https://github.com/langgenius/dify/pull/29425
+    - https://github.com/langgenius/dify/commit/266d1c70ac11f314f4e822cfb7f2aa6952f19043
+    fixCommit: 266d1c70ac11f314f4e822cfb7f2aa6952f19043
+    runtimeClosure: third_party/runtime-closures/dify/1.11.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/dify/model_provider_credential_exposure.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/dify/1.11.0.json
+      resultLogSha256: sha256:eb8a1d894f569ead99ad3a369e30c78a3dc90b1df9ddbd4aed177138d3a80689
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

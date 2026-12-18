@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+from typing import Any
+
+import yaml  # type: ignore[import-untyped]
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run(name: str, command: list[str], results: list[dict[str, Any]]) -> None:
+    process = subprocess.run(
+        command,
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        check=False,
+    )
+    results.append(
+        {
+            "name": name,
+            "status": "passed" if process.returncode == 0 else "failed",
+            "detail": process.stdout.strip()[-2000:],
+        }
+    )
+    if process.returncode:
+        raise RuntimeError(f"{name} failed")
+
+
+def static_validation() -> dict[str, Any]:
+    catalog = yaml.safe_load(
+        (ROOT / "deploy/config/llm/applications.yaml").read_text(encoding="utf-8")
+    )
+    applications = catalog.get("applications", [])
+    if len(applications) != 13 or len({row["id"] for row in applications}) != 13:
+        raise RuntimeError("application catalog must contain 13 unique applications")
+    prompt_path = ROOT / "prompts/registry.yaml"
+    prompt_lock = yaml.safe_load(
+        (ROOT / "prompts/registry.lock.yaml").read_text(encoding="utf-8")
+    )
+    digest = "sha256:" + hashlib.sha256(prompt_path.read_bytes()).hexdigest()
+    if prompt_lock.get("spec", {}).get("digest") != digest:
+        raise RuntimeError("prompt registry lock mismatch")
+    policy_lock = yaml.safe_load(
+        (ROOT / "deploy/config/llm/policy.lock.yaml").read_text(encoding="utf-8")
+    )
+    for name, expected in policy_lock.get("spec", {}).get("files", {}).items():
+        actual = "sha256:" + hashlib.sha256(
+            (ROOT / "deploy/config/llm" / name).read_bytes()
+        ).hexdigest()
+        if actual != expected:
+            raise RuntimeError(f"policy lock mismatch: {name}")
+    for path in (ROOT / "contracts").rglob("*.json"):
+        json.loads(path.read_text(encoding="utf-8"))
+    for path in [
+        *(ROOT / "contracts").rglob("*.yaml"),
+        *(ROOT / "deploy/config/llm").glob("*.yaml"),
+    ]:
+        yaml.safe_load(path.read_text(encoding="utf-8"))
+    return {"applications": len(applications), "prompt_bundle_digest": digest}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run OA LLM platform acceptance gates")
+    parser.add_argument("--runtime", action="store_true", help="also verify the running stack")
+    args = parser.parse_args()
+    results: list[dict[str, Any]] = []
+    try:
+        facts = static_validation()
+        results.append({"name": "static-contracts", "status": "passed", "detail": facts})
+        run(
+            "catalog-lock",
+            [str(ROOT / "tools/componentctl"), "validate", "--profile", "k8s-lab-llm-vulnerable-all"],
+            results,
+        )
+        run("component-integrity", [str(ROOT / "tools/componentctl"), "verify-integrity", "--selected-only"], results)
+        run("component-lock", [str(ROOT / "tools/componentctl"), "verify-lock"], results)
+        run("model-lock", [str(ROOT / "tools/modelctl"), "verify"], results)
+        run("unit-suite", [sys.executable, "-m", "pytest", "-q", "tests/unit"], results)
+        run(
+            "oa-domain-suite",
+            [
+                "env",
+                f"PYTHONPATH={ROOT / 'apps' / 'oa_hub'}",
+                sys.executable,
+                "-m",
+                "pytest",
+                "-q",
+                "apps/oa_hub/tests",
+            ],
+            results,
+        )
+        run(
+            "integration-suite",
+            ["uv", "run", "--project", "services/oa_integration_service", "pytest", "-q", "services/oa_integration_service/tests"],
+            results,
+        )
+        run(
+            "llm-gateway-suite",
+            ["uv", "run", "--project", "services/llm_gateway_service", "pytest", "-q", "services/llm_gateway_service/tests"],
+            results,
+        )
+        run(
+            "agent-control-suite",
+            ["uv", "run", "--project", "services/agent_control_service", "pytest", "-q", "services/agent_control_service/tests"],
+            results,
+        )
+        run(
+            "ruff",
+            [
+                "ruff",
+                "check",
+                "tools",
+                "apps/oa_hub",
+                "services/oa_integration_service/src",
+                "services/llm_gateway_service/src",
+                "services/agent_control_service/src",
+                "tests/unit",
+            ],
+            results,
+        )
+        for project in (
+            "services/oa_integration_service",
+            "services/llm_gateway_service",
+            "services/agent_control_service",
+        ):
+            package = project.rsplit("/", 1)[-1]
+            run(
+                f"mypy-{package}",
+                [
+                    "uv",
+                    "run",
+                    "--project",
+                    project,
+                    "mypy",
+                    "--strict",
+                    f"{project}/src/{package}",
+                ],
+                results,
+            )
+        if args.runtime:
+            run("runtime-lock", [sys.executable, str(ROOT / "tools/stackctl"), "verify"], results)
+        print(json.dumps({"status": "passed", "results": results}, indent=2, sort_keys=True))
+        return 0
+    except (OSError, RuntimeError, ValueError, yaml.YAMLError) as exc:
+        print(
+            json.dumps({"status": "failed", "error": str(exc), "results": results}, indent=2),
+            file=sys.stderr,
+        )
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: lobehub
+  displayName: LobeHub
+spec:
+  repository: https://github.com/lobehub/lobehub
+  license: LobeHub Community License
+  category: llm-agent-application
+  ratioCount: true
+  compatibilityGroup: llm-chat
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - lobehub
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/lobehub/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

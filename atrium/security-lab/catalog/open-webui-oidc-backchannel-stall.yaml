@@ -1,0 +1,89 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: open-webui-oidc-backchannel-stall
+  labels:
+    purpose: product-defect
+spec:
+  component: open-webui
+  versionPair:
+    vulnerable: 0.11.0
+    fixed: 0.11.1
+  defectRefs: [CVE-2026-87011]
+  capability: Shared AI Workspace
+  executor: open_webui_oidc_backchannel_stall_v1
+  safetyClass: read-only
+  interface: native-application-api
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Single-target open-webui profile on the scenario 0.11 pair with the
+    back-channel logout env registered and a fresh per-run volume; no
+    product login is needed.
+  fixture:
+    synthetic: true
+    description: A probe-hosted lab OIDC provider inside the integration
+      container (per-run RSA key, discovery document, JWKS endpoint delayed
+      800ms) plus one signed RS256 logout token; nothing is written to the
+      product database.
+    credentialScope: scenario-scoped
+    data:
+      idpPort: 9500
+      jwksDelayMs: 800
+      clientId: oa-lab
+      triggerPath: /oauth/backchannel-logout
+  trigger:
+    operation: probe_oidc_backchannel_stall
+    input: Post an unsigned token (structural check), then the signed logout
+      token once and twice warm to measure per-request provider metadata and
+      JWKS refetch, then fire a concurrent 8x2 burst while sampling a control
+      request to observe event-loop stalls.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: signed_token_accepted
+      condition: equals
+      value: 'true'
+    - name: backchannel_cached_on_warmup
+      condition: equals
+      value: 'false'
+    - name: liveness_bounded_during_burst
+      condition: equals
+      value: 'false'
+  fixedExpectation:
+    observables:
+    - name: signed_token_accepted
+      condition: equals
+      value: 'true'
+    - name: backchannel_cached_on_warmup
+      condition: equals
+      value: 'true'
+    - name: liveness_bounded_during_burst
+      condition: equals
+      value: 'true'
+  observables: [signed_token_accepted, backchannel_cached_on_warmup, liveness_bounded_during_burst]
+  accessPolicy:
+    allowedHosts: [open-webui]
+    allowedPaths: [/api/config, /oauth/backchannel-logout]
+    allowedMethods: [GET, POST]
+    maxRequests: 64
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

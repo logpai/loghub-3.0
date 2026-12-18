@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/experiments/defect-run-manifest.schema.json",
+  "title": "OA defect scenario channel run manifest",
+  "description": "Redacted evidence bundle for one channel (vulnerable or reference-fixed) of a DefectScenario run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "runId",
+    "scenarioId",
+    "scenarioSha256",
+    "component",
+    "executor",
+    "channel",
+    "safetyClass",
+    "approval",
+    "sourceIntegrity",
+    "startedAt",
+    "completedAt",
+    "status",
+    "assertions",
+    "observables",
+    "notes",
+    "cleanup",
+    "evidence"
+  ],
+  "properties": {
+    "runId": {"type": "string", "format": "uuid"},
+    "scenarioId": {"type": "string"},
+    "scenarioSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "component": {"type": "string"},
+    "executor": {"type": "string"},
+    "channel": {"enum": ["current", "referenceFixed"]},
+    "safetyClass": {"enum": ["read-only", "stateful", "disruptive", "build-time"]},
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["not-required", "granted"]},
+        "record": {"type": "string"},
+        "recordSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "sourceIntegrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["versionsLockSha256", "integrityLockSha256", "unchanged"],
+      "properties": {
+        "versionsLockSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "integrityLockSha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "unchanged": {"type": "boolean"}
+      }
+    },
+    "startedAt": {"type": "string", "format": "date-time"},
+    "completedAt": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["passed", "failed", "invalid"]},
+    "errorClass": {
+      "enum": [
+        "timeout",
+        "output-quota",
+        "executor-failure",
+        "invalid-output",
+        "approval-missing",
+        "approval-invalid",
+        "cleanup-failure",
+        "integrity-changed",
+        "runtime-provisioning",
+        "runtime-identity"
+      ]
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {"enum": ["synthetic", "single-target-profile"]},
+        "profile": {"type": "string"},
+        "project": {"type": "string"},
+        "componentChannel": {"enum": ["current", "referenceFixed"]},
+        "componentVersion": {"type": "string"},
+        "logServices": {"type": "array", "items": {"type": "string"}},
+        "diagnostic": {"enum": ["etcd-data-dir-permissions", "etcd-compaction-retention-drill"]}
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "condition", "expected", "status"],
+        "properties": {
+          "name": {"type": "string"},
+          "condition": {"type": "string"},
+          "expected": {"type": "string"},
+          "actual": {"type": "string"},
+          "status": {"enum": ["passed", "failed", "not-run"]}
+        }
+      }
+    },
+    "observables": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "maxLength": 256}
+    },
+    "notes": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {"type": "string", "maxLength": 512}
+    },
+    "cleanup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confirmed", "assertions", "remainingArtifacts"],
+      "properties": {
+        "confirmed": {"type": "boolean"},
+        "assertions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["expression", "status"],
+            "properties": {
+              "expression": {"type": "string"},
+              "status": {"type": "string"}
+            }
+          }
+        },
+        "remainingArtifacts": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}

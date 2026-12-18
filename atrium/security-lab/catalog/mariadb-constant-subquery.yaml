@@ -1,0 +1,81 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: mariadb-constant-subquery
+spec:
+  component: mariadb
+  defectRefs: [MDEV-29362]
+  capability: Database Compatibility Diagnostic
+  executor: mariadb_constant_subquery_crash_v1
+  safetyClass: disruptive
+  interface: infrastructure-diagnostic
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: explicit-approval
+  preconditions:
+  - Isolated single-target profile is started for the mariadb component; the profile's
+    disposable volumes hold no state beyond the synthetic schema.
+  - Explicit approval record is bound to this manifest; the crash restarts the mariadb
+    service inside the isolated profile only.
+  fixture:
+    synthetic: true
+    description: Disposable MyISAM tables t1/t2/t3 in a dedicated oalab database used by the official MDEV-29362 regression form.
+    credentialScope: scenario-scoped
+    data:
+      recoverTimeoutSeconds: 150
+  trigger:
+    operation: crash_diagnostic
+    input: constant subquery as the left operand of an IN subquery under condition_pushdown_from_having=on
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 900
+    logServices: [mariadb]
+    logObservables:
+    - name: mysqld_signal11_logged
+      service: mariadb
+      pattern: got signal 11
+  vulnerableExpectation:
+    observables:
+    - name: server_lost_connection
+      condition: equals
+      value: 'true'
+    - name: server_recovered
+      condition: equals
+      value: 'true'
+    - name: mysqld_signal11_logged
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: server_lost_connection
+      condition: equals
+      value: 'false'
+    - name: server_recovered
+      condition: equals
+      value: 'true'
+    - name: mysqld_signal11_logged
+      condition: equals
+      value: 'false'
+  observables: [server_lost_connection, server_recovered, mysqld_signal11_logged]
+  accessPolicy:
+    allowedHosts: [mariadb]
+    allowedPaths: []
+    allowedMethods: []
+    maxRequests: 8
+  timeoutSeconds: 420
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 200
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: The container restart policy recovers the server; drop the oalab database, run tools/profilectl cleanup --run-id <runId>, and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

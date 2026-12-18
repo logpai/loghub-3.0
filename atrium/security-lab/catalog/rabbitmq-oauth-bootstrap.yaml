@@ -1,0 +1,84 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: rabbitmq-oauth-bootstrap
+spec:
+  component: rabbitmq
+  defectRefs:
+  - CVE-2026-67410
+  - GHSA-f9f2-q3jf-wfj3
+  capability: Queue Operations Console SSO
+  executor: rabbitmq_oauth_bootstrap_path_v1
+  safetyClass: read-only
+  interface: infrastructure-diagnostic
+  executionPath: product
+  affectedChannels:
+  - current
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the rabbitmq component.
+  - The deployed rabbitmq.conf enables the OAuth2-protected management UI against
+    the deployed Keycloak realm.
+  fixture:
+    synthetic: true
+    description: Unauthenticated fetch of the management login page and the OAuth
+      bootstrap script endpoint.
+    credentialScope: none
+    data:
+      oauthClientId: oa-rabbitmq-management
+      realmUser: alice
+      realmPassword: synthetic-oa-lab-password
+      resourceServerId: oa-rabbitmq
+  trigger:
+    operation: probe_login_page
+    input: unauthenticated fetch of the management login page and the bootstrap script
+      endpoint
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 900
+  vulnerableExpectation:
+    observables:
+    - name: bootstrap_endpoint_unauthenticated
+      condition: equals
+      value: 'true'
+    - name: cookie_path_absolute
+      condition: equals
+      value: 'false'
+  fixedExpectation:
+    observables:
+    - name: bootstrap_endpoint_unauthenticated
+      condition: equals
+      value: 'true'
+    - name: cookie_path_absolute
+      condition: equals
+      value: 'true'
+  observables:
+  - bootstrap_path_absolute
+  - bootstrap_endpoint_unauthenticated
+  - cookie_path_absolute
+  - login_cookie_path_absolute
+  accessPolicy:
+    allowedHosts:
+    - rabbitmq
+    allowedPaths:
+    - /login
+    - /js/oidc-oauth/*
+    allowedMethods:
+    - GET
+    maxRequests: 6
+  timeoutSeconds: 180
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 60
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

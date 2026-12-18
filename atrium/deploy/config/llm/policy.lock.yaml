@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: LLMPolicyBundleLock
+metadata:
+  specification: OA_LLM_Application_Platform_Specification_v1.0.md
+spec:
+  approval: approved
+  files:
+    agent-policy.yaml: sha256:62c8293ad78bf63b0efb87520cd160ab577623ee09457f5eb4290d24181840af
+    egress-policy.yaml: sha256:f4620a0d5f6a71d9db61886ce21f88d9e94f209ba862a813c94ed951ea1c2e6f
+    redaction-policy.yaml: sha256:4697b8f81dccf466632c3b242595c90092d75924b0ca5950ce3e8df683d04765
+    tools.yaml: sha256:8861c63e13c39bdb50ac2050a76bd9240d913cd4bbd92437c205c0b530bb4bb4
+  bundleDigest: sha256:efb63df83d692eb67a0b29e2d242c7e9963767e06ee71949e567887965c5baef
+  rollbackRevision: 1.0.0

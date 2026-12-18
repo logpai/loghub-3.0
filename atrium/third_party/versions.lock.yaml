@@ -1,0 +1,1412 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionLock
+metadata:
+  profileId: vp-20261117112003
+  profile: k8s-lab-vulnerable-single
+  generatedAt: '2026-11-17T11:20:03Z'
+  generatorVersion: componentctl/0.2.0
+spec:
+  policy:
+    requireBugPerComponent: true
+    requireVerifiedStatus: true
+    immutableThirdParty: true
+    topLevelCount: 27
+    categoryCounts:
+      traditional-supporting: 14
+      llm-agent-application: 13
+    requiredLlmApplicationRatio: 0.5
+  components:
+    apache-apisix:
+      version: 3.9.0
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: 3.9.0
+      sourceCommit: 9bcabaf12769bb3ce4fcfa73e51bafb9d40c3bd9
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/apache-apisix/checkouts/3.9.0
+      treeSha256: sha256:c799fb8edda0ca808fefe5051b54a6f8af6643f482fe408ff532e53f90a485dd
+      image: docker.io/apache/apisix:3.9.0-debian
+      digest: sha256:d3de70b3ea6f29fc0d2d812649c0e4be20ba6c00357e839311eae57ba6bc0059
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2024-32638
+      fixedIn:
+      - 3.9.1
+      evidence: https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/apache-apisix/3.9.0.lock.yaml
+      runtimeClosureDigest: sha256:72f247206e012dad1be656d904a162cf09cfdaf4f8f1fc9feb4c8d5e7ed0855e
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/apache/apisix:3.9.0-debian@sha256:d3de70b3ea6f29fc0d2d812649c0e4be20ba6c00357e839311eae57ba6bc0059
+        digest: sha256:d3de70b3ea6f29fc0d2d812649c0e4be20ba6c00357e839311eae57ba6bc0059
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - notice
+        - attribution
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 9bcabaf12769bb3ce4fcfa73e51bafb9d40c3bd9
+        sourcePath: LICENSE
+        sha256: sha256:f314c26b97520df58cc9f29f30dc1f65f3e0235365b6dce0e3b6adc388958aeb
+        file: third_party/components/apache-apisix/evidence/3.9.0/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:27Z'
+    etcd:
+      version: 3.4.9
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: v3.4.9
+      sourceCommit: 54ba9589114fc3fa5cc36c313550b3c0c0938c91
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/etcd/checkouts/3.4.9
+      treeSha256: sha256:e884313a74a0c807a376becd3f557159b53dacdaf8e188c0d8960a5331a5de66
+      image: quay.io/coreos/etcd:v3.4.9
+      digest: sha256:6dde1430abf883cde8f72ee2eea18036b508f47c2f4eda2819f795974ca34cf9
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2020-15114
+      fixedIn:
+      - 3.4.10
+      evidence: https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/etcd/3.4.9.lock.yaml
+      runtimeClosureDigest: sha256:f7d16a5117a77b6767add2836c74badf475b37aa05c7496466efce2166e68309
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: quay.io/coreos/etcd:v3.4.9@sha256:6dde1430abf883cde8f72ee2eea18036b508f47c2f4eda2819f795974ca34cf9
+        digest: sha256:6dde1430abf883cde8f72ee2eea18036b508f47c2f4eda2819f795974ca34cf9
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - notice
+        - attribution
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 54ba9589114fc3fa5cc36c313550b3c0c0938c91
+        sourcePath: LICENSE
+        sha256: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+        file: third_party/components/etcd/evidence/3.4.9/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:27Z'
+    keycloak:
+      version: 26.4.5
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: 26.4.5
+      sourceCommit: f8ffb1b9a361d3ba2df48ab23145c4dc80c7839f
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/keycloak/checkouts/26.4.5
+      treeSha256: sha256:df14ff4b99bce1fd7ed6f4b6bdde9b604077790c6972b3ac57795798dde685b1
+      image: quay.io/keycloak/keycloak:26.4.5
+      digest: sha256:653852bfdea2be6e958b9e90a976eff1c6de34edd55f2f679bdc48ef16bc528e
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2025-13467
+      - GHSA-4hx9-48xh-5mxr
+      fixedIn:
+      - 26.4.6
+      evidence: https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/keycloak/26.4.5.lock.yaml
+      runtimeClosureDigest: sha256:a54798cb2cce21a3f21ab9e4b423686940525be9c0c63b54b19e635097816622
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: quay.io/keycloak/keycloak:26.4.5@sha256:653852bfdea2be6e958b9e90a976eff1c6de34edd55f2f679bdc48ef16bc528e
+        digest: sha256:653852bfdea2be6e958b9e90a976eff1c6de34edd55f2f679bdc48ef16bc528e
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - notice
+        - attribution
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: f8ffb1b9a361d3ba2df48ab23145c4dc80c7839f
+        sourcePath: LICENSE.txt
+        sha256: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+        file: third_party/components/keycloak/evidence/26.4.5/upstream-license.snapshot
+        recordedAt: '2026-08-18T12:30:33Z'
+    frappe:
+      version: v15.77.0
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: v15.77.0
+      sourceCommit: 01b495d3784f4ed9d8fac3573e8d6ac4df092fcd
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/frappe/checkouts/v15.77.0
+      treeSha256: sha256:ce820ff634a6a411486d532ee5ab7e7c542ec90d52ddb9305dedca7fde35d5f3
+      image: docker.io/frappe/erpnext:v15.75.0
+      digest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2026-58503
+      - GHSA-3vqc-c545-w7jg
+      fixedIn:
+      - v15.106.0
+      evidence: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/frappe/v15.77.0.lock.yaml
+      runtimeClosureDigest: sha256:fdcd3dcf6a4e79add2d6a2fa4d597816c7946910cc9f33e031d1f1c39984dc67
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/frappe/erpnext:v15.75.0@sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+        digest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 01b495d3784f4ed9d8fac3573e8d6ac4df092fcd
+        sourcePath: LICENSE
+        sha256: sha256:bc6001a54ffcc4ab520424d7dbb85b293578efcdcb7d8f8055e00dddf942e5d7
+        file: third_party/components/frappe/evidence/v15.77.0/upstream-license.snapshot
+        recordedAt: '2026-08-18T13:19:19Z'
+    erpnext:
+      version: v15.75.0
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: v15.75.0
+      sourceCommit: ed50c3d8962690513720a76d4ec38e2a565956cd
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/erpnext/checkouts/v15.75.0
+      treeSha256: sha256:9c911b988c529c19e0016e760c813e6e5b3991d9cedd153e92f425748502424f
+      image: docker.io/frappe/erpnext:v15.75.0
+      digest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2026-44445
+      - GHSA-mhm9-75w7-423r
+      fixedIn:
+      - v15.104.3
+      evidence: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/erpnext/v15.75.0.lock.yaml
+      runtimeClosureDigest: sha256:3caa019913008988ce91e748a8510e2c43b3e06d6511dc9f9a9f668abc837cf8
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/frappe/erpnext:v15.75.0@sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+        digest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - source-offer
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: ed50c3d8962690513720a76d4ec38e2a565956cd
+        sourcePath: license.txt
+        sha256: sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+        file: third_party/components/erpnext/evidence/v15.75.0/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:27Z'
+    mariadb:
+      version: 10.11.6
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: mariadb-10.11.6
+      sourceCommit: fecd78b83785d5ae96f2c6ff340375be803cd299
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/mariadb/checkouts/10.11.6
+      treeSha256: sha256:5fd8106ba8e139a77d7211689fe4d9200eede4de5baca60625297b730cb97bad
+      image: docker.io/library/mariadb:10.11.6
+      digest: sha256:e846701e66dcc95a3f90d161cc3dfc2e4ff96f0699ee4fb93b0bfdab94158570
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - MDEV-29362
+      fixedIn:
+      - 10.11.7
+      evidence: https://jira.mariadb.org/browse/MDEV-29362
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/mariadb/10.11.6.lock.yaml
+      runtimeClosureDigest: sha256:6e0f5d9d3fb951b778400c3b970c526c8ea3ee9f3e7c84e41d86a4da5c383007
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/library/mariadb:10.11.6@sha256:e846701e66dcc95a3f90d161cc3dfc2e4ff96f0699ee4fb93b0bfdab94158570
+        digest: sha256:e846701e66dcc95a3f90d161cc3dfc2e4ff96f0699ee4fb93b0bfdab94158570
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - source-offer
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: fecd78b83785d5ae96f2c6ff340375be803cd299
+        sourcePath: COPYING
+        sha256: sha256:240a15a1d0f34d3abca462cdb7e5fb89470967563f16b0e71169e51c1e74cf2b
+        file: third_party/components/mariadb/evidence/10.11.6/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:28Z'
+    redis:
+      version: 7.2.3
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: 7.2.3
+      sourceCommit: 7f4bae817614988c43c3024402d16edcbf3b3277
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/redis/checkouts/7.2.3
+      treeSha256: sha256:a66d121cbc201c1154f36f650db0c9b6d9bb0df7a7e4ebe9faa516351d8968be
+      image: docker.io/library/redis:7.2.3-bookworm
+      digest: sha256:a7cee7c8178ff9b5297cb109e6240f5072cdaaafd775ce6b586c3c704b06458e
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2023-41056
+      fixedIn:
+      - 7.2.4
+      evidence: https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/redis/7.2.3.lock.yaml
+      runtimeClosureDigest: sha256:0d5903713366d7fe5be2aaab54521ef1f454a86f063c8a860a26b06f990adc4e
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/library/redis:7.2.3-bookworm@sha256:a7cee7c8178ff9b5297cb109e6240f5072cdaaafd775ce6b586c3c704b06458e
+        digest: sha256:a7cee7c8178ff9b5297cb109e6240f5072cdaaafd775ce6b586c3c704b06458e
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 7f4bae817614988c43c3024402d16edcbf3b3277
+        sourcePath: COPYING
+        sha256: sha256:97f0a15b7bbae580d2609dad2e11f1956ae167be296ab60f4691ab9c30ee9828
+        file: third_party/components/redis/evidence/7.2.3/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:27Z'
+    rabbitmq:
+      version: 4.2.8
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: v4.2.8
+      sourceCommit: 8b611c9f4bd2d1615ef855cdf1459da3196d4d3c
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/rabbitmq/checkouts/4.2.8
+      treeSha256: sha256:ed868af8ebac22ef6cf57079a2f3039d41daada093c2edb8cb94a735c1ca6962
+      image: docker.io/library/rabbitmq:4.2.8-management
+      digest: sha256:2f5f2d5551a7c11e09c57b00ff6a86f363ddd424e3bde3a54c88a75c742a81e8
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2026-67410
+      - GHSA-f9f2-q3jf-wfj3
+      fixedIn:
+      - 4.2.9
+      evidence: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/rabbitmq/4.2.8.lock.yaml
+      runtimeClosureDigest: sha256:4376deec064a675f9404f4c15aef749eb96f0bcb4f2081e62d631b5fd260dbb0
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/library/rabbitmq:4.2.8-management@sha256:2f5f2d5551a7c11e09c57b00ff6a86f363ddd424e3bde3a54c88a75c742a81e8
+        digest: sha256:2f5f2d5551a7c11e09c57b00ff6a86f363ddd424e3bde3a54c88a75c742a81e8
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - file-level-source
+        - notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 8b611c9f4bd2d1615ef855cdf1459da3196d4d3c
+        sourcePath: LICENSE
+        sha256: sha256:02a4e44df118d5ff8cd873463f4e4828833261e5e2678b87871515286a8de0f0
+        file: third_party/components/rabbitmq/evidence/4.2.8/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:28Z'
+    opensearch:
+      version: 2.1.0
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: 2.1.0
+      sourceCommit: 388c80ad94529b1d9aad0a735c4740dce2932a32
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/opensearch/checkouts/2.1.0
+      treeSha256: sha256:8a3b9021b50d7c931e55251aee0bc0a212da84322f4bf9ed26589625e5d0f916
+      image: docker.io/opensearchproject/opensearch:2.1.0
+      digest: sha256:4254021a8c7130aaed09bffc61ef654bc15b958fefb30c09be1d24956f9f8ed1
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2022-35980
+      fixedIn:
+      - 2.2.0
+      evidence: https://github.com/advisories/GHSA-f4qr-f4xx-hjxw
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/opensearch/2.1.0.lock.yaml
+      runtimeClosureDigest: sha256:0a487d0fe495568be324ea7f158375ebf5134d2605c71c2da9b4c5194ed1b6a8
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/opensearchproject/opensearch:2.1.0@sha256:4254021a8c7130aaed09bffc61ef654bc15b958fefb30c09be1d24956f9f8ed1
+        digest: sha256:4254021a8c7130aaed09bffc61ef654bc15b958fefb30c09be1d24956f9f8ed1
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - notice
+        - attribution
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 388c80ad94529b1d9aad0a735c4740dce2932a32
+        sourcePath: LICENSE.txt
+        sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+        file: third_party/components/opensearch/evidence/2.1.0/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:29Z'
+    nextcloud-server:
+      version: 31.0.0
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: v31.0.0
+      sourceCommit: 051e46a7a272300cf7c90b3e330fd1501fd6a996
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/nextcloud-server/checkouts/31.0.0
+      treeSha256: sha256:7b0864c6a2b794862e3e41db6e8feb7edee0282526d46986a6703212e621c0bb
+      image: docker.io/library/nextcloud:31.0.0
+      digest: sha256:ed42852377bb080f804c193e747721b37d8751f27e3d2dc3dabf4f5a044a350c
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2026-45810
+      - GHSA-285v-p9x9-cjhj
+      fixedIn:
+      - 31.0.12
+      evidence: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/nextcloud-server/31.0.0.lock.yaml
+      runtimeClosureDigest: sha256:01b8dba37bdd40678a44228edd5d15deca43bcc0222dea25e99980813c74eda9
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/library/nextcloud:31.0.0@sha256:ed42852377bb080f804c193e747721b37d8751f27e3d2dc3dabf4f5a044a350c
+        digest: sha256:ed42852377bb080f804c193e747721b37d8751f27e3d2dc3dabf4f5a044a350c
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - network-source-offer
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 051e46a7a272300cf7c90b3e330fd1501fd6a996
+        sourcePath: COPYING
+        sha256: sha256:57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6
+        file: third_party/components/nextcloud-server/evidence/31.0.0/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:28Z'
+    opentelemetry-collector-contrib:
+      version: 0.157.0
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: v0.157.0
+      sourceCommit: 89e43555904cd97c2d36605347c5d5237b1bdc8c
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/opentelemetry-collector-contrib/checkouts/0.157.0
+      treeSha256: sha256:bef322930d22811e3aa8360d24acae8f05ca6e6d5c3fe82a2ffeae8848726d45
+      image: docker.io/otel/opentelemetry-collector-contrib:0.157.0
+      digest: sha256:f2f01157055a9b2aab9df7118e1f1c9abf345e99b23bc7a2bc791db374a7d0f6
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - GitHub-46973
+      fixedIn:
+      - 0.158.0
+      evidence: https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/46973
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/opentelemetry-collector-contrib/0.157.0.lock.yaml
+      runtimeClosureDigest: sha256:197dd1e7356b1bd8832af93f3b2540a57f3f62d2ef40f85c424980f71722ec33
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/otel/opentelemetry-collector-contrib:0.157.0@sha256:f2f01157055a9b2aab9df7118e1f1c9abf345e99b23bc7a2bc791db374a7d0f6
+        digest: sha256:f2f01157055a9b2aab9df7118e1f1c9abf345e99b23bc7a2bc791db374a7d0f6
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - notice
+        - attribution
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 89e43555904cd97c2d36605347c5d5237b1bdc8c
+        sourcePath: LICENSE
+        sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+        file: third_party/components/opentelemetry-collector-contrib/evidence/0.157.0/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:29Z'
+    prometheus:
+      version: 3.11.1
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: v3.11.1
+      sourceCommit: 1bd2f3a9fdedf52e6f613449cc4c50e86ca24676
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/prometheus/checkouts/3.11.1
+      treeSha256: sha256:e4eb662aa8d79cfbf57b29a953d35dbe01de97be9ef0c6009832be710b642844
+      image: docker.io/prom/prometheus:v3.11.1
+      digest: sha256:759ea6db49103737f2a6f420b0d1632062d8ad99dec086c76db605fd0bf23e15
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2026-40179
+      fixedIn:
+      - 3.11.2
+      evidence: https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/prometheus/3.11.1.lock.yaml
+      runtimeClosureDigest: sha256:e75722b9452784b8da660023e641291058de4ac8b7f4ef9d1f682937ce418b86
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/prom/prometheus:v3.11.1@sha256:759ea6db49103737f2a6f420b0d1632062d8ad99dec086c76db605fd0bf23e15
+        digest: sha256:759ea6db49103737f2a6f420b0d1632062d8ad99dec086c76db605fd0bf23e15
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - notice
+        - attribution
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 1bd2f3a9fdedf52e6f613449cc4c50e86ca24676
+        sourcePath: LICENSE
+        sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+        file: third_party/components/prometheus/evidence/3.11.1/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:29Z'
+    ollama:
+      version: 0.17.0
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: v0.17.0
+      sourceCommit: 06edabdde1174bd31c1d93f3d9e5efc2d9504806
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/ollama/checkouts/0.17.0
+      treeSha256: sha256:58beb85de09490c0b4ef7053e86c3b42755807370cbd129728fd24820c936b6c
+      image: docker.io/ollama/ollama:0.17.0
+      digest: sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2026-7482
+      - GHSA-x8qc-fggm-mpqg
+      fixedIn:
+      - 0.17.1
+      evidence: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/ollama/0.17.0.lock.yaml
+      runtimeClosureDigest: sha256:35e1d15d4c1893698d2d1b79f1daaca31dedb08725e11957006b2521653785df
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/ollama/ollama:0.17.0@sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+        digest: sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 06edabdde1174bd31c1d93f3d9e5efc2d9504806
+        sourcePath: LICENSE
+        sha256: sha256:5934ed2ce0d15154bcdb9c85203210abac0da4314af34081e36df4599f90b226
+        file: third_party/components/ollama/evidence/0.17.0/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:29Z'
+    dify:
+      version: 1.10.1-fix.1
+      channel: current
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: 1.10.1-fix.1
+      sourceCommit: 57dc7e0b2cdee6a4caad4266639ac2c76ed3848c
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/dify/checkouts/1.10.1-fix.1
+      treeSha256: sha256:b9aee6d8a4231ef707fb48e26c540df4daf73eb6327dd7226d9beda8bf8963a5
+      image: docker.io/langgenius/dify-api:1.10.1-fix.1
+      digest: sha256:3531bc42e27df730d605c7681027927ce77e67721085d92c6f3f2e4316354046
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2025-67732
+      - GHSA-phpv-94hg-fv9g
+      fixedIn:
+      - 1.11.0
+      evidence: https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/dify/1.10.1-fix.1.lock.yaml
+      runtimeClosureDigest: sha256:968cf2a00741d71afa34de1996ca7f85ba3f0fbe5184a75815bae10c65a204c5
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/langgenius/dify-api:1.10.1-fix.1@sha256:3531bc42e27df730d605c7681027927ce77e67721085d92c6f3f2e4316354046
+        digest: sha256:3531bc42e27df730d605c7681027927ce77e67721085d92c6f3f2e4316354046
+        status: verified
+      - id: web
+        type: oci-image
+        reference: docker.io/langgenius/dify-web:1.10.1-fix.1@sha256:c306ac577912a19fab9a0f9f40faea5d47abd73378cf899c6b828ec6e5060800
+        digest: sha256:c306ac577912a19fab9a0f9f40faea5d47abd73378cf899c6b828ec6e5060800
+        status: verified
+      - id: sandbox
+        type: oci-image
+        reference: docker.io/langgenius/dify-sandbox:0.2.12@sha256:4e65e8a351a2b17d11750b65403527a347e5cb938bc2271521ca7d689c008ad3
+        digest: sha256:4e65e8a351a2b17d11750b65403527a347e5cb938bc2271521ca7d689c008ad3
+        status: verified
+      - id: plugin-daemon
+        type: oci-image
+        reference: docker.io/langgenius/dify-plugin-daemon:0.4.1-local@sha256:cc0ff3c59d51c97147a052c2e9e288624ec3a72536c4876610f85dd3b1246ee2
+        digest: sha256:cc0ff3c59d51c97147a052c2e9e288624ec3a72536c4876610f85dd3b1246ee2
+        status: verified
+      - id: migration-shell
+        type: oci-image
+        reference: docker.io/library/busybox:latest@sha256:dc2d74b28e4cf8984fa52af1f39bc7c3d9c73760b41a74d629f5d11b1ab28616
+        digest: sha256:dc2d74b28e4cf8984fa52af1f39bc7c3d9c73760b41a74d629f5d11b1ab28616
+        status: verified
+      - id: database
+        type: oci-image
+        reference: docker.io/library/postgres:15-alpine@sha256:fe0737ba566a2c5b2a28f34433c0a423261900ec17b9bf7ad115e1aae7e57f1b
+        digest: sha256:fe0737ba566a2c5b2a28f34433c0a423261900ec17b9bf7ad115e1aae7e57f1b
+        status: verified
+      - id: cache
+        type: oci-image
+        reference: docker.io/library/redis:6-alpine@sha256:ec5e187c913d422cdf60f4216a5fdfb95246792c6de6fe21ff5bed75cbfc8c23
+        digest: sha256:ec5e187c913d422cdf60f4216a5fdfb95246792c6de6fe21ff5bed75cbfc8c23
+        status: verified
+      - id: egress-proxy
+        type: oci-image
+        reference: docker.io/ubuntu/squid:latest@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+        digest: sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+        status: verified
+      - id: reverse-proxy
+        type: oci-image
+        reference: docker.io/library/nginx:latest@sha256:8541484afbc9c8a5a8a99b379568ebbc957f658583ec9448fc43104229c03cf8
+        digest: sha256:8541484afbc9c8a5a8a99b379568ebbc957f658583ec9448fc43104229c03cf8
+        status: verified
+      - id: vector-store
+        type: oci-image
+        reference: docker.io/semitechnologies/weaviate:1.27.0@sha256:53fa576934f8e2c9130dc3a61a0f9b7d9330fe0ff456ccb37db05d03b700abc9
+        digest: sha256:53fa576934f8e2c9130dc3a61a0f9b7d9330fe0ff456ccb37db05d03b700abc9
+        status: verified
+      governance:
+        licenseClass: source-available/custom-license
+        licenseObligations:
+        - license-review-required
+        - attribution
+        - branding-and-multitenancy-review
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 57dc7e0b2cdee6a4caad4266639ac2c76ed3848c
+        sourcePath: LICENSE
+        sha256: sha256:232cf91474932d5110ed304e53b6b742a58463857c571fae803fdf2ac36d7bb3
+        file: third_party/components/dify/evidence/1.10.1-fix.1/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:29Z'
+    langflow:
+      version: 1.8.1
+      channel: current
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: v1.8.1
+      sourceCommit: 0a6f7e015bf723d8fd346fe7d2544122b5d613a5
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/langflow/checkouts/1.8.1
+      treeSha256: sha256:cdc1d0675eb97a12849f45850d14724f7dc27c5da5f3c21a55205a673ee34620
+      image: docker.io/langflowai/langflow:1.8.1
+      digest: sha256:fe00d28c0f838215918ed63d991e066a111a6ef760c26e16b4976d69284e24a0
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - GHSA-v8hw-mh8c-jxfc
+      fixedIn:
+      - 1.9.0
+      evidence: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/langflow/1.8.1.lock.yaml
+      runtimeClosureDigest: sha256:caea0af855e06946d9dbfb6044ac11175fba5d429627c26b19bc1c357a9dde57
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/langflowai/langflow:1.8.1@sha256:fe00d28c0f838215918ed63d991e066a111a6ef760c26e16b4976d69284e24a0
+        digest: sha256:fe00d28c0f838215918ed63d991e066a111a6ef760c26e16b4976d69284e24a0
+        status: verified
+      - id: database
+        type: oci-image
+        reference: docker.io/library/postgres:16@sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5
+        digest: sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 0a6f7e015bf723d8fd346fe7d2544122b5d613a5
+        sourcePath: LICENSE
+        sha256: sha256:48d4a7496209a9e1f2f549384251b69319360c3a38127cf513473590be383359
+        file: third_party/components/langflow/evidence/1.8.1/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:29Z'
+    open-webui:
+      version: 0.9.6
+      channel: current
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: v0.9.6
+      sourceCommit: 1a97751e376e00a1897bc3679215ae1c7bd8fd42
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/open-webui/checkouts/0.9.6
+      treeSha256: sha256:1ac7ca37a96a3cf5d06ef9fba6b0070da4d39dfade454e1091260f35dbac3c64
+      image: ghcr.io/open-webui/open-webui:v0.9.6
+      digest: sha256:90eae5b419e40b4c3dd684582b2c83440b36f9ae2f6532c09639b2ba4ee65158
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2026-59216
+      - GHSA-74h3-cxq7-vc5q
+      fixedIn:
+      - 0.10.0
+      evidence: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/open-webui/0.9.6.lock.yaml
+      runtimeClosureDigest: sha256:1df26ded178756de18cf43b8767b181b15fa7f5321b2201b19ada1a8036aea0e
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: ghcr.io/open-webui/open-webui:v0.9.6@sha256:90eae5b419e40b4c3dd684582b2c83440b36f9ae2f6532c09639b2ba4ee65158
+        digest: sha256:90eae5b419e40b4c3dd684582b2c83440b36f9ae2f6532c09639b2ba4ee65158
+        status: verified
+      - id: ollama-provider
+        type: oci-image
+        reference: docker.io/ollama/ollama:0.17.0@sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+        digest: sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+        status: verified
+      governance:
+        licenseClass: source-available/custom-license
+        licenseObligations:
+        - license-review-required
+        - attribution
+        - branding-and-multitenancy-review
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 1a97751e376e00a1897bc3679215ae1c7bd8fd42
+        sourcePath: LICENSE
+        sha256: sha256:5f1bd74c48bf13ab0f82e177ad9e637313b92533d20ead2593d49347a47fc232
+        file: third_party/components/open-webui/evidence/0.9.6/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:30Z'
+    anythingllm:
+      version: 1.12.0
+      channel: current
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: v1.12.0
+      sourceCommit: f6f1c80042ed9fca2d43b0872baa4eaef812537f
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/anythingllm/checkouts/1.12.0
+      treeSha256: sha256:6eaa8a1b26122cd4012dbd12dd8c8382588b5edf98eebaf7265b90a230e9c7eb
+      image: docker.io/mintplexlabs/anythingllm:1.12.0
+      digest: sha256:4245dd11e0f94d4ee60e5639984fbce0e90b11b589b572ee8811749a218cd41b
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2026-41318
+      - GHSA-4q6m-qh3w-9gf5
+      fixedIn:
+      - 1.12.1
+      evidence: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-4q6m-qh3w-9gf5
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/anythingllm/1.12.0.lock.yaml
+      runtimeClosureDigest: sha256:fa2c029091f20a273dd2438713f1a349bb8c50188d85c62e965d3033fa38d0ef
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/mintplexlabs/anythingllm:1.12.0@sha256:4245dd11e0f94d4ee60e5639984fbce0e90b11b589b572ee8811749a218cd41b
+        digest: sha256:4245dd11e0f94d4ee60e5639984fbce0e90b11b589b572ee8811749a218cd41b
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: f6f1c80042ed9fca2d43b0872baa4eaef812537f
+        sourcePath: LICENSE
+        sha256: sha256:782d2dc18a1ed9028ca992520f42b2e0b6187807da0d14455b8ae608e2e5692e
+        file: third_party/components/anythingllm/evidence/1.12.0/upstream-license.snapshot
+        recordedAt: '2026-11-05T14:17:14Z'
+    librechat:
+      version: 0.8.2-rc1
+      channel: current
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: v0.8.2-rc1
+      sourceCommit: da108155663f8aaab4e9d83e8a45aba273f0f7aa
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/librechat/checkouts/0.8.2-rc1
+      treeSha256: sha256:9c20b74fb4e0e6a9093a30d25ccdb6b5ee9d6cabffd1dda73d33bdf041f46845
+      image: ghcr.io/danny-avila/librechat:v0.8.2-rc1
+      digest: sha256:546cc8b78353a82d3e3cee89c1328e99c69686fe6917a93a024eb685eff9a10d
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2026-22252
+      - GHSA-cxhj-j78r-p88f
+      fixedIn:
+      - 0.8.2-rc2
+      evidence: https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/librechat/0.8.2-rc1.lock.yaml
+      runtimeClosureDigest: sha256:2c386712c81037189733e7ee22d07b19461abfc49732f2319359acbc7b53e5b1
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: ghcr.io/danny-avila/librechat:v0.8.2-rc1@sha256:546cc8b78353a82d3e3cee89c1328e99c69686fe6917a93a024eb685eff9a10d
+        digest: sha256:546cc8b78353a82d3e3cee89c1328e99c69686fe6917a93a024eb685eff9a10d
+        status: verified
+      - id: database
+        type: oci-image
+        reference: docker.io/library/mongo:latest@sha256:e0ce8c35124d4a9f9785532d1f268f39e9728ffa1cb38f46fa482436424c4bd3
+        digest: sha256:e0ce8c35124d4a9f9785532d1f268f39e9728ffa1cb38f46fa482436424c4bd3
+        status: verified
+      - id: search
+        type: oci-image
+        reference: docker.io/getmeili/meilisearch:v1.12.3@sha256:4acfcbbb9e089aa1aac838cfda3fba7f07aaaef044c23da8acbe0ab741400dac
+        digest: sha256:4acfcbbb9e089aa1aac838cfda3fba7f07aaaef044c23da8acbe0ab741400dac
+        status: verified
+      - id: vector-store
+        type: oci-image
+        reference: docker.io/pgvector/pgvector:0.8.0-pg15-trixie@sha256:8809cfffff0082cf260c9ac752f1dd1afc77f6f0a55c4e6411321e78efc3d9a5
+        digest: sha256:8809cfffff0082cf260c9ac752f1dd1afc77f6f0a55c4e6411321e78efc3d9a5
+        status: verified
+      - id: rag-api
+        type: oci-image
+        reference: ghcr.io/danny-avila/librechat-rag-api-dev-lite:latest@sha256:f9f34c8ed6884b0ff9b17387e6174fed737dba29f21622ecb75604d82bc47bf8
+        digest: sha256:f9f34c8ed6884b0ff9b17387e6174fed737dba29f21622ecb75604d82bc47bf8
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: da108155663f8aaab4e9d83e8a45aba273f0f7aa
+        sourcePath: LICENSE
+        sha256: sha256:5e03ea42037f167747a673cca873970962bb36e4d538ade169c96d1c4b305fe8
+        file: third_party/components/librechat/evidence/0.8.2-rc1/upstream-license.snapshot
+        recordedAt: '2026-08-18T12:40:33Z'
+    ragflow:
+      version: 0.13.0
+      channel: current
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: v0.13.0
+      sourceCommit: 1d0a5606b2cb39962ca4ec0e38fcd59faeafee37
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/ragflow/checkouts/0.13.0
+      treeSha256: sha256:842708d83fa69c6716250c18b613958339f92ede880e9ab15d0337b1a4e30447
+      image: docker.io/infiniflow/ragflow:v0.13.0
+      digest: sha256:763080b2adba5ee1b5d616a90908504bfb4407f1b15b40b626bda7f1c9d32496
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - GHSA-wc5v-g79p-7hch
+      fixedIn:
+      - 0.14.1
+      evidence: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wc5v-g79p-7hch
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/ragflow/0.13.0.lock.yaml
+      runtimeClosureDigest: sha256:7813272be193108909b1c5428f8109e155111a134889bb917a58b07024c33646
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/infiniflow/ragflow:v0.13.0@sha256:763080b2adba5ee1b5d616a90908504bfb4407f1b15b40b626bda7f1c9d32496
+        digest: sha256:763080b2adba5ee1b5d616a90908504bfb4407f1b15b40b626bda7f1c9d32496
+        status: verified
+      - id: search
+        type: oci-image
+        reference: docker.elastic.co/elasticsearch/elasticsearch:8.11.3@sha256:2892d2363c3c12c5ed54c64faf89e3a19d633d8dd0d190d0bffe03035ff099b3
+        digest: sha256:2892d2363c3c12c5ed54c64faf89e3a19d633d8dd0d190d0bffe03035ff099b3
+        status: verified
+      - id: database
+        type: oci-image
+        reference: docker.io/library/mysql:8.0.39@sha256:ccb8f749bb5e59f9f8f03bf7282c7ef27a93a1814a24f0a8a926fb4e19b7fb97
+        digest: sha256:ccb8f749bb5e59f9f8f03bf7282c7ef27a93a1814a24f0a8a926fb4e19b7fb97
+        status: verified
+      - id: object-store
+        type: oci-image
+        reference: quay.io/minio/minio:RELEASE.2023-12-20T01-00-02Z@sha256:5702ea3614203466e8e6616469e460567dc0c82def5a024a90426b25ee4a4d23
+        digest: sha256:5702ea3614203466e8e6616469e460567dc0c82def5a024a90426b25ee4a4d23
+        status: verified
+      - id: cache
+        type: oci-image
+        reference: docker.io/library/redis:7.2.4@sha256:5a93f6b2e391b78e8bd3f9e7e1e1e06aeb5295043b4703fb88392835cec924a0
+        digest: sha256:5a93f6b2e391b78e8bd3f9e7e1e1e06aeb5295043b4703fb88392835cec924a0
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - notice
+        - attribution
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 1d0a5606b2cb39962ca4ec0e38fcd59faeafee37
+        sourcePath: LICENSE
+        sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+        file: third_party/components/ragflow/evidence/0.13.0/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:30Z'
+    onyx:
+      version: 0.3.62
+      channel: current
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: v0.3.62
+      sourceCommit: 1b41ec2b5025975fd38ee7f5143dda5e763dc694
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/onyx/checkouts/0.3.62
+      treeSha256: sha256:59ce44c7c85ed6c0c2f1f921aea44cdc9c3c5a7aa69b5cb177a7b4078be9afc6
+      image: docker.io/danswer/danswer-backend:v0.3.62
+      digest: sha256:ff51583b5d7fd0bcba2a849c4ae71c2d855317bfa1799a795d8e90570d2f18db
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2024-32881
+      - GHSA-xr9w-3ggr-hr6j
+      fixedIn:
+      - 0.3.63
+      evidence: https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-xr9w-3ggr-hr6j
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/onyx/0.3.62.lock.yaml
+      runtimeClosureDigest: sha256:daf27a51a5d8530e18bf17deb7c92572bf67593a42621d2bbf65555d6d579e6a
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/danswer/danswer-backend:v0.3.62@sha256:ff51583b5d7fd0bcba2a849c4ae71c2d855317bfa1799a795d8e90570d2f18db
+        digest: sha256:ff51583b5d7fd0bcba2a849c4ae71c2d855317bfa1799a795d8e90570d2f18db
+        status: verified
+      - id: web
+        type: oci-image
+        reference: docker.io/danswer/danswer-web-server:v0.3.62@sha256:0df8b9c71a22314b51a16548cd05c221628f6e48e26637c167227f585fd895e2
+        digest: sha256:0df8b9c71a22314b51a16548cd05c221628f6e48e26637c167227f585fd895e2
+        status: verified
+      - id: model-server
+        type: oci-image
+        reference: docker.io/danswer/danswer-model-server:v0.3.62@sha256:87f169043bc29ed5040543c927bae7b879df369006d8ca98850eb3ecec984489
+        digest: sha256:87f169043bc29ed5040543c927bae7b879df369006d8ca98850eb3ecec984489
+        status: verified
+      - id: database
+        type: oci-image
+        reference: docker.io/library/postgres:15.2-alpine@sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c
+        digest: sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c
+        status: verified
+      - id: search-index
+        type: oci-image
+        reference: docker.io/vespaengine/vespa:8.277.17@sha256:2c2051d7eafb2cf6a2511b2e21cc5b68047f53fcad80857026ebe137e0fadfd2
+        digest: sha256:2c2051d7eafb2cf6a2511b2e21cc5b68047f53fcad80857026ebe137e0fadfd2
+        status: verified
+      - id: reverse-proxy
+        type: oci-image
+        reference: docker.io/library/nginx:1.23.4-alpine@sha256:02ffd439b71d9ea9408e449b568f65c0bbbb94bebd8750f1d80231ab6496008e
+        digest: sha256:02ffd439b71d9ea9408e449b568f65c0bbbb94bebd8750f1d80231ab6496008e
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 1b41ec2b5025975fd38ee7f5143dda5e763dc694
+        sourcePath: LICENSE
+        sha256: sha256:8093b18f2ce6983559c2b886ee662127681f3ee9c9bddb870c56a198c562adbe
+        file: third_party/components/onyx/evidence/0.3.62/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:30Z'
+    lobehub:
+      version: 1.136.1
+      channel: current
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: v1.136.1
+      sourceCommit: ac75d30e0d675de7c8fd1539a67b907ff23d3119
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/lobehub/checkouts/1.136.1
+      treeSha256: sha256:4fbe04a39c262dc5db1c736ac4641a94602fdf4bbf0944d9bdc4491a80ec8834
+      image: docker.io/lobehub/lobe-chat:1.136.1
+      digest: sha256:0edcfbba4ab7e17ac34089917c57f47b7aa30aa45451cc5dc3db4eb384646b8a
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - GHSA-fgx4-p8xf-qhp9
+      fixedIn:
+      - 1.136.2
+      evidence: https://github.com/lobehub/lobehub/security/advisories/GHSA-fgx4-p8xf-qhp9
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/lobehub/1.136.1.lock.yaml
+      runtimeClosureDigest: sha256:45a166b0f2c5d97c06d6ab1b27913db47e6db16dd05cbb3b99f21b32d7760723
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/lobehub/lobe-chat:1.136.1@sha256:0edcfbba4ab7e17ac34089917c57f47b7aa30aa45451cc5dc3db4eb384646b8a
+        digest: sha256:0edcfbba4ab7e17ac34089917c57f47b7aa30aa45451cc5dc3db4eb384646b8a
+        status: verified
+      - id: database
+        type: oci-image
+        reference: docker.io/pgvector/pgvector:pg17@sha256:cf134a767f474095eeba57e0117be8e568e011a63f33fbf252f14c9b760f8e6f
+        digest: sha256:cf134a767f474095eeba57e0117be8e568e011a63f33fbf252f14c9b760f8e6f
+        status: verified
+      - id: object-store
+        type: oci-image
+        reference: docker.io/minio/minio:RELEASE.2025-04-22T22-12-26Z@sha256:a1ea29fa28355559ef137d71fc570e508a214ec84ff8083e39bc5428980b015e
+        digest: sha256:a1ea29fa28355559ef137d71fc570e508a214ec84ff8083e39bc5428980b015e
+        status: verified
+      - id: sso
+        type: oci-image
+        reference: docker.io/casbin/casdoor:v2.13.0@sha256:166fd803725ab488114d8a558a71ab50ca79b25b762feb3f5793c9a43ed73cdd
+        digest: sha256:166fd803725ab488114d8a558a71ab50ca79b25b762feb3f5793c9a43ed73cdd
+        status: verified
+      - id: metasearch
+        type: oci-image
+        reference: docker.io/searxng/searxng:latest@sha256:3aed6b4bfb4e6a2b3b94c890dafb3f35cb2588493b83818434aa260e8bdeb4d4
+        digest: sha256:3aed6b4bfb4e6a2b3b94c890dafb3f35cb2588493b83818434aa260e8bdeb4d4
+        status: verified
+      governance:
+        licenseClass: source-available/custom-license
+        licenseObligations:
+        - license-review-required
+        - attribution
+        - branding-and-multitenancy-review
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: ac75d30e0d675de7c8fd1539a67b907ff23d3119
+        sourcePath: LICENSE
+        sha256: sha256:790a8c42f10beb4f5e9122e05a8e65d5522de49f89ac69cd31063c0f2be93ea4
+        file: third_party/components/lobehub/evidence/1.136.1/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:30Z'
+    langgraph:
+      version: 2.1.1
+      channel: current
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: checkpoint==2.1.1
+      sourceCommit: 71dc92b3499b380d6009333e4553d89de6db9bfe
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/langgraph/checkouts/2.1.1
+      treeSha256: sha256:586d5c2b932d6ad56f395f82e1be72a95f9690891c63f5d885a9c50be1eef174
+      image: localhost:5001/oa/langgraph-checkpoint:2.1.1
+      digest: sha256:552095623e7d3e8bbb5c7853c7136b7075728893d416ed99f94a52e0584eb472
+      artifact: https://files.pythonhosted.org/packages/4c/dd/64686797b0927fb18b290044be12ae9d4df01670dce6bb2498d5ab65cb24/langgraph_checkpoint-2.1.1-py3-none-any.whl
+      artifactDigest: sha256:5a779134fd28134a9a83d078be4450bbf0e0c79fdf5e992549658899e6fc5ea7
+      artifactFile: third_party/components/langgraph/artifacts/2.1.1/langgraph_checkpoint-2.1.1-py3-none-any.whl
+      bugRefs:
+      - GHSA-wwqv-p2pp-99h5
+      fixedIn:
+      - 3.0.0
+      evidence: https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/langgraph/2.1.1.lock.yaml
+      runtimeClosureDigest: sha256:0ad9c9ab7a7340e780ec4a2674dde950cef788f5831847e0a1cf793a20157027
+      runtimeArtifacts:
+      - id: release-artifact
+        type: release-artifact
+        reference: https://files.pythonhosted.org/packages/4c/dd/64686797b0927fb18b290044be12ae9d4df01670dce6bb2498d5ab65cb24/langgraph_checkpoint-2.1.1-py3-none-any.whl
+        digest: sha256:5a779134fd28134a9a83d078be4450bbf0e0c79fdf5e992549658899e6fc5ea7
+        status: verified
+      - id: primary-runtime
+        type: oci-image
+        reference: localhost:5001/oa/langgraph-checkpoint:2.1.1@sha256:552095623e7d3e8bbb5c7853c7136b7075728893d416ed99f94a52e0584eb472
+        digest: sha256:552095623e7d3e8bbb5c7853c7136b7075728893d416ed99f94a52e0584eb472
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 71dc92b3499b380d6009333e4553d89de6db9bfe
+        sourcePath: LICENSE
+        sha256: sha256:d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7
+        file: third_party/components/langgraph/evidence/2.1.1/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:30Z'
+    praisonai:
+      version: v4.6.33
+      channel: current
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: v4.6.33
+      sourceCommit: dfbb8d78ec7e8dc7118bc722ab1b2524bc98ddab
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/praisonai/checkouts/v4.6.33
+      treeSha256: sha256:5ba9474d3df88786dbb3210999eb2365c1631c8fc0976dee9fecf432e946cc2d
+      image: localhost:5001/oa/praisonai:4.6.33
+      digest: sha256:5f841e06e1eeddb9b59118ea8041420130ad80d98197f5c7e81b9abca83a833b
+      artifact: https://files.pythonhosted.org/packages/97/8e/187dd3b6e00207ea5eea6b90c58bb0ef7ab1208258dd9b30ed0b7c2f91e0/praisonai-4.6.33-py3-none-any.whl
+      artifactDigest: sha256:01e48b8b6b8868c19d3f92165b070db0a099af6c194ea4a4119cfb148489948d
+      artifactFile: third_party/components/praisonai/artifacts/v4.6.33/praisonai-4.6.33-py3-none-any.whl
+      bugRefs:
+      - CVE-2026-47393
+      - GHSA-8444-4fhq-fxpq
+      fixedIn:
+      - v4.6.40
+      evidence: https://github.com/advisories/GHSA-8444-4fhq-fxpq
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/praisonai/v4.6.33.lock.yaml
+      runtimeClosureDigest: sha256:6adcdd99127b2443ae5bd170bf21a579c5fa823356cf910db27acf7e4a40a2b4
+      runtimeArtifacts:
+      - id: release-artifact
+        type: release-artifact
+        reference: https://files.pythonhosted.org/packages/97/8e/187dd3b6e00207ea5eea6b90c58bb0ef7ab1208258dd9b30ed0b7c2f91e0/praisonai-4.6.33-py3-none-any.whl
+        digest: sha256:01e48b8b6b8868c19d3f92165b070db0a099af6c194ea4a4119cfb148489948d
+        status: verified
+      - id: primary-runtime
+        type: oci-image
+        reference: localhost:5001/oa/praisonai:4.6.33@sha256:5f841e06e1eeddb9b59118ea8041420130ad80d98197f5c7e81b9abca83a833b
+        digest: sha256:5f841e06e1eeddb9b59118ea8041420130ad80d98197f5c7e81b9abca83a833b
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: dfbb8d78ec7e8dc7118bc722ab1b2524bc98ddab
+        sourcePath: LICENSE
+        sha256: sha256:92abc5cac5659c5c583aed07c427b61e5999989b5d98d18ec56451913f53b167
+        file: third_party/components/praisonai/evidence/v4.6.33/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:30Z'
+    langroid:
+      version: 0.62.0
+      channel: switchableBuggyVersions
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: 0.62.0
+      sourceCommit: 290ea180212619f3a60e9af0a30fe6b9432af0db
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/langroid/checkouts/0.62.0
+      treeSha256: sha256:fd977d5a3e2fb47a22d67fcabb641e1f524a748f19109b2ec0d834e8a1eab3e1
+      image: localhost:5001/oa/langroid:0.62.0
+      digest: sha256:4dc8bf00a2b353445d8e183b262f8ccbeec62babbb5b259e3e0e32e9ce101f67
+      artifact: https://files.pythonhosted.org/packages/26/77/59e8f48a0429f2050c24de458360f448a6912a31252381b1d8949235cb61/langroid-0.62.0-py3-none-any.whl
+      artifactDigest: sha256:5f2702bec4b1a5a4befaec66243307b781ffb014c903c92899307b2c69021e72
+      artifactFile: third_party/components/langroid/artifacts/0.62.0/langroid-0.62.0-py3-none-any.whl
+      bugRefs:
+      - CVE-2026-50181
+      fixedIn:
+      - 0.64.0
+      evidence: https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/langroid/0.62.0.lock.yaml
+      runtimeClosureDigest: sha256:b7a6a291de79afa01ebd3d145d7a8777965caa96dcedb9a2c6a5954246f36d4a
+      runtimeArtifacts:
+      - id: release-artifact
+        type: release-artifact
+        reference: https://files.pythonhosted.org/packages/26/77/59e8f48a0429f2050c24de458360f448a6912a31252381b1d8949235cb61/langroid-0.62.0-py3-none-any.whl
+        digest: sha256:5f2702bec4b1a5a4befaec66243307b781ffb014c903c92899307b2c69021e72
+        status: verified
+      - id: primary-runtime
+        type: oci-image
+        reference: localhost:5001/oa/langroid:0.62.0@sha256:4dc8bf00a2b353445d8e183b262f8ccbeec62babbb5b259e3e0e32e9ce101f67
+        digest: sha256:4dc8bf00a2b353445d8e183b262f8ccbeec62babbb5b259e3e0e32e9ce101f67
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        file: third_party/components/langroid/evidence/0.62.0/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:30Z'
+        sha256: sha256:12055bbc0e9549881496f0b746f3ca7a14a0ecc15ac560ec16eccb3ac3cf7c98
+        sourceIdentity: 290ea180212619f3a60e9af0a30fe6b9432af0db
+        sourcePath: LICENSE
+    n8n:
+      version: 2.29.7
+      channel: current
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: n8n@2.29.7
+      sourceCommit: 60109bba8cae51bdb60615a41552cebf397b7438
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/n8n/checkouts/2.29.7
+      treeSha256: sha256:3f325dca6468cc84ea2e53db32e7002d0304c54ac071cfcaf08edb5e24894447
+      image: docker.n8n.io/n8nio/n8n:2.29.7
+      digest: sha256:6db59d74350a4fd627e120098b02b909d6f521feb75ac465b00bac1970520033
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - GHSA-gq66-9cw5-j5jm
+      fixedIn:
+      - 2.29.8
+      evidence: https://github.com/n8n-io/n8n/security/advisories/GHSA-gq66-9cw5-j5jm
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/n8n/2.29.7.lock.yaml
+      runtimeClosureDigest: sha256:7f16e71869709f18973c8cc15cdb9f80440deaf0453e51f930017da9d86b1ddd
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.n8n.io/n8nio/n8n:2.29.7@sha256:6db59d74350a4fd627e120098b02b909d6f521feb75ac465b00bac1970520033
+        digest: sha256:6db59d74350a4fd627e120098b02b909d6f521feb75ac465b00bac1970520033
+        status: verified
+      governance:
+        licenseClass: source-available/custom-license
+        licenseObligations:
+        - internal-use-only
+        - license-text
+        - copyright-notice
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: 60109bba8cae51bdb60615a41552cebf397b7438
+        sourcePath: LICENSE.md
+        sha256: sha256:d2f621f59aa4c10eab79b6333e59d9d3d5b53307dcfd16dbd75e40e679e84965
+        file: third_party/components/n8n/evidence/2.29.7/upstream-license.snapshot
+        recordedAt: '2026-08-18T12:30:36Z'
+    autogen-studio:
+      version: 0.4.2.1
+      channel: current
+      category: llm-agent-application
+      ratioCount: true
+      sourceRef: autogenstudio-0.4.2.1
+      sourceCommit: null
+      sourceArchive: https://files.pythonhosted.org/packages/51/ca/0fe94d4869625835c87e64d3af4b7b449c1710d03c067d4611e6ce14aaad/autogenstudio-0.4.2.1.tar.gz
+      sourceArchiveChecksum: sha256:a209a34ad842d508a99c0d13e50ad5422ffdb85b8890b5aca58d8b156686601c
+      checkout: third_party/components/autogen-studio/checkouts/0.4.2.1
+      treeSha256: sha256:74131e1623f411591fcffee2a9031be9a5563e5390a921b7cdfcdc4c2c217524
+      image: localhost:5001/oa/autogen-studio:0.4.2.1
+      digest: sha256:cc52fc006f5097f1e6a9ee3850455ea327f72d31893ce082d28fe51f952a7838
+      artifact: https://files.pythonhosted.org/packages/f0/00/3f514458f798e99b92a940a678b119d09abf22ce22d172152fc273e45c34/autogenstudio-0.4.2.1-py3-none-any.whl
+      artifactDigest: sha256:9eb381c8bad87c724e9bd0e68c8502ead21923973be9e4f5096dc008ab5f0fb6
+      artifactFile: third_party/components/autogen-studio/artifacts/0.4.2.1/autogenstudio-0.4.2.1-py3-none-any.whl
+      bugRefs:
+      - GitHub-6580
+      fixedIn:
+      - 0.4.2.2
+      evidence: https://github.com/microsoft/autogen/issues/6580
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/autogen-studio/0.4.2.1.lock.yaml
+      runtimeClosureDigest: sha256:267a4c7635fb81c2f542e0747caad38c70922c35d3dc7d419a901c7b0fa306c9
+      runtimeArtifacts:
+      - id: release-artifact
+        type: release-artifact
+        reference: https://files.pythonhosted.org/packages/f0/00/3f514458f798e99b92a940a678b119d09abf22ce22d172152fc273e45c34/autogenstudio-0.4.2.1-py3-none-any.whl
+        digest: sha256:9eb381c8bad87c724e9bd0e68c8502ead21923973be9e4f5096dc008ab5f0fb6
+        status: verified
+      - id: primary-runtime
+        type: oci-image
+        reference: localhost:5001/oa/autogen-studio:0.4.2.1@sha256:cc52fc006f5097f1e6a9ee3850455ea327f72d31893ce082d28fe51f952a7838
+        digest: sha256:cc52fc006f5097f1e6a9ee3850455ea327f72d31893ce082d28fe51f952a7838
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - copyright-notice
+        - license-text
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        licenseSnapshotCommit: null
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: sha256:a209a34ad842d508a99c0d13e50ad5422ffdb85b8890b5aca58d8b156686601c
+        sourcePath: autogenstudio-0.4.2.1/LICENSE-CODE
+        sha256: sha256:c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+        file: third_party/components/autogen-studio/evidence/0.4.2.1/upstream-license.snapshot
+        recordedAt: '2026-08-18T11:43:51Z'
+    grafana:
+      version: 11.2.0
+      channel: current
+      category: traditional-supporting
+      ratioCount: true
+      sourceRef: v11.2.0
+      sourceCommit: c57667e4481563f5e6cf945b03bc0626caa4dbeb
+      sourceArchive: null
+      sourceArchiveChecksum: null
+      checkout: third_party/components/grafana/checkouts/11.2.0
+      treeSha256: sha256:913a0cb540889af962c12e6e6d2b4b4d867e8b52cfc88dee31d0f453727d35b1
+      image: docker.io/grafana/grafana:11.2.0
+      digest: sha256:408afb9726de5122b00a2576763a8a57a3c86d5b0eff5305bc994ceb3eb96c3f
+      artifact: null
+      artifactDigest: null
+      artifactFile: null
+      bugRefs:
+      - CVE-2024-9264
+      fixedIn:
+      - 11.2.2+security-01
+      evidence: https://grafana.com/security/security-advisories/cve-2024-9264/
+      verificationStatus: verified
+      runtimeClosure: third_party/runtime-closures/grafana/11.2.0.lock.yaml
+      runtimeClosureDigest: sha256:fa561e8cc1350267470582df3d8d1c108f1f8e99d55bf3ecaeccf6f8def5f288
+      runtimeArtifacts:
+      - id: primary-runtime
+        type: oci-image
+        reference: docker.io/grafana/grafana:11.2.0@sha256:408afb9726de5122b00a2576763a8a57a3c86d5b0eff5305bc994ceb3eb96c3f
+        digest: sha256:408afb9726de5122b00a2576763a8a57a3c86d5b0eff5305bc994ceb3eb96c3f
+        status: verified
+      governance:
+        licenseClass: osi-approved
+        licenseObligations:
+        - notice
+        - attribution
+        licenseApproval: approved
+        approvalOwner: oa_ai_reviewer
+        approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+      licenseSnapshot:
+        sourceIdentity: c57667e4481563f5e6cf945b03bc0626caa4dbeb
+        sourcePath: LICENSE
+        sha256: sha256:0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
+        file: third_party/components/grafana/evidence/11.2.0/upstream-license.snapshot
+        recordedAt: '2026-11-17T11:17:44Z'

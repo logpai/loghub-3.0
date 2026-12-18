@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: praisonai
+  version: 4.6.57
+spec:
+  source: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+  finalUrl: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+  contentType: text/html; charset=utf-8
+  sha256: sha256:cbd68a3ab4fddbbc07fa40a4859993062235cadffdf1b36a0f0650c64261af33
+  size: 1065503
+  acquiredAt: '2026-11-17T03:27:48Z'
+  file: third_party/components/praisonai/evidence/4.6.57/upstream-evidence.snapshot

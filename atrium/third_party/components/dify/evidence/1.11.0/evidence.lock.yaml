@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: dify
+  version: 1.11.0
+spec:
+  source: https://github.com/langgenius/dify/pull/29425
+  finalUrl: https://github.com/langgenius/dify/pull/29425
+  contentType: text/html; charset=utf-8
+  sha256: sha256:792129465f7a4ffbc6aa1533e4a81021faa344cbd65f41fd6ec633120d7e55d8
+  size: 367734
+  acquiredAt: '2026-08-18T12:13:48Z'
+  file: third_party/components/dify/evidence/1.11.0/upstream-evidence.snapshot

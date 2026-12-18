@@ -1,0 +1,19 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: autogen-studio
+  version: 0.4.2.1
+spec:
+  status: verified
+  artifacts:
+  - id: release-artifact
+    type: release-artifact
+    reference: https://files.pythonhosted.org/packages/f0/00/3f514458f798e99b92a940a678b119d09abf22ce22d172152fc273e45c34/autogenstudio-0.4.2.1-py3-none-any.whl
+    digest: sha256:9eb381c8bad87c724e9bd0e68c8502ead21923973be9e4f5096dc008ab5f0fb6
+    status: verified
+  - id: primary-runtime
+    type: oci-image
+    reference: localhost:5001/oa/autogen-studio:0.4.2.1
+    digest: sha256:cc52fc006f5097f1e6a9ee3850455ea327f72d31893ce082d28fe51f952a7838
+    status: verified
+  dynamicInstallAllowed: false

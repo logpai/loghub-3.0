@@ -1,0 +1,18 @@
+{
+ "doctype": "DocType", "editable_grid": 1, "engine": "InnoDB",
+ "field_order": ["sequence", "step_code", "candidate_role", "candidate_group", "manager_level", "parallel", "approval_rule", "amount_min", "amount_max", "allow_delegation", "sla_hours"],
+ "fields": [
+  {"fieldname": "sequence", "fieldtype": "Int", "in_list_view": 1, "label": "Sequence", "reqd": 1},
+  {"fieldname": "step_code", "fieldtype": "Data", "in_list_view": 1, "label": "Step Code", "reqd": 1},
+  {"fieldname": "candidate_role", "fieldtype": "Link", "in_list_view": 1, "label": "Candidate Role", "options": "Role"},
+  {"fieldname": "candidate_group", "fieldtype": "Data", "label": "Candidate Group"},
+  {"default": "0", "fieldname": "manager_level", "fieldtype": "Int", "label": "Manager Level"},
+  {"default": "0", "fieldname": "parallel", "fieldtype": "Check", "label": "Parallel"},
+  {"default": "ALL", "fieldname": "approval_rule", "fieldtype": "Select", "label": "Approval Rule", "options": "ALL\nANY", "reqd": 1},
+  {"fieldname": "amount_min", "fieldtype": "Currency", "label": "Minimum Amount"},
+  {"fieldname": "amount_max", "fieldtype": "Currency", "label": "Maximum Amount"},
+  {"default": "1", "fieldname": "allow_delegation", "fieldtype": "Check", "label": "Allow Delegation"},
+  {"default": "24", "fieldname": "sla_hours", "fieldtype": "Int", "label": "SLA Hours", "non_negative": 1}
+ ],
+ "istable": 1, "module": "OA Hub", "name": "OA Approval Template Step", "permissions": []
+}

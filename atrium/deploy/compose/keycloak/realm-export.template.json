@@ -1,0 +1,330 @@
+{
+ "realm": "oa",
+ "displayName": "OA Platform",
+ "enabled": true,
+ "internationalizationEnabled": true,
+ "supportedLocales": [
+  "en-US"
+ ],
+ "defaultLocale": "en-US",
+ "registrationAllowed": false,
+ "resetPasswordAllowed": true,
+ "rememberMe": false,
+ "bruteForceProtected": true,
+ "roles": {
+  "realm": [
+   {
+    "name": "oa_employee",
+    "description": "Ordinary employee"
+   },
+   {
+    "name": "oa_manager",
+    "description": "Department manager"
+   },
+   {
+    "name": "oa_hr",
+    "description": "HR approver"
+   },
+   {
+    "name": "oa_finance",
+    "description": "Finance approver"
+   },
+   {
+    "name": "oa_legal",
+    "description": "Legal approver"
+   },
+   {
+    "name": "oa_procurement",
+    "description": "Procurement approver"
+   },
+   {
+    "name": "oa_seal_admin",
+    "description": "Corporate seal administrator"
+   },
+   {
+    "name": "oa_auditor",
+    "description": "Read-only auditor"
+   },
+   {
+    "name": "oa_platform_admin",
+    "description": "Platform operations administrator"
+   },
+   {
+    "name": "oa_business_admin",
+    "description": "OA business configuration administrator"
+   },
+   {
+    "name": "oa_ai_user",
+    "description": "Use approved informational and draft assistants"
+   },
+   {
+    "name": "oa_ai_builder",
+    "description": "Configure unpublished lab workflows"
+   },
+   {
+    "name": "oa_ai_reviewer",
+    "description": "Review prompts, knowledge grants, and tool policies"
+   },
+   {
+    "name": "oa_ai_operator",
+    "description": "Operate AI infrastructure without business-data authority"
+   },
+   {
+    "name": "oa_ai_security",
+    "description": "Approve isolated vulnerability reproductions"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "name": "org",
+   "subGroups": [
+    {
+     "name": "acme",
+     "subGroups": [
+      {
+       "name": "finance"
+      },
+      {
+       "name": "hr"
+      },
+      {
+       "name": "legal"
+      },
+      {
+       "name": "procurement"
+      },
+      {
+       "name": "technology"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "users": [
+  {
+   "username": "alice",
+   "email": "alice@example.test",
+   "firstName": "Alice",
+   "lastName": "Researcher",
+   "enabled": true,
+   "emailVerified": true,
+   "attributes": {
+    "tenant_id": [
+     "acme"
+    ],
+    "department_ids": [
+     "technology"
+    ]
+   },
+   "realmRoles": [
+    "oa_employee",
+    "oa_ai_user"
+   ],
+   "groups": [
+    "/org/acme/technology"
+   ],
+   "credentials": [
+    {
+     "type": "password",
+     "value": "__OA_DEMO_USER_PASSWORD__",
+     "temporary": false
+    }
+   ]
+  }
+ ],
+ "clients": [
+  {
+   "clientId": "oa-frappe-web",
+   "name": "OA Frappe Web",
+   "protocol": "openid-connect",
+   "publicClient": false,
+   "secret": "__OA_FRAPPE_CLIENT_SECRET__",
+   "standardFlowEnabled": true,
+   "directAccessGrantsEnabled": false,
+   "redirectUris": [
+    "https://oa.example.test/api/method/frappe.integrations.oauth2_logins.custom/keycloak"
+   ],
+   "webOrigins": [
+    "https://oa.example.test"
+   ]
+  },
+  {
+   "clientId": "oa-nextcloud-web",
+   "name": "OA Nextcloud Web",
+   "protocol": "openid-connect",
+   "publicClient": false,
+   "secret": "__OA_NEXTCLOUD_CLIENT_SECRET__",
+   "standardFlowEnabled": true,
+   "directAccessGrantsEnabled": false,
+   "redirectUris": [
+    "https://files.example.test/apps/user_oidc/code"
+   ],
+   "webOrigins": [
+    "https://files.example.test"
+   ],
+   "protocolMappers": [
+    {
+     "name": "nextcloud-audience",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-audience-mapper",
+     "config": {
+      "included.client.audience": "oa-nextcloud-web",
+      "access.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "oa-apisix-api",
+   "name": "OA APISIX API",
+   "protocol": "openid-connect",
+   "publicClient": false,
+   "secret": "__OA_APISIX_CLIENT_SECRET__",
+   "bearerOnly": true,
+   "standardFlowEnabled": false,
+   "directAccessGrantsEnabled": false
+  },
+  {
+   "clientId": "oa-integration-service",
+   "name": "OA Integration Service",
+   "protocol": "openid-connect",
+   "publicClient": false,
+   "secret": "__OA_INTEGRATION_CLIENT_SECRET__",
+   "serviceAccountsEnabled": true,
+   "standardFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "protocolMappers": [
+    {
+     "name": "groups",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-group-membership-mapper",
+     "config": {
+      "full.path": "true",
+      "access.token.claim": "true",
+      "claim.name": "groups",
+      "id.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "department_ids",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "department_ids",
+      "multivalued": "true",
+      "access.token.claim": "true",
+      "claim.name": "department_ids",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "audience",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-audience-mapper",
+     "config": {
+      "included.client.audience": "oa-apisix-api",
+      "access.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "oa-cli-test",
+   "name": "OA CLI Test",
+   "protocol": "openid-connect",
+   "publicClient": true,
+   "standardFlowEnabled": true,
+   "directAccessGrantsEnabled": true,
+   "redirectUris": [
+    "http://127.0.0.1:18080/callback"
+   ],
+   "webOrigins": [
+    "http://127.0.0.1:18080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256"
+   },
+   "protocolMappers": [
+    {
+     "name": "api-audience",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-audience-mapper",
+     "config": {
+      "included.client.audience": "oa-apisix-api",
+      "access.token.claim": "true"
+     }
+    },
+    {
+     "name": "groups",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-group-membership-mapper",
+     "config": {
+      "full.path": "true",
+      "access.token.claim": "true",
+      "claim.name": "groups"
+     }
+    },
+    {
+     "name": "department-ids",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "department_ids",
+      "multivalued": "true",
+      "access.token.claim": "true",
+      "claim.name": "department_ids",
+      "jsonType.label": "String"
+     }
+    },
+    {
+     "name": "tenant-id",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "tenant_id",
+      "access.token.claim": "true",
+      "claim.name": "tenant_id",
+      "jsonType.label": "String"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "oa-rabbitmq-management",
+   "name": "RabbitMQ Management (OAuth2)",
+   "protocol": "openid-connect",
+   "publicClient": false,
+   "secret": "__OA_RABBITMQ_OAUTH_CLIENT_SECRET__",
+   "standardFlowEnabled": true,
+   "directAccessGrantsEnabled": true,
+   "redirectUris": [
+    "http://rabbitmq:15672/cgi-bin/*",
+    "http://localhost:15672/cgi-bin/*"
+   ],
+   "webOrigins": [
+    "http://rabbitmq:15672",
+    "http://localhost:15672"
+   ]
+  },
+  {
+   "clientId": "oa-lobehub",
+   "name": "LobeHub Server (OIDC)",
+   "protocol": "openid-connect",
+   "publicClient": false,
+   "secret": "__OA_LOBEHUB_OIDC_CLIENT_SECRET__",
+   "standardFlowEnabled": true,
+   "directAccessGrantsEnabled": false,
+   "redirectUris": [
+    "http://lobehub:3210/api/auth/callback/keycloak"
+   ],
+   "webOrigins": [
+    "http://lobehub:3210"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: ExperimentProfile
+metadata: {name: vulnerable-fault}
+spec:
+  profile: k8s-lab-vulnerable-fault
+  selectionPolicy: locked-vulnerable-all-with-fault
+  requiresTarget: true
+  requiresFault: true
+  isolation:
+    projectPerRun: true
+    volumesPerRun: true
+    secretsPerRun: true
+    syntheticDataOnly: true
+    denyPublicIngress: true

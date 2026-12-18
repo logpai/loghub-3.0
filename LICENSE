@@ -1,0 +1,17 @@
+LICENSE OF LOGHUB-3.0
+
+You may use and share the Loghub-3.0 datasets free of charge for research
+or academic work. This includes the reference tables and the recordings
+distributed through the Loghub-3.0 releases.
+
+When using or distributing the datasets, credit Loghub-3.0 and link to
+https://github.com/logpai/loghub-3.0. Cite the following work where applicable.
+
+Shihao Weng, Jiongchi Yu, Yang Feng, Jinyang Liu, Zhihan Jiang, Xinfeng Li,
+Yang Liu, and Michael R. Lyu. Loghub-3.0: A Large-Scale SWE-Aligned
+Observability Benchmark for Agentic Cloud Systems.
+
+Include this license notice with every copy of the datasets.
+
+The project's original software is governed by LICENSE-CODE.
+Third-party materials retain their respective licenses.

@@ -1,0 +1,69 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: apache-apisix-forward-auth
+spec:
+  component: apache-apisix
+  defectRefs: [CVE-2024-32638]
+  capability: External Authorization Policy
+  executor: apache_apisix_forward_auth_headers_v1
+  safetyClass: read-only
+  interface: product-route
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the apache-apisix component.
+  - The per-run stack environment provides the APISIX Admin API key.
+  fixture:
+    synthetic: true
+    description: Lab-only route with the forward-auth plugin and a synthetic authorization service recording subrequest headers.
+    credentialScope: scenario-scoped
+    data:
+      marker: oa-lab-fa-marker
+      routePath: oa-lab-forward-auth
+  trigger:
+    operation: probe_forward_auth
+    input: raw GET with a Content-Length header routed through the forward-auth lab route
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 900
+  vulnerableExpectation:
+    observables:
+    - name: length_forwarded
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: length_forwarded
+      condition: equals
+      value: 'false'
+    - name: expect_forwarded
+      condition: equals
+      value: 'false'
+  observables: [length_forwarded, expect_forwarded, marker_forwarded]
+  accessPolicy:
+    allowedHosts: [apisix, integration]
+    allowedPaths:
+    - /apisix/admin/routes/*
+    - /oa-lab-forward-auth/*
+    - /auth
+    allowedMethods: [GET, PUT, DELETE]
+    maxRequests: 8
+  timeoutSeconds: 180
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 90
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Delete the oa-lab-forward-auth route via the Admin API, run tools/profilectl cleanup --run-id <runId>, and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

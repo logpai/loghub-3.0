@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 144" role="img" aria-labelledby="title desc">
+  <title id="title">Loghub-3.0</title>
+  <desc id="desc">Three log lines branch into commit nodes, flanked by two sets of paired traces.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".24">
+      <stop stop-color="#111d3d"/>
+      <stop offset=".45" stop-color="#0c142a"/>
+      <stop offset="1" stop-color="#0b2033"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#7075ff"/>
+      <stop offset=".48" stop-color="#43b9ff"/>
+      <stop offset="1" stop-color="#4df6d4"/>
+    </linearGradient>
+    <linearGradient id="version" gradientUnits="userSpaceOnUse" x1="244" x2="363">
+      <stop stop-color="#72baff"/>
+      <stop offset="1" stop-color="#5ef1d0"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#637fff" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#63b8ff" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#99cdff" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="aqua">
+      <stop stop-color="#27ebc6" stop-opacity=".75"/>
+      <stop offset=".5" stop-color="#2ec8f1" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#b1f4ff" stop-opacity=".04"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".9" fill="#adcaff" opacity=".2"/>
+    </pattern>
+    <clipPath id="panel"><rect width="960" height="144" rx="16"/></clipPath>
+    <g id="traces" fill="none" stroke-width="1.7" stroke-linecap="round">
+      <path d="M-4 24H80C112 24 110 56 142 56H232M-4 104H61C93 104 93 72 125 72H224"/>
+      <path opacity=".42" d="M-4 8H91C123 8 123 40 155 40H248M-4 120H72C104 120 104 88 136 88H220"/>
+      <path d="M-4 56H38C76 56 88 120 129 120H185" opacity=".62"/>
+      <path stroke-dasharray="6 7" d="M-4 72H47C85 72 96 136 135 136H203" opacity=".55"/>
+    </g>
+  </defs>
+  <g clip-path="url(#panel)">
+    <rect width="960" height="144" fill="url(#sky)"/>
+    <path fill="url(#dots)" d="M0 0H240V144H0ZM720 0H960V144H720Z"/>
+    <use href="#traces" stroke="url(#fade)"/>
+    <use href="#traces" transform="translate(960 144) rotate(180)" stroke="url(#aqua)"/>
+    <g fill="#112449" stroke="#95aeff" stroke-width="2">
+      <circle cx="40" cy="24" r="4"/>
+      <circle cx="142" cy="56" r="4"/>
+      <circle cx="62" cy="104" r="4"/>
+    </g>
+    <g fill="#09293e" stroke="#58dccc" stroke-width="2">
+      <circle cx="912" cy="120" r="4"/>
+      <circle cx="818" cy="88" r="4"/>
+      <circle cx="899" cy="40" r="4"/>
+    </g>
+  </g>
+  <!-- The three rows share a branch with two commit nodes. -->
+  <g id="symbol" transform="translate(250 34)" fill="none" stroke="url(#ink)" stroke-width="8.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 15H32C46 15 43 38 57 38M8 38H26M8 61H32C46 61 43 38 57 38H59"/>
+    <circle cx="64" cy="38" r="9" fill="#0e192f" stroke="#56e8dc" stroke-width="6"/>
+    <circle cx="64" cy="12" r="5" fill="#57e4e1" stroke="none"/>
+  </g>
+  <!-- Outlined lettering keeps the wordmark consistent across platforms. -->
+  <g id="wordmark" transform="translate(346 46)" fill="#f6faff" fill-rule="evenodd">
+    <path d="M0 2H10V40H32V49H0Z"/>
+    <path d="M52 12a19 19 0 1 1 0 38 19 19 0 1 1 0-38ZM52 20.5a9.5 10.5 0 1 0 0 21 9.5 10.5 0 1 0 0-21Z"/>
+    <path d="M102.5 13H112V47C112 59 105 66 93 66C86 66 80 64 75 60L80 53C84 56 88 57.5 93 57.5C99 57.5 102.5 54 102.5 48V44C100 47 96 49 91 49C81 49 74 41 74 30.5S81 12 91 12C96 12 100 14 102.5 17ZM93.5 20.5a9.5 10 0 1 0 0 20 9.5 10 0 1 0 0-20Z"/>
+    <path d="M119 0H129V17C132 13.5 135.5 12 140 12C148 12 153 17.5 153 26.5V49H143V28C143 23 140.5 20.5 136.5 20.5C132 20.5 129 23.8 129 29V49H119Z"/>
+    <path d="M159 13H169V34C169 39 171.5 41.5 175.5 41.5C180 41.5 183 38.2 183 33V13H193V49H183V45C180 48.5 176.5 50 172 50C164 50 159 44.5 159 35.5Z"/>
+    <path d="M200 0H210V17C212.5 14 216.5 12 221 12C231 12 238 20.5 238 31S231 50 221 50C216.5 50 212.5 48 210 45V49H200ZM219 20.5a9.5 10.5 0 1 0 0 21 9.5 10.5 0 1 0 0-21Z"/>
+    <g fill="url(#version)">
+      <path d="M244 25H261V33H244Z"/>
+      <path d="M268 2H301V9L289 21C298 22 303 27 303 35C303 44 295.5 50 285 50C277 50 270.5 47 266 42L272.5 35.5C276 39.5 280.5 41.5 285 41.5C290 41.5 293 39 293 35C293 31 289 28.5 282 28.5H277V22L289 10.5H268Z"/>
+      <circle cx="313" cy="44" r="5.75"/>
+      <path d="M343 1C355.5 1 363 11 363 25.5S355.5 50 343 50 323 40 323 25.5 330.5 1 343 1ZM343 10C337 10 333 16 333 25.5S337 41 343 41 353 35 353 25.5 349 10 343 10Z"/>
+    </g>
+  </g>
+</svg>

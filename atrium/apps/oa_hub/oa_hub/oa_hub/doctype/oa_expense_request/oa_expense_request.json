@@ -1,0 +1,29 @@
+{
+ "actions": [], "autoname": "format:EXP-{YYYY}-{#####}", "doctype": "DocType", "engine": "InnoDB",
+ "field_order": ["request_id", "reimbursement_title", "expense_date", "expense_category", "expense_lines", "total_amount", "currency", "cost_center", "payment_receipt_information", "requester_sub", "department_id", "business_status", "approval_instance", "version", "run_id", "is_deleted"],
+ "fields": [
+  {"fieldname": "request_id", "fieldtype": "Data", "label": "Request ID", "read_only": 1, "reqd": 1, "unique": 1},
+  {"fieldname": "reimbursement_title", "fieldtype": "Data", "in_list_view": 1, "label": "Reimbursement Title", "reqd": 1},
+  {"fieldname": "expense_date", "fieldtype": "Date", "label": "Expense Date", "reqd": 1},
+  {"fieldname": "expense_category", "fieldtype": "Data", "label": "Expense Category", "reqd": 1},
+  {"fieldname": "expense_lines", "fieldtype": "Table", "label": "Expense Lines", "options": "OA Expense Line", "reqd": 1},
+  {"fieldname": "total_amount", "fieldtype": "Currency", "in_list_view": 1, "label": "Total Amount", "read_only": 1},
+  {"default": "USD", "fieldname": "currency", "fieldtype": "Link", "label": "Currency", "options": "Currency", "reqd": 1},
+  {"fieldname": "cost_center", "fieldtype": "Link", "label": "Cost Center", "options": "Cost Center"},
+  {"fieldname": "payment_receipt_information", "fieldtype": "Small Text", "label": "Payment Receipt Information", "permlevel": 1},
+  {"fieldname": "requester_sub", "fieldtype": "Data", "label": "Requester Subject", "read_only": 1, "reqd": 1},
+  {"fieldname": "department_id", "fieldtype": "Data", "in_list_view": 1, "label": "Department ID", "read_only": 1, "reqd": 1},
+  {"default": "DRAFT", "fieldname": "business_status", "fieldtype": "Select", "in_list_view": 1, "label": "Business Status", "options": "DRAFT\nSUBMITTED\nIN_REVIEW\nCHANGES_REQUESTED\nAPPROVED\nREJECTED\nWITHDRAWN\nCANCELLED", "read_only": 1, "reqd": 1},
+  {"fieldname": "approval_instance", "fieldtype": "Data", "label": "Approval Instance", "read_only": 1},
+  {"default": "1", "fieldname": "version", "fieldtype": "Int", "label": "Version", "read_only": 1},
+  {"fieldname": "run_id", "fieldtype": "Data", "label": "Run ID", "read_only": 1},
+  {"fieldname": "is_deleted", "fieldtype": "Check", "hidden": 1, "label": "Logically Deleted", "read_only": 1}
+ ],
+ "module": "OA Hub", "name": "OA Expense Request",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "OA Employee", "write": 1},
+  {"read": 1, "report": 1, "role": "OA Manager"}, {"read": 1, "report": 1, "role": "OA Finance"}, {"permlevel": 1, "read": 1, "role": "OA Finance", "write": 1},
+  {"create": 1, "read": 1, "report": 1, "role": "OA Business Admin", "write": 1}
+ ],
+ "sort_field": "modified", "sort_order": "DESC", "title_field": "reimbursement_title", "track_changes": 1
+}

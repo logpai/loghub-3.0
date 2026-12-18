@@ -1,0 +1,147 @@
+openapi: 3.1.0
+info:
+  title: OA Integration Service
+  version: 0.1.0
+servers:
+  - url: https://api.example.test
+paths:
+  /v1/search:
+    get:
+      operationId: searchRequests
+      parameters:
+        - {name: q, in: query, required: true, schema: {type: string, minLength: 1, maxLength: 200}}
+        - {name: type, in: query, schema: {type: string, enum: [contract, expense, leave]}}
+        - {name: department, in: query, schema: {type: string, minLength: 1, maxLength: 128}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: page_size, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        "200":
+          description: ACL-filtered request search results
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/SearchResponse"}
+        "401": {$ref: "#/components/responses/Error"}
+        "422": {$ref: "#/components/responses/Error"}
+        "503": {$ref: "#/components/responses/Error"}
+  /v1/requests/{request_type}/{request_id}/attachments:
+    post:
+      operationId: uploadAttachment
+      parameters:
+        - {name: request_type, in: path, required: true, schema: {type: string, enum: [contract, expense, leave]}}
+        - {name: request_id, in: path, required: true, schema: {type: string}}
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: {type: string, format: binary}
+                classification: {type: string, enum: [INTERNAL, CONFIDENTIAL, RESTRICTED], default: INTERNAL}
+      responses:
+        "201": {description: Uploaded, shared, and synchronized}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "413": {$ref: "#/components/responses/Error"}
+        "503": {$ref: "#/components/responses/Error"}
+  /v1/attachments/{attachment_id}:
+    get:
+      operationId: getAttachment
+      parameters:
+        - $ref: "#/components/parameters/AttachmentId"
+      responses:
+        "200": {description: Authorized attachment metadata and user-facing open URL}
+        "404": {$ref: "#/components/responses/Error"}
+    delete:
+      operationId: deleteAttachment
+      parameters:
+        - $ref: "#/components/parameters/AttachmentId"
+      responses:
+        "200": {description: File removed and metadata logically deleted}
+        "404": {$ref: "#/components/responses/Error"}
+  /v1/attachments/{attachment_id}/reconcile:
+    post:
+      operationId: reconcileAttachment
+      parameters:
+        - $ref: "#/components/parameters/AttachmentId"
+      responses:
+        "200": {description: Metadata reconciled with Nextcloud}
+        "403": {$ref: "#/components/responses/Error"}
+  /health/live:
+    get:
+      operationId: liveness
+      security: []
+      responses:
+        "200": {description: Process is live}
+  /health/ready:
+    get:
+      operationId: readiness
+      security: []
+      responses:
+        "200": {description: Required dependencies are ready}
+        "503": {description: One or more required dependencies are degraded}
+  /metrics:
+    get:
+      operationId: metrics
+      security: []
+      responses:
+        "200": {description: Prometheus metrics}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: {type: string, format: uuid}
+    AttachmentId:
+      name: attachment_id
+      in: path
+      required: true
+      schema: {type: string, pattern: "^att_[a-f0-9]{32}$"}
+  schemas:
+    SearchHit:
+      type: object
+      required: [request_id, request_type, title, status, department_id, classification, updated_at, aggregate_version, highlights]
+      properties:
+        request_id: {type: string}
+        request_type: {type: string, enum: [contract, expense, leave]}
+        title: {type: string}
+        status: {type: string}
+        department_id: {type: string}
+        classification: {type: string}
+        updated_at: {type: string, format: date-time}
+        aggregate_version: {type: integer}
+        highlights: {type: array, items: {type: string}, description: HTML-escaped snippets only}
+    SearchResponse:
+      type: object
+      required: [items, total, page, page_size]
+      properties:
+        items: {type: array, items: {$ref: "#/components/schemas/SearchHit"}}
+        total: {type: integer, minimum: 0}
+        page: {type: integer, minimum: 1}
+        page_size: {type: integer, minimum: 1, maximum: 100}
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id, trace_id, details]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            request_id: {type: string, format: uuid}
+            trace_id: {type: string}
+            details: {type: array, items: {type: object}}
+  responses:
+    Error:
+      description: OA error envelope
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+security:
+  - bearerAuth: []

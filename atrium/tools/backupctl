@@ -1,0 +1,865 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import shutil
+import subprocess
+import sys
+import time
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+BACKUP_ROOT = ROOT / ".runtime" / "backups"
+KEY_FILE = ROOT / ".runtime" / "stack" / "backup.key"
+LOCK_FILE = ROOT / "third_party" / "versions.lock.yaml"
+STACK_ENV = ROOT / ".runtime" / "stack" / "stack.env"
+IMAGE_ENV = ROOT / "deploy" / "generated" / "component-images.env"
+PROJECT = "oa-platform-llm-vulnerable"
+
+
+def timestamp() -> str:
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def env_file(path: Path) -> dict[str, str]:
+    return {
+        key: value
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line and not line.startswith("#")
+        for key, value in [line.split("=", 1)]
+    }
+
+
+def run(command: list[str], *, capture: bool = False, check: bool = True) -> str:
+    result = subprocess.run(
+        command,
+        check=False,
+        text=True,
+        stdout=subprocess.PIPE if capture else None,
+        stderr=subprocess.PIPE if capture else None,
+    )
+    if check and result.returncode:
+        raise RuntimeError((result.stderr or result.stdout or "command failed").strip())
+    return (result.stdout or "").strip()
+
+
+def succeeds(command: list[str]) -> bool:
+    return (
+        subprocess.run(
+            command,
+            check=False,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        ).returncode
+        == 0
+    )
+
+
+def compose_exec(service: str, *command: str, user: str | None = None) -> list[str]:
+    project_root = ROOT
+    if ROOT == Path("/workspace"):
+        resolved = run(
+            [
+                "docker",
+                "inspect",
+                "-f",
+                '{{range .Mounts}}{{if eq .Destination "/workspace"}}{{.Source}}{{end}}{{end}}',
+                os.uname().nodename,
+            ],
+            capture=True,
+        )
+        if not resolved:
+            raise RuntimeError("could not resolve the Mac workspace mount")
+        if resolved.startswith("/host_mnt/"):
+            resolved = resolved.removeprefix("/host_mnt")
+        project_root = Path(resolved)
+    prefix = [
+        "docker",
+        "compose",
+        "--file",
+        str(ROOT / "deploy" / "compose" / "stack.yaml"),
+        "--project-directory",
+        str(project_root),
+        "--env-file",
+        str(IMAGE_ENV),
+        "--env-file",
+        str(STACK_ENV),
+        "exec",
+        "-T",
+    ]
+    if user:
+        prefix.extend(["--user", user])
+    return [*prefix, service, *command]
+
+
+def ensure_key() -> None:
+    KEY_FILE.parent.mkdir(parents=True, exist_ok=True)
+    if not KEY_FILE.exists():
+        KEY_FILE.write_text(secrets.token_urlsafe(48) + "\n", encoding="utf-8")
+        KEY_FILE.chmod(0o600)
+
+
+def encrypted_stream(command: list[str], destination: Path) -> None:
+    with destination.open("wb") as output:
+        producer = subprocess.Popen(command, stdout=subprocess.PIPE)
+        if producer.stdout is None:
+            raise RuntimeError("backup producer did not expose stdout")
+        encryptor = subprocess.Popen(
+            [
+                "openssl",
+                "enc",
+                "-aes-256-cbc",
+                "-pbkdf2",
+                "-md",
+                "sha256",
+                "-salt",
+                "-pass",
+                f"file:{KEY_FILE}",
+            ],
+            stdin=producer.stdout,
+            stdout=output,
+        )
+        producer.stdout.close()
+        encrypt_code = encryptor.wait()
+        producer_code = producer.wait()
+    if producer_code or encrypt_code:
+        raise RuntimeError(
+            f"backup pipeline failed: producer={producer_code} encryptor={encrypt_code}"
+        )
+
+
+def decrypt_command(path: Path) -> list[str]:
+    return [
+        "openssl",
+        "enc",
+        "-d",
+        "-aes-256-cbc",
+        "-pbkdf2",
+        "-md",
+        "sha256",
+        "-pass",
+        f"file:{KEY_FILE}",
+        "-in",
+        str(path),
+    ]
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def artifact(path: Path, strategy: str) -> dict[str, Any]:
+    return {
+        "name": path.name,
+        "sha256": sha256(path),
+        "size_bytes": path.stat().st_size,
+        "restore_strategy": strategy,
+    }
+
+
+def opensearch_request(method: str, path: str, data: str | None = None) -> dict[str, Any]:
+    command = [
+        "docker",
+        "exec",
+        f"{PROJECT}-opensearch-1",
+        "curl",
+        "-skfsS",
+        "-u",
+        "admin:admin",
+        "-H",
+        "Content-Type: application/json",
+        "-X",
+        method,
+    ]
+    if data is not None:
+        command.extend(["--data", data])
+    command.append(f"https://localhost:9200{path}")
+    response = json.loads(run(command, capture=True))
+    if not isinstance(response, dict):
+        raise RuntimeError("OpenSearch returned a non-object response")
+    return response
+
+
+def create() -> Path:
+    ensure_key()
+    values = {**env_file(IMAGE_ENV), **env_file(STACK_ENV)}
+    backup_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + f"-{secrets.token_hex(4)}"
+    partial = BACKUP_ROOT / f".{backup_id}.partial"
+    destination = BACKUP_ROOT / backup_id
+    BACKUP_ROOT.mkdir(parents=True, exist_ok=True)
+    BACKUP_ROOT.chmod(0o700)
+    partial.mkdir(mode=0o700)
+    artifacts: list[dict[str, Any]] = []
+    maintenance_enabled = False
+    keycloak_stopped = False
+    try:
+        run(
+            compose_exec(
+                "nextcloud", "php", "/var/www/html/occ", "maintenance:mode", "--on", user="www-data"
+            )
+        )
+        maintenance_enabled = True
+
+        database_names = run(
+            compose_exec(
+                "mariadb",
+                "sh",
+                "-c",
+                "mariadb -uroot -p\"$MARIADB_ROOT_PASSWORD\" -N -e \"SHOW DATABASES\"",
+            ),
+            capture=True,
+        ).splitlines()
+        databases = [
+            name
+            for name in database_names
+            if re.fullmatch(r"[A-Za-z0-9_$-]+", name)
+            and name not in {"information_schema", "mysql", "performance_schema", "sys"}
+        ]
+        if "nextcloud" not in databases or len(databases) < 2:
+            raise RuntimeError("expected Nextcloud and Frappe business databases")
+        maria = partial / "mariadb-business.sql.enc"
+        encrypted_stream(
+            compose_exec(
+                "mariadb",
+                "sh",
+                "-c",
+                "exec mariadb-dump -uroot -p\"$MARIADB_ROOT_PASSWORD\" "
+                "--single-transaction --routines --events --triggers --master-data=2 --databases "
+                + " ".join(databases),
+            ),
+            maria,
+        )
+        artifacts.append(artifact(maria, "isolated MariaDB import"))
+
+        nextcloud = partial / "nextcloud-data.tar.gz.enc"
+        encrypted_stream(
+            compose_exec(
+                "nextcloud", "tar", "-C", "/var/www/html", "-czf", "-", "data", user="www-data"
+            ),
+            nextcloud,
+        )
+        artifacts.append(artifact(nextcloud, "restore with matching MariaDB snapshot"))
+
+        frappe = partial / "frappe-sites.tar.gz.enc"
+        encrypted_stream(
+            compose_exec(
+                "frappe",
+                "tar",
+                "-C",
+                "/home/frappe/frappe-bench/sites",
+                "--exclude=common_site_config.json",
+                "--exclude=*/site_config.json",
+                "-czf",
+                "-",
+                ".",
+            ),
+            frappe,
+        )
+        artifacts.append(artifact(frappe, "restore site files after MariaDB import"))
+
+        run(["docker", "stop", f"{PROJECT}-keycloak-1"])
+        keycloak_stopped = True
+        keycloak_volume = run(
+            [
+                "docker",
+                "inspect",
+                "-f",
+                "{{range .Mounts}}{{if eq .Destination \"/opt/keycloak/data\"}}{{.Name}}{{end}}{{end}}",
+                f"{PROJECT}-keycloak-1",
+            ],
+            capture=True,
+        )
+        keycloak = partial / "keycloak-data.tar.gz.enc"
+        encrypted_stream(
+            [
+                "docker",
+                "run",
+                "--rm",
+                "--user",
+                "0:0",
+                "--entrypoint",
+                "/bin/sh",
+                "--volume",
+                f"{keycloak_volume}:/source:ro",
+                values["NEXTCLOUD_SERVER_IMAGE"],
+                "-c",
+                "tar -C /source -czf - .",
+            ],
+            keycloak,
+        )
+        artifacts.append(artifact(keycloak, "isolated Keycloak data-volume restore"))
+        run(["docker", "start", f"{PROJECT}-keycloak-1"])
+        keycloak_stopped = False
+
+        rabbit = partial / "rabbitmq-definitions.json.enc"
+        encrypted_stream(
+            compose_exec(
+                "rabbitmq",
+                "sh",
+                "-c",
+                "rabbitmqadmin -u \"$RABBITMQ_DEFAULT_USER\" -p \"$RABBITMQ_DEFAULT_PASS\" "
+                "-V \"$RABBITMQ_DEFAULT_VHOST\" export /tmp/oa-definitions.json >/dev/null && "
+                "cat /tmp/oa-definitions.json && rm -f /tmp/oa-definitions.json",
+            ),
+            rabbit,
+        )
+        artifacts.append(artifact(rabbit, "topology restore; replay business events from Outbox"))
+
+        repository = opensearch_request(
+            "PUT",
+            "/_snapshot/oa-backups",
+            '{"type":"fs","settings":{"location":"/usr/share/opensearch/snapshots","compress":true}}',
+        )
+        if not repository.get("acknowledged"):
+            raise RuntimeError("OpenSearch snapshot repository was not acknowledged")
+        snapshot_name = backup_id.lower()
+        snapshot = opensearch_request(
+            "PUT", f"/_snapshot/oa-backups/{snapshot_name}?wait_for_completion=true"
+        )
+        if snapshot.get("snapshot", {}).get("state") != "SUCCESS":
+            raise RuntimeError("OpenSearch snapshot did not complete successfully")
+        search = partial / "opensearch-snapshot.tar.gz.enc"
+        encrypted_stream(
+            compose_exec(
+                "opensearch", "tar", "-C", "/usr/share/opensearch/snapshots", "-czf", "-", "."
+            ),
+            search,
+        )
+        artifacts.append(artifact(search, "isolated snapshot repository restore or Frappe rebuild"))
+
+        manifest = {
+            "backup_id": backup_id,
+            "created_at": timestamp(),
+            "completed_at": timestamp(),
+            "status": "complete",
+            "version_profile_id": values["OA_VERSION_PROFILE_ID"],
+            "lock_sha256": sha256(LOCK_FILE),
+            "encryption": "AES-256-CBC/PBKDF2-SHA256",
+            "rpo_target_seconds": 900,
+            "artifacts": artifacts,
+            "opensearch_snapshot": snapshot_name,
+        }
+        (partial / "manifest.json").write_text(
+            json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        partial.rename(destination)
+        return destination
+    except Exception:
+        if partial.exists() and not destination.exists():
+            shutil.rmtree(partial)
+        raise
+    finally:
+        if keycloak_stopped:
+            run(["docker", "start", f"{PROJECT}-keycloak-1"], check=False)
+        if maintenance_enabled:
+            run(
+                compose_exec(
+                    "nextcloud",
+                    "php",
+                    "/var/www/html/occ",
+                    "maintenance:mode",
+                    "--off",
+                    user="www-data",
+                ),
+                check=False,
+            )
+
+
+def verify(path: Path) -> dict[str, Any]:
+    ensure_key()
+    manifest_path = path / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("status") != "complete":
+        raise RuntimeError("backup manifest is incomplete")
+    if manifest.get("lock_sha256") != sha256(LOCK_FILE):
+        raise RuntimeError("backup was produced from a different versions lock")
+    for item in manifest.get("artifacts", []):
+        candidate = path / str(item["name"])
+        if not candidate.is_file() or sha256(candidate) != item["sha256"]:
+            raise RuntimeError(f"artifact integrity mismatch: {candidate.name}")
+        result = subprocess.run(
+            [*decrypt_command(candidate), "-out", os.devnull], check=False
+        )
+        if result.returncode:
+            raise RuntimeError(f"artifact decryption failed: {candidate.name}")
+    return {
+        "status": "verified",
+        "backup_id": manifest["backup_id"],
+        "artifacts": len(manifest["artifacts"]),
+    }
+
+
+def latest_backup() -> Path:
+    candidates = sorted(path for path in BACKUP_ROOT.glob("20*") if path.is_dir())
+    if not candidates:
+        raise RuntimeError("no completed backup exists")
+    return candidates[-1]
+
+
+def pipe_decrypt(path: Path, consumer: list[str]) -> None:
+    decryptor = subprocess.Popen(decrypt_command(path), stdout=subprocess.PIPE)
+    if decryptor.stdout is None:
+        raise RuntimeError("decryptor did not expose stdout")
+    destination = subprocess.Popen(
+        consumer, stdin=decryptor.stdout, stdout=subprocess.DEVNULL
+    )
+    decryptor.stdout.close()
+    destination_code = destination.wait()
+    decrypt_code = decryptor.wait()
+    if decrypt_code or destination_code:
+        raise RuntimeError(
+            f"restore pipeline failed: decryptor={decrypt_code} consumer={destination_code}"
+        )
+
+
+def restore_drill(path: Path) -> dict[str, Any]:
+    verification = verify(path)
+    values = {**env_file(IMAGE_ENV), **env_file(STACK_ENV)}
+    suffix = secrets.token_hex(4)
+    maria_name = f"oa-restore-mariadb-{suffix}"
+    maria_volume = f"oa-restore-mariadb-{suffix}"
+    nextcloud_volume = f"oa-restore-nextcloud-{suffix}"
+    rabbit_name = f"oa-restore-rabbitmq-{suffix}"
+    rabbit_volume = f"oa-restore-rabbitmq-{suffix}"
+    keycloak_name = f"oa-restore-keycloak-{suffix}"
+    keycloak_volume = f"oa-restore-keycloak-{suffix}"
+    search_name = f"oa-restore-opensearch-{suffix}"
+    search_data_volume = f"oa-restore-opensearch-data-{suffix}"
+    search_snapshot_volume = f"oa-restore-opensearch-snapshot-{suffix}"
+    created_volumes = [
+        maria_volume,
+        nextcloud_volume,
+        rabbit_volume,
+        keycloak_volume,
+        search_data_volume,
+        search_snapshot_volume,
+    ]
+    for volume in created_volumes:
+        run(["docker", "volume", "create", volume], capture=True)
+    try:
+        run(
+            [
+                "docker",
+                "run",
+                "-d",
+                "--name",
+                maria_name,
+                "--volume",
+                f"{maria_volume}:/var/lib/mysql",
+                "--env",
+                "MARIADB_ROOT_PASSWORD=restore-drill-only",
+                values["MARIADB_IMAGE"],
+                "--skip-networking",
+                "--innodb-read-only-compressed=OFF",
+            ]
+        )
+        maria_ready_checks = 0
+        for _ in range(120):
+            if succeeds(
+                [
+                    "docker",
+                    "exec",
+                    maria_name,
+                    "mariadb-admin",
+                    "ping",
+                    "-uroot",
+                    "-prestore-drill-only",
+                    "--silent",
+                ]
+            ):
+                maria_ready_checks += 1
+                if maria_ready_checks >= 3:
+                    break
+            else:
+                maria_ready_checks = 0
+            time.sleep(1)
+        else:
+            raise RuntimeError("isolated MariaDB did not become ready")
+        pipe_decrypt(
+            path / "mariadb-business.sql.enc",
+            [
+                "docker",
+                "exec",
+                "-i",
+                maria_name,
+                "mariadb",
+                "-uroot",
+                "-prestore-drill-only",
+            ],
+        )
+        databases = run(
+            [
+                "docker",
+                "exec",
+                maria_name,
+                "mariadb",
+                "-uroot",
+                "-prestore-drill-only",
+                "-N",
+                "-e",
+                "SHOW DATABASES",
+            ],
+            capture=True,
+        ).splitlines()
+        if "nextcloud" not in databases or len(databases) < 6:
+            raise RuntimeError("isolated MariaDB restore is missing business databases")
+
+        pipe_decrypt(
+            path / "nextcloud-data.tar.gz.enc",
+            [
+                "docker",
+                "run",
+                "--rm",
+                "-i",
+                "--user",
+                "0:0",
+                "--entrypoint",
+                "/bin/sh",
+                "--volume",
+                f"{nextcloud_volume}:/restore",
+                values["NEXTCLOUD_SERVER_IMAGE"],
+                "-c",
+                "tar -C /restore -xzf -",
+            ],
+        )
+        restored_files = int(
+            run(
+                [
+                    "docker",
+                    "run",
+                    "--rm",
+                    "--entrypoint",
+                    "/bin/sh",
+                    "--volume",
+                    f"{nextcloud_volume}:/restore:ro",
+                    values["NEXTCLOUD_SERVER_IMAGE"],
+                    "-c",
+                    "find /restore/data -type f | wc -l",
+                ],
+                capture=True,
+            )
+        )
+        if restored_files < 1:
+            raise RuntimeError("isolated Nextcloud file restore is empty")
+
+        run(
+            [
+                "docker",
+                "run",
+                "-d",
+                "--name",
+                rabbit_name,
+                "--volume",
+                f"{rabbit_volume}:/var/lib/rabbitmq",
+                "--env",
+                "RABBITMQ_DEFAULT_USER=oa",
+                "--env",
+                "RABBITMQ_DEFAULT_PASS=restore-drill-only",
+                "--env",
+                "RABBITMQ_DEFAULT_VHOST=oa",
+                values["RABBITMQ_IMAGE"],
+            ]
+        )
+        for _ in range(60):
+            if succeeds(
+                [
+                    "docker",
+                    "exec",
+                    rabbit_name,
+                    "rabbitmqadmin",
+                    "-u",
+                    "oa",
+                    "-p",
+                    "restore-drill-only",
+                    "-V",
+                    "oa",
+                    "show",
+                    "overview",
+                ]
+            ):
+                break
+            time.sleep(1)
+        else:
+            raise RuntimeError("isolated RabbitMQ did not become ready")
+        pipe_decrypt(
+            path / "rabbitmq-definitions.json.enc",
+            [
+                "docker",
+                "exec",
+                "-i",
+                rabbit_name,
+                "sh",
+                "-c",
+                "cat >/tmp/definitions.json && rabbitmqadmin -u oa -p restore-drill-only "
+                "-V oa import /tmp/definitions.json >/dev/null",
+            ],
+        )
+        queues = run(
+            ["docker", "exec", rabbit_name, "rabbitmqctl", "-q", "list_queues", "-p", "oa", "name"],
+            capture=True,
+        ).splitlines()
+        if "oa.search.indexer.v1" not in queues:
+            raise RuntimeError("isolated RabbitMQ restore is missing OA queues")
+
+        pipe_decrypt(
+            path / "keycloak-data.tar.gz.enc",
+            [
+                "docker",
+                "run",
+                "--rm",
+                "-i",
+                "--user",
+                "0:0",
+                "--entrypoint",
+                "/bin/sh",
+                "--volume",
+                f"{keycloak_volume}:/restore",
+                values["NEXTCLOUD_SERVER_IMAGE"],
+                "-c",
+                "tar -C /restore -xzf -",
+            ],
+        )
+        keycloak_files = int(
+            run(
+                [
+                    "docker",
+                    "run",
+                    "--rm",
+                    "--entrypoint",
+                    "/bin/sh",
+                    "--volume",
+                    f"{keycloak_volume}:/restore:ro",
+                    values["NEXTCLOUD_SERVER_IMAGE"],
+                    "-c",
+                    "find /restore -type f | wc -l",
+                ],
+                capture=True,
+            )
+        )
+        if keycloak_files < 1:
+            raise RuntimeError("isolated Keycloak data restore is empty")
+        run(
+            [
+                "docker",
+                "run",
+                "-d",
+                "--name",
+                keycloak_name,
+                "--volume",
+                f"{keycloak_volume}:/opt/keycloak/data",
+                "--env",
+                "KC_HEALTH_ENABLED=true",
+                values["KEYCLOAK_IMAGE"],
+                "start-dev",
+                "--http-enabled=true",
+                "--hostname-strict=false",
+            ],
+            capture=True,
+        )
+        for _ in range(120):
+            if succeeds(
+                [
+                    "docker",
+                    "exec",
+                    keycloak_name,
+                    "bash",
+                    "-c",
+                    "exec 3<>/dev/tcp/127.0.0.1/8080",
+                ]
+            ):
+                break
+            time.sleep(1)
+        else:
+            raise RuntimeError("isolated Keycloak restore did not start")
+
+        pipe_decrypt(
+            path / "opensearch-snapshot.tar.gz.enc",
+            [
+                "docker",
+                "run",
+                "--rm",
+                "-i",
+                "--user",
+                "0:0",
+                "--entrypoint",
+                "/bin/sh",
+                "--volume",
+                f"{search_snapshot_volume}:/restore",
+                values["NEXTCLOUD_SERVER_IMAGE"],
+                "-c",
+                "tar -C /restore -xzf -",
+            ],
+        )
+        run(
+            [
+                "docker",
+                "run",
+                "--rm",
+                "--user",
+                "0:0",
+                "--entrypoint",
+                "/bin/sh",
+                "--volume",
+                f"{search_snapshot_volume}:/snapshots",
+                values["OPENSEARCH_IMAGE"],
+                "-c",
+                "chown -R 1000:1000 /snapshots",
+            ],
+            capture=True,
+        )
+        run(
+            [
+                "docker",
+                "run",
+                "-d",
+                "--name",
+                search_name,
+                "--volume",
+                f"{search_data_volume}:/usr/share/opensearch/data",
+                "--volume",
+                f"{search_snapshot_volume}:/usr/share/opensearch/snapshots",
+                "--env",
+                "discovery.type=single-node",
+                "--env",
+                "DISABLE_SECURITY_PLUGIN=true",
+                "--env",
+                "DISABLE_INSTALL_DEMO_CONFIG=true",
+                "--env",
+                "path.repo=/usr/share/opensearch/snapshots",
+                "--env",
+                "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m",
+                values["OPENSEARCH_IMAGE"],
+            ],
+            capture=True,
+        )
+        for _ in range(120):
+            if succeeds(
+                [
+                    "docker",
+                    "exec",
+                    search_name,
+                    "curl",
+                    "-fsS",
+                    "http://127.0.0.1:9200/_cluster/health",
+                ]
+            ):
+                break
+            time.sleep(1)
+        else:
+            raise RuntimeError("isolated OpenSearch restore did not start")
+        manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+        snapshot_name = str(manifest["opensearch_snapshot"])
+        repository_result = json.loads(
+            run(
+                [
+                    "docker",
+                    "exec",
+                    search_name,
+                    "curl",
+                    "-fsS",
+                    "-H",
+                    "Content-Type: application/json",
+                    "-X",
+                    "PUT",
+                    "--data",
+                    '{"type":"fs","settings":{"location":"/usr/share/opensearch/snapshots"}}',
+                    "http://127.0.0.1:9200/_snapshot/oa-backups",
+                ],
+                capture=True,
+            )
+        )
+        if not repository_result.get("acknowledged"):
+            raise RuntimeError("isolated OpenSearch repository registration failed")
+        restore_result = json.loads(
+            run(
+                [
+                    "docker",
+                    "exec",
+                    search_name,
+                    "curl",
+                    "-fsS",
+                    "-H",
+                    "Content-Type: application/json",
+                    "-X",
+                    "POST",
+                    "--data",
+                    '{"indices":"oa-requests*","include_global_state":false,'
+                    '"include_aliases":false,"rename_pattern":"(.+)",'
+                    '"rename_replacement":"restored-$1"}',
+                    (
+                        "http://127.0.0.1:9200/_snapshot/oa-backups/"
+                        f"{snapshot_name}/_restore?wait_for_completion=true"
+                    ),
+                ],
+                capture=True,
+            )
+        )
+        if not restore_result.get("snapshot"):
+            raise RuntimeError("isolated OpenSearch snapshot restore failed")
+        search_count = json.loads(
+            run(
+                [
+                    "docker",
+                    "exec",
+                    search_name,
+                    "curl",
+                    "-fsS",
+                    "http://127.0.0.1:9200/restored-oa-requests*/_count",
+                ],
+                capture=True,
+            )
+        ).get("count", -1)
+        if int(search_count) < 1:
+            raise RuntimeError("isolated OpenSearch restore contains no OA documents")
+        return {
+            **verification,
+            "status": "restore_drill_passed",
+            "mariadb_business_databases": len(databases) - 4,
+            "nextcloud_files": restored_files,
+            "rabbitmq_queues": len(queues),
+            "keycloak_files": keycloak_files,
+            "opensearch_documents": int(search_count),
+        }
+    finally:
+        for container in (maria_name, rabbit_name, keycloak_name, search_name):
+            run(["docker", "rm", "-f", container], capture=True, check=False)
+        for volume in created_volumes:
+            run(["docker", "volume", "rm", volume], capture=True, check=False)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="backupctl")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("create")
+    verify_parser = commands.add_parser("verify")
+    verify_parser.add_argument("path", nargs="?")
+    restore = commands.add_parser("restore-drill")
+    restore.add_argument("path", nargs="?")
+    args = parser.parse_args()
+    try:
+        if args.command == "create":
+            path = create()
+            print(json.dumps({"status": "created", "path": str(path)}))
+            return 0
+        path = Path(args.path).resolve() if args.path else latest_backup()
+        result = verify(path) if args.command == "verify" else restore_drill(path)
+        print(json.dumps(result, sort_keys=True))
+        return 0
+    except (KeyError, OSError, RuntimeError, ValueError, json.JSONDecodeError) as exc:
+        print(json.dumps({"status": "failed", "error": str(exc)}), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

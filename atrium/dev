@@ -1,0 +1,200 @@
+#!/bin/sh
+set -eu
+
+PROJECT_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+COMPOSE_FILE="$PROJECT_ROOT/compose.yaml"
+
+compose() {
+  docker compose --file "$COMPOSE_FILE" --project-directory "$PROJECT_ROOT" "$@"
+}
+
+require_docker() {
+  if ! command -v docker >/dev/null 2>&1; then
+    printf '%s\n' 'Docker CLI was not found. Install and start Docker Desktop.' >&2
+    exit 1
+  fi
+  if ! docker info >/dev/null 2>&1; then
+    printf '%s\n' 'Docker Desktop is not running or is not reachable.' >&2
+    exit 1
+  fi
+  if ! docker compose version >/dev/null 2>&1; then
+    printf '%s\n' 'Docker Compose v2 is required.' >&2
+    exit 1
+  fi
+}
+
+usage() {
+  printf '%s\n' \
+    'Usage: ./dev <command> [args...]' \
+    '' \
+    'Commands:' \
+    '  doctor          Check Docker and render the Compose configuration' \
+    '  build           Build the pinned development workspace image' \
+    '  up              Start the workspace in the background' \
+    '  down            Stop and remove development containers/network' \
+    '  status          Show workspace status' \
+    '  shell           Open a Bash shell (starts the workspace if needed)' \
+    '  run <cmd...>    Run a one-off command in the workspace' \
+    '  check           Start and verify every pinned development tool' \
+    '  config          Print the resolved Compose configuration' \
+    '  logs            Follow workspace logs' \
+    '  stack-prepare   Validate the lock and generate private one-time configuration' \
+    '  stack-config    Validate the lock-driven OA Compose profile' \
+    '  stack-up        Start, initialize, and verify the vulnerable OA profile' \
+    '  stack-down      Stop the OA profile while preserving data volumes' \
+    '  stack-status    Show OA profile service status' \
+    '  stack-verify    Verify running images and App artifacts against the lock' \
+    '  oa-admin        Run the OA administrative CLI inside the integration container' \
+    '  backup-create   Create an encrypted, lock-bound OA backup' \
+    '  backup-verify   Verify the latest backup hashes and decryptability' \
+    '  restore-drill   Restore the latest backup into isolated temporary volumes' \
+    '  profile         Render, start, inspect, stop, or clean an isolated profile' \
+    '  scenario        Validate or run an allowlisted experiment scenario' \
+    '  security-check  Run non-destructive security acceptance checks' \
+    '  defect-catalog  Render or verify the lock-derived defect allowlist' \
+    '  defect-list     List planned defect scenarios and their verification states' \
+    '  defect-run      Run one channel of a defect scenario against its locked runtime' \
+    '  defect-compare  Run the vulnerable/fixed differential for a defect scenario' \
+    '  llm-acceptance  Run offline LLM platform gates; pass --runtime for live verification' \
+    '  registry-up     Start the loopback-only component build registry' \
+    '  registry-down   Stop the component build registry' \
+    '  package-build   Rebuild and digest-verify one registered package runtime' \
+}
+
+command_name=${1:-help}
+if [ "$#" -gt 0 ]; then
+  shift
+fi
+
+case "$command_name" in
+  doctor)
+    require_docker
+    compose config --quiet
+    docker version --format 'Docker client={{.Client.Version}} server={{.Server.Version}} arch={{.Server.Arch}}'
+    docker compose version
+    printf '%s\n' 'Compose configuration is valid.'
+    ;;
+  build)
+    require_docker
+    compose build --pull workspace
+    ;;
+  up)
+    require_docker
+    compose up --detach --wait workspace
+    ;;
+  down)
+    require_docker
+    compose down --remove-orphans
+    ;;
+  status)
+    require_docker
+    compose ps
+    ;;
+  shell)
+    require_docker
+    compose up --detach --wait workspace
+    compose exec workspace bash
+    ;;
+  run)
+    require_docker
+    if [ "$#" -eq 0 ]; then
+      printf '%s\n' 'run requires a command.' >&2
+      exit 2
+    fi
+    compose run --rm workspace "$@"
+    ;;
+  check)
+    require_docker
+    compose up --detach --wait workspace
+    compose exec workspace /workspace/tools/check-dev-environment
+    ;;
+  config)
+    require_docker
+    compose config
+    ;;
+  logs)
+    require_docker
+    compose logs --follow workspace
+    ;;
+  stack-prepare|stack-config|stack-up|stack-down|stack-status|stack-verify)
+    require_docker
+    stack_command=${command_name#stack-}
+    compose up --detach --wait workspace
+    compose exec -T workspace python /workspace/tools/stackctl "$stack_command"
+    ;;
+  oa-admin)
+    require_docker
+    compose up --detach --wait workspace
+    compose exec -T workspace docker exec oa-platform-llm-vulnerable-integration-1 oa-admin "$@"
+    ;;
+  backup-create|backup-verify|restore-drill)
+    require_docker
+    backup_command=${command_name#backup-}
+    if [ "$command_name" = restore-drill ]; then
+      backup_command=restore-drill
+    fi
+    compose up --detach --wait workspace
+    compose exec -T workspace /workspace/tools/backupctl "$backup_command" "$@"
+    ;;
+  profile|scenario)
+    require_docker
+    compose up --detach --wait workspace
+    if [ "$command_name" = profile ]; then
+      experiment_tool=/workspace/tools/profilectl
+    else
+      experiment_tool=/workspace/tools/scenario_runner
+    fi
+    compose exec -T workspace "$experiment_tool" "$@"
+    ;;
+  security-check|defect-catalog)
+    require_docker
+    compose up --detach --wait workspace
+    if [ "$command_name" = security-check ]; then
+      compose exec -T workspace /workspace/tools/security_check "$@"
+    else
+      compose exec -T workspace /workspace/tools/defect_catalog "$@"
+    fi
+    ;;
+  defect-list|defect-run|defect-compare)
+    require_docker
+    compose up --detach --wait workspace
+    defect_command=${command_name#defect-}
+    compose exec -T workspace /workspace/tools/defectctl "$defect_command" "$@"
+    ;;
+  llm-acceptance)
+    require_docker
+    compose up --detach --wait workspace
+    compose exec -T workspace /workspace/tools/llm_acceptance "$@"
+    ;;
+  registry-up)
+    require_docker
+    compose --profile component-build up --detach --wait component-registry
+    ;;
+  registry-down)
+    require_docker
+    compose --profile component-build stop component-registry
+    ;;
+  package-build)
+    require_docker
+    if [ "$#" -ne 2 ]; then
+      printf '%s\n' 'package-build requires COMPONENT VERSION.' >&2
+      exit 2
+    fi
+    compose --profile component-build up --detach --wait component-registry
+    compose build workspace
+    docker run --rm --network host \
+      --workdir /workspace \
+      --volume "$PROJECT_ROOT:/workspace" \
+      --volume /var/run/docker.sock:/var/run/docker.sock \
+      oa-platform-dev:local \
+      python /workspace/tools/package_runtime_build "$@"
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  *)
+    printf 'Unknown command: %s\n\n' "$command_name" >&2
+    usage >&2
+    exit 2
+    ;;
+esac

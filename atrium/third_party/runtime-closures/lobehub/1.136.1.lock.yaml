@@ -1,0 +1,34 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: lobehub
+  version: 1.136.1
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: docker.io/lobehub/lobe-chat:1.136.1
+    digest: sha256:0edcfbba4ab7e17ac34089917c57f47b7aa30aa45451cc5dc3db4eb384646b8a
+    status: verified
+  - id: database
+    type: oci-image
+    reference: docker.io/pgvector/pgvector:pg17
+    digest: sha256:cf134a767f474095eeba57e0117be8e568e011a63f33fbf252f14c9b760f8e6f
+    status: verified
+  - id: object-store
+    type: oci-image
+    reference: docker.io/minio/minio:RELEASE.2025-04-22T22-12-26Z
+    digest: sha256:a1ea29fa28355559ef137d71fc570e508a214ec84ff8083e39bc5428980b015e
+    status: verified
+  - id: sso
+    type: oci-image
+    reference: docker.io/casbin/casdoor:v2.13.0
+    digest: sha256:166fd803725ab488114d8a558a71ab50ca79b25b762feb3f5793c9a43ed73cdd
+    status: verified
+  - id: metasearch
+    type: oci-image
+    reference: docker.io/searxng/searxng:latest
+    digest: sha256:3aed6b4bfb4e6a2b3b94c890dafb3f35cb2588493b83818434aa260e8bdeb4d4
+    status: verified
+  dynamicInstallAllowed: false

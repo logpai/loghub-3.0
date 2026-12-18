@@ -1,0 +1,615 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+from typing import Any, cast
+import uuid
+
+import yaml  # type: ignore[import-untyped]
+
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCK = ROOT / "third_party" / "versions.lock.yaml"
+REGISTRY = ROOT / "third_party" / "registry.yaml"
+OVERLAYS = ROOT / "deploy" / "overlays"
+PROFILE_DIRS = {
+    "k8s-lab-vulnerable-all": "vulnerable-all",
+    "k8s-lab-vulnerable-single": "vulnerable-single",
+    "k8s-lab-vulnerable-fault": "vulnerable-fault",
+    "k8s-lab-reference": "reference",
+    "k8s-lab-llm-vulnerable-all": "vulnerable-all",
+    "k8s-lab-llm-vulnerable-single": "vulnerable-single",
+    "k8s-lab-llm-vulnerable-fault": "vulnerable-fault",
+    "k8s-lab-llm-reference": "reference",
+}
+FAULT_TYPES = {"dependency-outage", "network-delay", "pod-kill", "cpu-stress"}
+# Components that ship inside one shared container image (the Frappe bench
+# image carries both source trees) cannot switch versions independently, so
+# a single-target profile keeps the whole group on the target's channel.
+SHARED_IMAGE_GROUPS = (frozenset({"frappe", "erpnext"}),)
+
+
+def load_yaml(path: Path) -> dict[str, Any]:
+    value = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError(f"expected YAML object: {path}")
+    return value
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def timestamp() -> str:
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def component_ids() -> list[str]:
+    return [str(item["id"]) for item in load_yaml(REGISTRY)["spec"]["components"]]
+
+
+def reference_record(component_id: str) -> dict[str, Any]:
+    path = ROOT / "third_party" / "components" / component_id / "versions.yaml"
+    return dict(load_yaml(path)["spec"]["referenceFixed"])
+
+
+def source_identity_resolved(component_id: str, record: dict[str, Any]) -> bool:
+    """A reference source identity is resolved when either the upstream git
+    commit is recorded or the component version is materialized as a source
+    archive whose checksum is recorded and matches the local integrity lock."""
+    if re.fullmatch(r"[0-9a-f]{40}", str(record.get("sourceCommit") or "")):
+        return True
+    checksum = str(record.get("sourceArchiveChecksum") or "")
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", checksum):
+        return False
+    integrity_path = ROOT / "third_party" / "integrity.lock.json"
+    if not integrity_path.exists():
+        return False
+    materializations = (
+        json.loads(integrity_path.read_text(encoding="utf-8"))
+        .get("materializations", {})
+        .get(component_id, {})
+    )
+    entry = materializations.get(str(record.get("version") or ""))
+    if not isinstance(entry, dict) or entry.get("materializationType") != "source-archive":
+        return False
+    return str(entry.get("sourceArchiveChecksum") or "") == checksum
+
+
+def version_key(value: Any) -> str:
+    return str(value).strip().lstrip("v")
+
+
+def validate_pair_record(component_id: str, record: dict[str, Any]) -> list[str]:
+    """Admission gate for a scenario-pair vulnerable record: verified status,
+    resolved source identity, image digest, and materialization proof. Fix
+    evidence is not required — that belongs to the fixed record."""
+    errors: list[str] = []
+    if record.get("verificationStatus") != "verified":
+        errors.append(f"{component_id}: scenario-pair vulnerable version is not verified")
+    if not source_identity_resolved(component_id, record):
+        errors.append(f"{component_id}: scenario-pair source identity is not resolved")
+    if record.get("image") and not re.fullmatch(
+        r"sha256:[0-9a-f]{64}", str(record.get("digest") or "")
+    ):
+        errors.append(f"{component_id}: scenario-pair image digest is not resolved")
+    verification = record.get("verification") or {}
+    if not verification.get("checkout") or not re.fullmatch(
+        r"sha256:[0-9a-f]{64}", str(verification.get("treeSha256") or "")
+    ):
+        errors.append(f"{component_id}: scenario-pair materialization proof is not recorded")
+    return errors
+
+
+def validate_record(component_id: str, record: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if record.get("verificationStatus") != "verified":
+        errors.append(f"{component_id}: reference version is not verified")
+    if not source_identity_resolved(component_id, record):
+        errors.append(f"{component_id}: reference source identity is not resolved")
+    if record.get("image") and not re.fullmatch(
+        r"sha256:[0-9a-f]{64}", str(record.get("digest") or "")
+    ):
+        errors.append(f"{component_id}: reference image digest is not resolved")
+    if record.get("artifact") and not re.fullmatch(
+        r"sha256:[0-9a-f]{64}", str(record.get("artifactDigest") or "")
+    ):
+        errors.append(f"{component_id}: reference artifact digest is not resolved")
+    if not record.get("fixesBugRefs") or not str(record.get("fixEvidence") or "").startswith(
+        "https://"
+    ):
+        errors.append(f"{component_id}: reference fix evidence is not recorded")
+    if not record.get("fixRefs") or not re.fullmatch(
+        r"[0-9a-f]{40}", str(record.get("fixCommit") or "")
+    ):
+        errors.append(f"{component_id}: reference fix commit/links are not recorded")
+    verification = record.get("verification") or {}
+    if not verification.get("checkout") or not re.fullmatch(
+        r"sha256:[0-9a-f]{64}", str(verification.get("treeSha256") or "")
+    ):
+        errors.append(f"{component_id}: reference materialization proof is not recorded")
+    return errors
+
+
+def render(
+    profile: str,
+    *,
+    target: str | None,
+    fault_type: str | None,
+    run_id: str,
+    output: Path | None,
+    vulnerable_version: str | None = None,
+    fixed_version: str | None = None,
+) -> tuple[Path, dict[str, Any]]:
+    if profile not in PROFILE_DIRS:
+        raise ValueError(f"unsupported profile: {profile}")
+    overlay = load_yaml(OVERLAYS / PROFILE_DIRS[profile] / "profile.yaml")
+    ids = component_ids()
+    if target and target not in ids:
+        raise ValueError(f"unknown target component: {target}")
+    if overlay["spec"].get("requiresTarget") and not target:
+        raise ValueError(f"{profile} requires --target")
+    if overlay["spec"].get("requiresFault"):
+        if fault_type not in FAULT_TYPES:
+            raise ValueError(f"{profile} requires --fault-type from {sorted(FAULT_TYPES)}")
+    elif fault_type:
+        raise ValueError("--fault-type is only valid for the fault profile")
+
+    base_lock = load_yaml(LOCK)
+    base_components = base_lock["spec"]["components"]
+    components = {
+        component_id: dict(base_components[component_id])
+        for component_id in ids
+        if component_id in base_components
+    }
+    blockers: list[str] = []
+    missing = sorted(set(ids) - set(base_components))
+    inactive = sorted(set(base_components) - set(ids))
+    if missing:
+        blockers.append("base lock is missing active products: " + ", ".join(missing))
+    if inactive:
+        blockers.append("base lock contains inactive products: " + ", ".join(inactive))
+    inventory = load_yaml(ROOT / "third_party" / "registry.yaml")
+    expected_products = (
+        inventory.get("spec", {}).get("inventoryPolicy", {}).get("topLevelCount", 26)
+    )
+    if len(base_components) != expected_products:
+        blockers.append(
+            f"base lock must contain {expected_products} products; found {len(base_components)}"
+        )
+    if profile in {
+        "k8s-lab-vulnerable-single",
+        "k8s-lab-reference",
+        "k8s-lab-llm-vulnerable-single",
+        "k8s-lab-llm-reference",
+    }:
+        # A scenario-declared version pair overrides the target's catalog
+        # slots so one component can carry two independent defect scenarios
+        # on different version pairs (for example apisix 3.9.0/3.9.1 for
+        # forward-auth and 2.12.0/2.12.1 for batch-requests). The vulnerable
+        # record comes from the catalog's switchableBuggyVersions and the
+        # fixed record from the latestVerifiedCompatible slot; both must be
+        # fully admitted (verified status, resolved digest, materialization
+        # proof and, for the fixed side, fix evidence).
+        pair_vulnerable_record: dict[str, Any] | None = None
+        pair_fixed_record: dict[str, Any] | None = None
+        if target and vulnerable_version and fixed_version:
+            catalog = load_yaml(ROOT / "third_party" / "components" / target / "versions.yaml")["spec"]
+            candidates = [
+                record
+                for record in catalog.get("switchableBuggyVersions", [])
+                if version_key(str(record.get("version"))) == version_key(vulnerable_version)
+            ]
+            if not candidates:
+                blockers.append(
+                    f"vulnerable version {vulnerable_version} is not registered as a switchable buggy version of {target}"
+                )
+            else:
+                errors = validate_pair_record(target, candidates[0])
+                blockers.extend(errors)
+                pair_vulnerable_record = dict(candidates[0])
+                pair_vulnerable_record["version"] = str(pair_vulnerable_record["version"])
+                pair_vulnerable_record["channel"] = "current"
+            fixed_record = catalog.get("latestVerifiedCompatible")
+            if (
+                not isinstance(fixed_record, dict)
+                or version_key(str(fixed_record.get("version"))) != version_key(fixed_version)
+            ):
+                blockers.append(
+                    f"fixed version {fixed_version} is not registered as the verified compatible version of {target}"
+                )
+            else:
+                errors = validate_record(target, fixed_record)
+                blockers.extend(errors)
+                pair_fixed_record = dict(fixed_record)
+                pair_fixed_record["version"] = str(pair_fixed_record["version"])
+                pair_fixed_record["channel"] = "referenceFixed"
+        single_target = profile in {
+            "k8s-lab-vulnerable-single",
+            "k8s-lab-llm-vulnerable-single",
+        }
+        target_group = (
+            next((group for group in SHARED_IMAGE_GROUPS if target in group), frozenset())
+            if single_target
+            else frozenset()
+        )
+        for component_id in ids:
+            if single_target and (component_id == target or component_id in target_group):
+                continue
+            reference = reference_record(component_id)
+            blockers.extend(validate_record(component_id, reference))
+            components[component_id] = {
+                "version": str(reference["version"]),
+                "channel": "referenceFixed",
+                "sourceRef": str(reference["sourceRef"]),
+                "sourceCommit": reference.get("sourceCommit"),
+                "image": reference.get("image"),
+                "digest": reference.get("digest"),
+                "artifact": reference.get("artifact"),
+                "artifactDigest": reference.get("artifactDigest"),
+                "artifactFile": reference.get("artifactFile"),
+                "runtimeClosure": reference.get("runtimeClosure"),
+                "verificationStatus": reference.get("verificationStatus"),
+                "checkout": (reference.get("verification") or {}).get("checkout"),
+                "treeSha256": (reference.get("verification") or {}).get("treeSha256"),
+                "fixesBugRefs": reference.get("fixesBugRefs"),
+                "fixEvidence": reference.get("fixEvidence"),
+                "fixRefs": reference.get("fixRefs"),
+                "fixCommit": reference.get("fixCommit"),
+            }
+        if target and vulnerable_version and fixed_version:
+            # the pair records replace the target's catalog slots for this
+            # experiment; both were validated above
+            record = pair_vulnerable_record if single_target else pair_fixed_record
+            if record is None:
+                blockers.append("scenario version pair records are not resolved")
+            else:
+                components[target] = {
+                    "version": record["version"],
+                    "channel": record["channel"],
+                    "sourceRef": str(record.get("sourceRef")),
+                    "sourceCommit": record.get("sourceCommit"),
+                    "image": record.get("image"),
+                    "digest": record.get("digest"),
+                    "artifact": record.get("artifact"),
+                    "artifactDigest": record.get("artifactDigest"),
+                    "artifactFile": record.get("artifactFile"),
+                    "runtimeClosure": record.get("runtimeClosure"),
+                    "verificationStatus": record.get("verificationStatus"),
+                    "checkout": (record.get("verification") or {}).get("checkout"),
+                    "treeSha256": (record.get("verification") or {}).get("treeSha256"),
+                    "fixesBugRefs": record.get("fixesBugRefs"),
+                    "fixEvidence": record.get("fixEvidence"),
+                    "fixRefs": record.get("fixRefs"),
+                    "fixCommit": record.get("fixCommit"),
+                    "runtimeArtifacts": record.get("runtimeArtifacts"),
+                }
+
+    result = {
+        "apiVersion": "oa.atrium/v1",
+        "kind": "ExperimentVersionProfile",
+        "metadata": {
+            "runId": run_id,
+            "profileId": f"vp-run-{run_id}",
+            "profile": profile,
+            "generatedAt": timestamp(),
+            "status": "blocked" if blockers else "ready",
+        },
+        "spec": {
+            "baseVersionProfile": base_lock["metadata"]["profileId"],
+            "baseLock": "third_party/versions.lock.yaml",
+            "baseLockSha256": sha256(LOCK),
+            "target": target,
+            "fault": (
+                {
+                    "target": target,
+                    "type": fault_type,
+                    "cleanupRequired": True,
+                }
+                if fault_type
+                else None
+            ),
+            "isolation": {
+                **overlay["spec"]["isolation"],
+                "composeProject": f"oa-experiment-{run_id}",
+                "volumeNamespace": f"oa-experiment-{run_id}",
+                "secretNamespace": f"oa-experiment-{run_id}",
+            },
+            "components": components,
+            "blockers": sorted(set(blockers)),
+        },
+    }
+    destination = output or (ROOT / ".runtime" / "profiles" / run_id / "version-profile.lock.yaml")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(yaml.safe_dump(result, sort_keys=False, width=120), encoding="utf-8")
+    return destination, result
+
+
+def run_directory(run_id: str) -> Path:
+    return ROOT / ".runtime" / "profiles" / str(uuid.UUID(run_id))
+
+
+def run_management_subnet(run_id: str) -> str:
+    """Stable per-run subnet for the pinned oa-management compose network.
+
+    The network was pinned to 172.30.11.0/24, which serializes all
+    experiments: any two concurrent single-target profiles collide on subnet
+    creation ("Pool overlaps with other one on this address space"). Deriving
+    the subnet from the run id lets parallel comparisons provision
+    independently; direct stackctl use (platform/dev stack) sets nothing and
+    compose falls back to the original pinned value.
+    """
+    slot = int(
+        hashlib.sha256(("oa-mgmt-subnet:" + run_id).encode("utf-8")).hexdigest()[:8], 16
+    ) % 1024
+    return f"10.{200 + slot // 256}.{slot % 256}.0/24"
+
+
+def lifecycle_environment(run_id: str, profile: str, lock_path: Path) -> dict[str, str]:
+    directory = run_directory(run_id)
+    stack_runtime = directory / "stack"
+    return {
+        "OA_STACK_RUNTIME": str(stack_runtime),
+        "OA_MGMT_SUBNET": run_management_subnet(run_id),
+        "OA_STACK_ENV": str(stack_runtime / "stack.env"),
+        "OA_STACK_IMAGE_ENV": str(directory / "component-images.env"),
+        "OA_STACK_LOCK": str(lock_path),
+        "OA_STACK_COMPOSE_FILES": str(ROOT / "deploy/compose/stack.yaml")
+        + ":"
+        + str(ROOT / "deploy/compose/experiment.override.yaml"),
+        "OA_STACK_PROFILE": profile,
+        "OA_STACK_PROJECT": "oa-experiment-" + run_id,
+    }
+
+
+def render_image_environment(profile: dict[str, Any], destination: Path) -> None:
+    lines = ["# Generated by profilectl; do not edit."]
+    for component_id, record in sorted(profile["spec"]["components"].items()):
+        if record.get("image"):
+            name = re.sub(r"[^A-Z0-9]", "_", component_id.upper()) + "_IMAGE"
+            lines.append(f"{name}={record['image']}@{record['digest']}")
+        # Addon images declared by the component's runtime closure follow the
+        # component's channel: a multi-image component (for example dify's
+        # plugin daemon, which differs between 1.10.1-fix.1 and 1.11.0) renders
+        # the matching addon per experiment channel instead of a tag-pinned
+        # compose default.
+        artifacts = record.get("runtimeArtifacts")
+        if not artifacts and record.get("runtimeClosure"):
+            closure_path = ROOT / str(record["runtimeClosure"])
+            if closure_path.is_file():
+                closure = load_yaml(closure_path)
+                artifacts = (closure.get("spec") or {}).get("artifacts") or []
+        for artifact in artifacts or []:
+            artifact_id = str(artifact.get("id") or "")
+            reference = str(artifact.get("reference") or "")
+            digest = str(artifact.get("digest") or "")
+            if not artifact_id or not reference or artifact_id == "primary-runtime":
+                continue
+            if digest and "@" not in reference:
+                reference = f"{reference}@{digest}"
+            name = re.sub(r"[^A-Z0-9]", "_", f"{component_id}_{artifact_id}".upper()) + "_IMAGE"
+            lines.append(f"{name}={reference}")
+    destination.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    destination.chmod(0o600)
+
+
+def invoke_stackctl(command: str, environment: dict[str, str]) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(ROOT / "tools/stackctl"), command],
+        cwd=ROOT,
+        env={**__import__("os").environ, **environment},
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+
+
+def write_lifecycle_state(directory: Path, value: dict[str, Any]) -> None:
+    path = directory / "lifecycle.json"
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    path.chmod(0o600)
+
+
+def start_lifecycle(
+    profile: str,
+    *,
+    target: str | None,
+    fault_type: str | None,
+    run_id: str,
+    vulnerable_version: str | None = None,
+    fixed_version: str | None = None,
+    scenario_id: str | None = None,
+) -> dict[str, Any]:
+    directory = run_directory(run_id)
+    state_path = directory / "lifecycle.json"
+    if state_path.exists():
+        existing_state = cast(dict[str, Any], json.loads(state_path.read_text(encoding="utf-8")))
+        if existing_state.get("status") in {"starting", "running"}:
+            raise ValueError(f"run is already {existing_state['status']}: {run_id}")
+    directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+    directory.chmod(0o700)
+    lock_path, rendered = render(
+        profile,
+        target=target,
+        fault_type=fault_type,
+        run_id=run_id,
+        output=directory / "version-profile.lock.yaml",
+        vulnerable_version=vulnerable_version,
+        fixed_version=fixed_version,
+    )
+    if rendered["metadata"]["status"] != "ready":
+        raise ValueError("version profile is blocked: " + "; ".join(rendered["spec"]["blockers"]))
+    render_image_environment(rendered, directory / "component-images.env")
+    environment = lifecycle_environment(run_id, profile, lock_path)
+    if target:
+        environment["OA_STACK_TARGET_COMPONENT"] = target
+    if scenario_id:
+        environment["OA_STACK_SCENARIO_ID"] = scenario_id
+    state: dict[str, Any] = {
+        "runId": run_id,
+        "profile": profile,
+        "project": environment["OA_STACK_PROJECT"],
+        "status": "starting",
+        "startedAt": timestamp(),
+        "stoppedAt": None,
+        "cleanupAt": None,
+        "versionProfile": str(lock_path.relative_to(ROOT)),
+        "versionProfileSha256": sha256(lock_path),
+        "secrets": str((directory / "stack/stack.env").relative_to(ROOT)),
+        "publicPorts": [],
+        "syntheticDataOnly": True,
+        "cleanupConfirmed": False,
+    }
+    write_lifecycle_state(directory, state)
+    log_parts: list[str] = []
+    # stackctl `up` performs preparation and Compose validation itself. Calling
+    # all three public commands would repeat the full immutable-tree audit.
+    for command in ("up",):
+        result = invoke_stackctl(command, environment)
+        log_parts.append(f"[{command}]\n{result.stdout}{result.stderr}")
+        if result.returncode:
+            state["status"] = "failed"
+            state["failure"] = f"stackctl {command} returned {result.returncode}"
+            write_lifecycle_state(directory, state)
+            (directory / "lifecycle.log").write_text("\n".join(log_parts), encoding="utf-8")
+            raise RuntimeError(result.stderr.strip() or result.stdout.strip())
+    (directory / "lifecycle.log").write_text("\n".join(log_parts), encoding="utf-8")
+    state["status"] = "running"
+    state["verifiedAt"] = timestamp()
+    state["runtimeManifest"] = str((directory / "stack/runtime-manifest.yaml").relative_to(ROOT))
+    write_lifecycle_state(directory, state)
+    return state
+
+
+def operate_lifecycle(command: str, run_id: str) -> dict[str, Any]:
+    directory = run_directory(run_id)
+    state_path = directory / "lifecycle.json"
+    if not state_path.is_file():
+        raise ValueError(f"unknown run: {run_id}")
+    state = cast(dict[str, Any], json.loads(state_path.read_text(encoding="utf-8")))
+    lock_path = ROOT / state["versionProfile"]
+    environment = lifecycle_environment(run_id, str(state["profile"]), lock_path)
+    # The lock records the single-target request; propagating it here mirrors
+    # start_lifecycle so `stackctl cleanup` tears down the same LLM compose
+    # profile that `stackctl up` activated for the target component.
+    lock_target = load_yaml(lock_path)["spec"].get("target")
+    if lock_target:
+        environment["OA_STACK_TARGET_COMPONENT"] = str(lock_target)
+    if command == "status":
+        result = invoke_stackctl("status", environment)
+        state["composeStatus"] = result.stdout.strip()
+        state["composeStatusReturnCode"] = result.returncode
+        return state
+    stack_command = "down" if command == "stop" else "cleanup"
+    result = invoke_stackctl(stack_command, environment)
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or result.stdout.strip())
+    if command == "stop":
+        state["status"] = "stopped"
+        state["stoppedAt"] = timestamp()
+    else:
+        state["status"] = "cleaned"
+        state["cleanupAt"] = timestamp()
+        state["cleanupConfirmed"] = True
+        inspect = subprocess.run(
+            [
+                "docker",
+                "ps",
+                "-a",
+                "--filter",
+                f"label=com.docker.compose.project={state['project']}",
+                "--format",
+                "{{.ID}}",
+            ],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+        if inspect.returncode or inspect.stdout.strip():
+            state["status"] = "cleanup_failed"
+            state["cleanupConfirmed"] = False
+            write_lifecycle_state(directory, state)
+            raise RuntimeError("experiment containers remain after cleanup")
+    write_lifecycle_state(directory, state)
+    return state
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="profilectl")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("list")
+    render_parser = commands.add_parser("render")
+    render_parser.add_argument("--profile", required=True, choices=tuple(PROFILE_DIRS))
+    render_parser.add_argument("--target")
+    render_parser.add_argument("--fault-type", choices=tuple(sorted(FAULT_TYPES)))
+    render_parser.add_argument("--run-id")
+    render_parser.add_argument("--output")
+    start_parser = commands.add_parser("start")
+    start_parser.add_argument("--profile", required=True, choices=tuple(PROFILE_DIRS))
+    start_parser.add_argument("--target")
+    start_parser.add_argument("--fault-type", choices=tuple(sorted(FAULT_TYPES)))
+    start_parser.add_argument("--run-id", required=True)
+    start_parser.add_argument("--vulnerable-version")
+    start_parser.add_argument("--fixed-version")
+    start_parser.add_argument("--scenario-id")
+    for command in ("status", "stop", "cleanup"):
+        lifecycle_parser = commands.add_parser(command)
+        lifecycle_parser.add_argument("--run-id", required=True)
+    args = parser.parse_args()
+    try:
+        if args.command == "list":
+            print(json.dumps({"profiles": sorted(PROFILE_DIRS)}))
+            return 0
+        if args.command == "start":
+            run_id = str(uuid.UUID(args.run_id))
+            state = start_lifecycle(
+                args.profile,
+                target=args.target,
+                fault_type=args.fault_type,
+                run_id=run_id,
+                vulnerable_version=getattr(args, "vulnerable_version", None),
+                fixed_version=getattr(args, "fixed_version", None),
+                scenario_id=getattr(args, "scenario_id", None),
+            )
+            print(json.dumps(state, sort_keys=True))
+            return 0
+        if args.command in {"status", "stop", "cleanup"}:
+            state = operate_lifecycle(args.command, str(uuid.UUID(args.run_id)))
+            print(json.dumps(state, sort_keys=True))
+            return 0
+        run_id = str(uuid.UUID(args.run_id)) if args.run_id else str(uuid.uuid4())
+        destination, value = render(
+            args.profile,
+            target=args.target,
+            fault_type=args.fault_type,
+            run_id=run_id,
+            output=Path(args.output) if args.output else None,
+        )
+        print(
+            json.dumps(
+                {
+                    "status": value["metadata"]["status"],
+                    "profile": args.profile,
+                    "path": str(destination),
+                    "blockers": value["spec"]["blockers"],
+                },
+                sort_keys=True,
+            )
+        )
+        return 0 if value["metadata"]["status"] == "ready" else 2
+    except (KeyError, OSError, RuntimeError, ValueError, yaml.YAMLError) as exc:
+        print(json.dumps({"status": "failed", "error": str(exc)}), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

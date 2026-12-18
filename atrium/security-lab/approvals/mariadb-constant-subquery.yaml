@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: DefectApprovalRecord
+metadata:
+  id: mariadb-constant-subquery
+  requestedBy: oa-security-lab-operator
+spec:
+  status: granted
+  scenarioId: mariadb-constant-subquery
+  manifestSha256: 090b1a657eedb2d7ef41031e87c90cb5d82e435aab7bb6bae5164c0e9cf77467
+  reason: 'Approved disruptive single-target diagnostic: MDEV-29362 crashes the isolated
+    mariadb container on disposable volumes; the container restart policy recovers
+    the server and the probe verifies recovery before returning.'
+  grantedAt: '2026-10-20T00:00:00Z'

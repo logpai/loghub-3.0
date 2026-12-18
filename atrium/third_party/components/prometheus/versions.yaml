@@ -1,0 +1,210 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: prometheus
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/prometheus/prometheus
+    license: Apache-2.0
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - notice
+    - attribution
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 3.11.1
+    sourceRef: v3.11.1
+    bugRefs:
+    - CVE-2026-40179
+    fixedIn:
+    - 3.11.2
+    evidence: https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+    image: docker.io/prom/prometheus:v3.11.1
+    sourceCommit: 1bd2f3a9fdedf52e6f613449cc4c50e86ca24676
+    digest: sha256:759ea6db49103737f2a6f420b0d1632062d8ad99dec086c76db605fd0bf23e15
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:36:51Z'
+      resultLog: docs/component-notes/compatibility/prometheus/3.11.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/prometheus/checkouts/3.11.1
+      treeSha256: sha256:e4eb662aa8d79cfbf57b29a953d35dbe01de97be9ef0c6009832be710b642844
+    evidenceSnapshot:
+      source: https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+      finalUrl: https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+      contentType: text/html; charset=utf-8
+      sha256: sha256:07c8fb0398bb2d3993b65aac9aab5f00f9f0fad949ba77bbbc29e2d26680f894
+      size: 202081
+      acquiredAt: '2026-08-18T14:33:58Z'
+      file: third_party/components/prometheus/evidence/3.11.1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 1bd2f3a9fdedf52e6f613449cc4c50e86ca24676
+      sourcePath: LICENSE
+      sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+      file: third_party/components/prometheus/evidence/3.11.1/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:29Z'
+    runtimeClosure: third_party/runtime-closures/prometheus/3.11.1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+    reproductionTest: tests/component-compatibility/prometheus/metric_label_xss.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/prometheus/3.11.1.json
+      resultLogSha256: sha256:c4e145ac6b1c045962f6b476e1b8adb81d4bf239d2c9074028737ddc79763b77
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 3.13.2
+    source: https://github.com/prometheus/prometheus/releases
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 3.11.2
+    sourceRef: v3.11.2
+    image: docker.io/prom/prometheus:v3.11.2
+    sourceCommit: f0f0fdd679dcd6df320b0558b20919f7cd44c407
+    digest: sha256:5550dc63da361dc30f6fe02ac0e4dfc736ededfef3c8d12a634db04a67824d78
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:36:52Z'
+      resultLog: docs/component-notes/compatibility/prometheus/3.11.2.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/prometheus/checkouts/3.11.2
+      treeSha256: sha256:28ee5b66f41e1bcc605643b3ab68b40d3d6df91a4d6b2d599a6554109a9819e7
+    evidenceSnapshot:
+      source: https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+      finalUrl: https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+      contentType: text/html; charset=utf-8
+      sha256: sha256:36a5792b3edd4882c700b7e535af4cf9afebfc8827237386018f10bd0eefacf7
+      size: 202081
+      acquiredAt: '2026-08-18T13:54:43Z'
+      file: third_party/components/prometheus/evidence/3.11.2/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: f0f0fdd679dcd6df320b0558b20919f7cd44c407
+      sourcePath: LICENSE
+      sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+      file: third_party/components/prometheus/evidence/3.11.2/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:29Z'
+    fixesBugRefs:
+    - CVE-2026-40179
+    - GHSA-vffh-x6r8-xx99
+    fixEvidence: https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+    fixRefs:
+    - https://github.com/prometheus/prometheus/pull/18506
+    - https://github.com/prometheus/prometheus/commit/fddbccf79bc81a870dd455dfd1c8368d31b93a4b
+    - https://github.com/prometheus/prometheus/releases/tag/v3.11.2
+    fixCommit: fddbccf79bc81a870dd455dfd1c8368d31b93a4b
+    runtimeClosure: third_party/runtime-closures/prometheus/3.11.2.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/prometheus/metric_label_xss.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/prometheus/3.11.2.json
+      resultLogSha256: sha256:a61cbbbf2e6930939e44fb0bb4669b577d0b762a5df7bc59ef0c626b93885bb2
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions:
+  - version: 3.11.2
+    sourceRef: v3.11.2
+    bugRefs:
+    - CVE-2026-42154
+    fixedIn:
+    - 3.11.3
+    evidence: https://github.com/prometheus/prometheus/pull/18584
+    image: docker.io/prom/prometheus:v3.11.2
+    digest: sha256:5550dc63da361dc30f6fe02ac0e4dfc736ededfef3c8d12a634db04a67824d78
+    sourceCommit: f0f0fdd679dcd6df320b0558b20919f7cd44c407
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T02:44:08.797004Z'
+      resultLog: docs/component-notes/compatibility/prometheus/3.11.2.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/prometheus/checkouts/3.11.2
+      treeSha256: sha256:28ee5b66f41e1bcc605643b3ab68b40d3d6df91a4d6b2d599a6554109a9819e7
+    evidenceSnapshot:
+      source: https://github.com/prometheus/prometheus/pull/18584
+      finalUrl: https://github.com/prometheus/prometheus/pull/18584
+      contentType: text/html; charset=utf-8
+      sha256: sha256:2fee34c9567dc451c0ddde0432f5737cf121b72a180923acde74958728888939
+      size: 471266
+      acquiredAt: '2026-11-17T02:40:18Z'
+      file: third_party/components/prometheus/evidence/3.11.2/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: f0f0fdd679dcd6df320b0558b20919f7cd44c407
+      sourcePath: LICENSE
+      sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+      file: third_party/components/prometheus/evidence/3.11.2/upstream-license.snapshot
+      recordedAt: '2026-11-17T02:37:06Z'
+    runtimeClosure: third_party/runtime-closures/prometheus/3.11.2.lock.yaml
+    reproductionTest: tests/component-compatibility/prometheus/snappy_decoded_len.py
+    affectedRangeEvidence: https://github.com/prometheus/prometheus/pull/18584
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/prometheus/3.11.2.json
+      resultLogSha256: sha256:a61cbbbf2e6930939e44fb0bb4669b577d0b762a5df7bc59ef0c626b93885bb2
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latestVerifiedCompatible:
+    version: 3.11.3
+    sourceRef: v3.11.3
+    bugRefs: []
+    fixedIn: []
+    evidence: https://github.com/prometheus/prometheus/pull/18584
+    image: prom/prometheus:v3.11.3
+    sourceCommit: eb173f5256d4022afba1e9bc3d19740a76859fae
+    digest: sha256:e4254400b85610324913f0dc4acf92603d9984e7519414c5a12811aa6146acc3
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T02:41:57.103357Z'
+      resultLog: docs/component-notes/compatibility/prometheus/3.11.3.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/prometheus/checkouts/3.11.3
+      treeSha256: sha256:989002ae952b8489f6258fd4fe8a6a1116d0fa2bed2e2466070d392959d1567a
+    evidenceSnapshot:
+      source: https://github.com/prometheus/prometheus/pull/18584
+      finalUrl: https://github.com/prometheus/prometheus/pull/18584
+      contentType: text/html; charset=utf-8
+      sha256: sha256:7e50b5bf00466cb47cb3529403aca2ce1c9fabb2b705ac83e15710eea43d39b7
+      size: 471271
+      acquiredAt: '2026-11-17T02:37:59Z'
+      file: third_party/components/prometheus/evidence/3.11.3/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: eb173f5256d4022afba1e9bc3d19740a76859fae
+      sourcePath: LICENSE
+      sha256: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+      file: third_party/components/prometheus/evidence/3.11.3/upstream-license.snapshot
+      recordedAt: '2026-11-17T02:38:11Z'
+    runtimeClosure: third_party/runtime-closures/prometheus/3.11.3.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/prometheus/prometheus/pull/18584
+    reproductionTest: tests/component-compatibility/prometheus/snappy_decoded_len.py
+    compatibility: {}
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+    fixesBugRefs:
+    - CVE-2026-42154
+    fixEvidence: https://github.com/prometheus/prometheus/pull/18584
+    fixRefs:
+    - https://github.com/prometheus/prometheus/pull/18584
+    - https://github.com/prometheus/prometheus/pull/18585
+    fixCommit: 327393517041139946b96d03c90252e6f5fe4063

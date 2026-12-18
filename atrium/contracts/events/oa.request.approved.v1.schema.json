@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/oa.request.approved.v1.schema.json",
+  "title": "OA request approved v1", "type": "object",
+  "required": ["specversion", "id", "type", "source", "subject", "time", "trace_id", "data"],
+  "properties": {"specversion": {"const": "1.0"}, "id": {"type": "string", "format": "uuid"}, "type": {"const": "oa.request.approved.v1"}, "source": {"const": "oa_hub"}, "subject": {"type": "string"}, "time": {"type": "string", "format": "date-time"}, "trace_id": {"type": "string"}, "run_id": {"type": ["string", "null"]}, "data": {"type": "object", "required": ["request_id", "request_type", "status", "version"], "properties": {"request_id": {"type": "string", "format": "uuid"}, "request_type": {"type": "string"}, "status": {"const": "APPROVED"}, "version": {"type": "integer", "minimum": 1}}}}
+}

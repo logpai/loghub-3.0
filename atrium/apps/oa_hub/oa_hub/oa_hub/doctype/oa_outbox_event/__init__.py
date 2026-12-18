@@ -1,0 +1,1 @@
+"""OA Outbox Event DocType."""

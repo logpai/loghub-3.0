@@ -1,0 +1,86 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: prometheus-remote-read-snappy-bomb
+  labels:
+    purpose: product-defect
+spec:
+  component: prometheus
+  versionPair:
+    vulnerable: 3.11.2
+    fixed: 3.11.3
+  defectRefs: [CVE-2026-42154]
+  capability: Observability Metrics Store
+  executor: prometheus_remote_read_snappy_bomb_v1
+  safetyClass: read-only
+  interface: native-application-api
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Single-target prometheus profile on the scenario 3.11 pair; the remote
+    read endpoint and the self-scrape /metrics surface are the product
+    defaults, no deployment-form change.
+  fixture:
+    synthetic: true
+    description: Three POSTs to /api/v1/read carrying a 12MiB snappy payload
+      that declares and expands to 256MiB (4-byte literal seed plus copy
+      tags); the decoded data is invalid protobuf and nothing is stored.
+    credentialScope: none
+    data:
+      requests: 3
+      declaredDecodedMiB: 256
+  trigger:
+    operation: probe_remote_read_snappy_bomb
+    input: POST the real-expansion snappy bomb to the remote read endpoint
+      while sampling the product's own process_resident_memory_bytes from
+      /metrics at 50ms, then observe whether the resident set spikes by
+      hundreds of MiB before the payload is rejected.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: read_memory_spike_exceeds_128mib
+      condition: equals
+      value: 'true'
+    - name: decoded_len_guard_present
+      condition: equals
+      value: 'false'
+    - name: remote_read_rejected
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: read_memory_spike_exceeds_128mib
+      condition: equals
+      value: 'false'
+    - name: decoded_len_guard_present
+      condition: equals
+      value: 'true'
+    - name: remote_read_rejected
+      condition: equals
+      value: 'true'
+  observables: [read_memory_spike_exceeds_128mib, decoded_len_guard_present, remote_read_rejected]
+  accessPolicy:
+    allowedHosts: [prometheus]
+    allowedPaths: [/api/v1/read, /metrics]
+    allowedMethods: [GET, POST]
+    maxRequests: 16
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

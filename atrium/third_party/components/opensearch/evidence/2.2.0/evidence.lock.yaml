@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: opensearch
+  version: 2.2.0
+spec:
+  source: https://github.com/opensearch-project/security/security/advisories/GHSA-f4qr-f4xx-hjxw
+  finalUrl: https://github.com/opensearch-project/security/security/advisories/GHSA-f4qr-f4xx-hjxw
+  contentType: text/html; charset=utf-8
+  sha256: sha256:69bcba91ff9bf3b4888f7fa601a4ad3227e925af676d44ae7a53179dd083bb90
+  size: 194239
+  acquiredAt: '2026-08-18T13:54:37Z'
+  file: third_party/components/opensearch/evidence/2.2.0/upstream-evidence.snapshot

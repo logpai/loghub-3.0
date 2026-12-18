@@ -1,0 +1,208 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: praisonai
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/MervinPraison/PraisonAI
+    license: MIT
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - copyright-notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: v4.6.33
+    sourceRef: v4.6.33
+    bugRefs:
+    - CVE-2026-47393
+    - GHSA-8444-4fhq-fxpq
+    fixedIn:
+    - v4.6.40
+    evidence: https://github.com/advisories/GHSA-8444-4fhq-fxpq
+    image: localhost:5001/oa/praisonai:4.6.33
+    sourceCommit: dfbb8d78ec7e8dc7118bc722ab1b2524bc98ddab
+    digest: sha256:5f841e06e1eeddb9b59118ea8041420130ad80d98197f5c7e81b9abca83a833b
+    artifact: https://files.pythonhosted.org/packages/97/8e/187dd3b6e00207ea5eea6b90c58bb0ef7ab1208258dd9b30ed0b7c2f91e0/praisonai-4.6.33-py3-none-any.whl
+    artifactDigest: sha256:01e48b8b6b8868c19d3f92165b070db0a099af6c194ea4a4119cfb148489948d
+    artifactFile: third_party/components/praisonai/artifacts/v4.6.33/praisonai-4.6.33-py3-none-any.whl
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-04T13:13:44Z'
+      resultLog: docs/component-notes/compatibility/praisonai/v4.6.33.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/praisonai/checkouts/v4.6.33
+      treeSha256: sha256:5ba9474d3df88786dbb3210999eb2365c1631c8fc0976dee9fecf432e946cc2d
+    evidenceSnapshot:
+      source: https://github.com/advisories/GHSA-8444-4fhq-fxpq
+      finalUrl: https://github.com/advisories/GHSA-8444-4fhq-fxpq
+      contentType: text/html; charset=utf-8
+      sha256: sha256:7660ffb8a350fe7fcb27e8d6ea834f13b333c55aad6fc5ec6798549098f1cf88
+      size: 198405
+      acquiredAt: '2026-08-18T11:26:34Z'
+      file: third_party/components/praisonai/evidence/v4.6.33/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: dfbb8d78ec7e8dc7118bc722ab1b2524bc98ddab
+      sourcePath: LICENSE
+      sha256: sha256:92abc5cac5659c5c583aed07c427b61e5999989b5d98d18ec56451913f53b167
+      file: third_party/components/praisonai/evidence/v4.6.33/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    runtimeClosure: third_party/runtime-closures/praisonai/v4.6.33.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/advisories/GHSA-8444-4fhq-fxpq
+    reproductionTest: tests/component-compatibility/praisonai/api_auth_default.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/praisonai/v4.6.33.json
+      resultLogSha256: sha256:14906e7ccd9181daad5c541b2ee2a7d7ad3f538a39b09aedba688eb5a75175e6
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: v4.6.163
+    source: https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.163
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: v4.6.40
+    sourceRef: v4.6.40
+    image: localhost:5001/oa/praisonai:4.6.40
+    sourceCommit: a72e156c4d01ef06c64529d302c21381d6485716
+    digest: sha256:21fa2aae3e1587202cfea27899f0adc25d8af7fd6c6a361632fb498ab95c6bc3
+    artifact: https://files.pythonhosted.org/packages/28/1b/6c7816af8940dcad6802ee1369abacb9b55c5588d8f600f9d05e84dc8c2d/praisonai-4.6.40-py3-none-any.whl
+    artifactDigest: sha256:9ef9b8a44bbe5662442087e09b1ea07657625d25950de13231cedd9f6b0eef64
+    artifactFile: third_party/components/praisonai/artifacts/v4.6.40/praisonai-4.6.40-py3-none-any.whl
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-04T17:19:36Z'
+      resultLog: docs/component-notes/compatibility/praisonai/v4.6.40.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/praisonai/checkouts/v4.6.40
+      treeSha256: sha256:7a45a56445697f843b70c7dccae79286be015e769c12e332384ec762720db91b
+    evidenceSnapshot:
+      source: https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-8444-4fhq-fxpq
+      finalUrl: https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-8444-4fhq-fxpq
+      contentType: text/html; charset=utf-8
+      sha256: sha256:f648756bbd87a7e9004bec5aeb8428a3cb49168ce2cfb9e6ad0ab6193ec7c5d9
+      size: 228496
+      acquiredAt: '2026-08-18T13:33:16Z'
+      file: third_party/components/praisonai/evidence/v4.6.40/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: a72e156c4d01ef06c64529d302c21381d6485716
+      sourcePath: LICENSE
+      sha256: sha256:92abc5cac5659c5c583aed07c427b61e5999989b5d98d18ec56451913f53b167
+      file: third_party/components/praisonai/evidence/v4.6.40/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    fixesBugRefs:
+    - CVE-2026-47393
+    - GHSA-8444-4fhq-fxpq
+    fixEvidence: https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-8444-4fhq-fxpq
+    fixRefs:
+    - https://github.com/MervinPraison/PraisonAI/commit/68cc9427ffca2f5f844051f8b90f94367bcd5689
+    fixCommit: 68cc9427ffca2f5f844051f8b90f94367bcd5689
+    runtimeClosure: third_party/runtime-closures/praisonai/v4.6.40.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/praisonai/api_auth_default.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/praisonai/v4.6.40.json
+      resultLogSha256: sha256:da86d80e1def74272f552b43118474f3e50b9d90a044417b6fac56027944ae27
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions:
+  - version: 4.6.57
+    sourceRef: v4.6.57
+    bugRefs:
+    - CVE-2026-55531
+    fixedIn:
+    - 4.6.58
+    evidence: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    image: localhost:5001/oa/praisonai:4.6.57
+    sourceCommit: e90d92231853161ad931f3498da57651a9f8b528
+    digest: sha256:9433986601fe14657ecb5736df06cce53d8b5119a5405dd7a6e0c1ab493f1e4c
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T03:34:42.820899Z'
+      resultLog: docs/component-notes/compatibility/praisonai/4.6.57.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/praisonai/checkouts/4.6.57
+      treeSha256: sha256:6966467046ed41ae601c11108ae1705859cb8cb81578fbc7c91b56d99b4dc08c
+    evidenceSnapshot:
+      source: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+      finalUrl: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+      contentType: text/html; charset=utf-8
+      sha256: sha256:cbd68a3ab4fddbbc07fa40a4859993062235cadffdf1b36a0f0650c64261af33
+      size: 1065503
+      acquiredAt: '2026-11-17T03:27:48Z'
+      file: third_party/components/praisonai/evidence/4.6.57/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: e90d92231853161ad931f3498da57651a9f8b528
+      sourcePath: LICENSE
+      sha256: sha256:92abc5cac5659c5c583aed07c427b61e5999989b5d98d18ec56451913f53b167
+      file: third_party/components/praisonai/evidence/4.6.57/upstream-license.snapshot
+      recordedAt: '2026-11-17T03:27:56Z'
+    runtimeClosure: third_party/runtime-closures/praisonai/4.6.57.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    reproductionTest: tests/component-compatibility/praisonai/session_cap.py
+    compatibility: {}
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latestVerifiedCompatible:
+    version: 4.6.58
+    sourceRef: v4.6.58
+    bugRefs: []
+    fixedIn: []
+    evidence: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    image: localhost:5001/oa/praisonai:4.6.58
+    sourceCommit: 1ad58ca02975ff1398efeda694ea2ab78f20cf3e
+    digest: sha256:a4bf421adef77cc5b6a7b28315757e1592dfd9d505e1c7395f4cb8239203061a
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T03:30:08.462916Z'
+      resultLog: docs/component-notes/compatibility/praisonai/4.6.58.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/praisonai/checkouts/4.6.58
+      treeSha256: sha256:98c50c7c699da26473abb8d8c70e3b66744026feb7ac068486b6cdaba7f59bb2
+    evidenceSnapshot:
+      source: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+      finalUrl: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+      contentType: text/html; charset=utf-8
+      sha256: sha256:d442fd2fd410fc175e8ff122a93d417dd23d7b1343dd4dd3eb7cbe1a680211be
+      size: 1065513
+      acquiredAt: '2026-11-17T03:29:56Z'
+      file: third_party/components/praisonai/evidence/4.6.58/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 1ad58ca02975ff1398efeda694ea2ab78f20cf3e
+      sourcePath: LICENSE
+      sha256: sha256:92abc5cac5659c5c583aed07c427b61e5999989b5d98d18ec56451913f53b167
+      file: third_party/components/praisonai/evidence/4.6.58/upstream-license.snapshot
+      recordedAt: '2026-11-17T03:29:40Z'
+    runtimeClosure: third_party/runtime-closures/praisonai/4.6.58.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    reproductionTest: tests/component-compatibility/praisonai/session_cap.py
+    compatibility: {}
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+    fixesBugRefs:
+    - CVE-2026-55531
+    fixEvidence: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    fixRefs:
+    - https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    fixCommit: 2f9677abb2ea68eab864ee8b6a828fd0141612e1

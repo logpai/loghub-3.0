@@ -1,0 +1,83 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: autogen-studio-extension-resolution
+  labels:
+    purpose: product-defect
+spec:
+  component: autogen-studio
+  defectRefs: [GitHub-6580]
+  capability: AutoGen Connector Pack
+  executor: autogen_studio_extension_resolution_v1
+  safetyClass: build-time
+  interface: build-time
+  executionPath: build-time
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: explicit-approval
+  preconditions:
+  - Isolated single-target profile is started for the autogen-studio component (the
+    package runtime container ships the locked wheel and resolved closure).
+  - An explicit approval record bound to this manifest's exact bytes exists under
+    security-lab/approvals/.
+  fixture:
+    synthetic: true
+    description: The connector extension pack requirement documented in GH-6580
+      (autogen-ext 0.5.x resolves autogen-core 0.5.7), evaluated against the
+      product's own declared autogen-core constraint and the resolved closure of
+      the built runtime image. No install is performed and no network is used.
+    credentialScope: none
+    data:
+      extPackCoreVersion: '0.5.7'
+  trigger:
+    operation: probe_buildtime_resolution
+    input: Read the resolved autogen-core/autogen-ext versions and the product's
+      declared autogen-core requirement inside the locked runtime image and evaluate
+      whether the extension pack's required autogen-core version is admissible.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: extension_pack_core_resolvable
+      condition: equals
+      value: 'false'
+    - name: resolved_core_version
+      condition: equals
+      value: 0.4.9.3
+    - name: resolved_ext_version
+      condition: equals
+      value: 0.4.9.3
+  fixedExpectation:
+    observables:
+    - name: extension_pack_core_resolvable
+      condition: equals
+      value: 'true'
+    - name: resolved_core_version
+      condition: equals
+      value: 0.5.7
+    - name: resolved_ext_version
+      condition: equals
+      value: 0.5.7
+  observables: [extension_pack_core_resolvable, resolved_core_version, resolved_ext_version]
+  accessPolicy:
+    allowedHosts: []
+    allowedPaths: []
+    allowedMethods: []
+    maxRequests: 1
+  timeoutSeconds: 180
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 60
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

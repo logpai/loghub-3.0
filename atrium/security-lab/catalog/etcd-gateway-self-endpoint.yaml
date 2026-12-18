@@ -1,0 +1,84 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: etcd-gateway-self-endpoint
+  labels:
+    purpose: product-defect
+spec:
+  component: etcd
+  defectRefs: [etcd-commit-05c441f9]
+  capability: Configuration Store Diagnostic
+  executor: etcd_data_dir_permissions_v1
+  safetyClass: stateful
+  interface: infrastructure-diagnostic
+  executionPath: infrastructure-diagnostic
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the etcd component (the primary
+    etcd server serves the v3 API on its product port).
+  - The compaction-retention drill runs a disposable second etcd on separate
+    ports inside the per-run container; the primary server is untouched.
+  fixture:
+    synthetic: true
+    description: The drill uses its own data directory and ports (2380/2381)
+      inside the per-run container; process and state are removed after the
+      observation.
+    credentialScope: none
+    data: {}
+  trigger:
+    operation: kv_preflight
+    input: >-
+      Preflight the primary server with a v3 put/range round trip, then run the
+      compaction-retention drill - start a disposable second etcd with
+      --auto-compaction-mode revision --auto-compaction-retention=-1 and observe
+      whether the configuration is accepted or rejected at startup.
+  runtime:
+    mode: single-target-profile
+    diagnostic: etcd-compaction-retention-drill
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: drill_server_accepted
+      condition: equals
+      value: 'true'
+    - name: drill_rejected_at_parse
+      condition: equals
+      value: 'false'
+    - name: kv_round_trip
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: drill_server_accepted
+      condition: equals
+      value: 'false'
+    - name: drill_rejected_at_parse
+      condition: equals
+      value: 'true'
+    - name: kv_round_trip
+      condition: equals
+      value: 'true'
+  observables: [drill_server_accepted, drill_rejected_at_parse, kv_round_trip]
+  accessPolicy:
+    allowedHosts: [etcd]
+    allowedPaths: []
+    allowedMethods: []
+    maxRequests: 2
+  timeoutSeconds: 180
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 60
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

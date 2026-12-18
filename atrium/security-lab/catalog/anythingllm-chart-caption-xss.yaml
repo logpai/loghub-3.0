@@ -1,0 +1,72 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: anythingllm-chart-caption-xss
+  labels:
+    purpose: product-defect
+spec:
+  component: anythingllm
+  defectRefs: [CVE-2026-41318, GHSA-4q6m-qh3w-9gf5]
+  capability: Workspace RAG Chart Rendering
+  executor: anythingllm_caption_xss_v1
+  safetyClass: read-only
+  interface: product-route
+  executionPath: native-application
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the anythingllm component (the
+    locked container serving the workspace frontend on its product port).
+  fixture:
+    synthetic: true
+    description: No data is created; the probe inspects the JavaScript bundle the
+      deployed product serves for the workspace chat route (the Chartable chunk).
+    credentialScope: none
+    data: {}
+  trigger:
+    operation: inspect_served_bundle
+    input: Fetch the served /index.js and every lazy chunk from the deployed
+      product port and match the chart-caption render sites against the sanitized
+      and unsanitized dangerouslySetInnerHTML byte patterns.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: unsanitized_caption_render
+      condition: equals
+      value: 'true'
+    - name: sanitized_caption_render
+      condition: equals
+      value: 'false'
+  fixedExpectation:
+    observables:
+    - name: unsanitized_caption_render
+      condition: equals
+      value: 'false'
+    - name: sanitized_caption_render
+      condition: equals
+      value: 'true'
+  observables: [unsanitized_caption_render, sanitized_caption_render]
+  accessPolicy:
+    allowedHosts: [anythingllm]
+    allowedPaths: [/index.js, /assets/]
+    allowedMethods: [GET]
+    maxRequests: 64
+  timeoutSeconds: 180
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

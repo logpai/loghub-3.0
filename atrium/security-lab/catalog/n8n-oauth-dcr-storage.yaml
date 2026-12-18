@@ -1,0 +1,78 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: n8n-oauth-dcr-storage
+  labels:
+    purpose: product-defect
+spec:
+  component: n8n
+  versionPair:
+    vulnerable: 2.37.6
+    fixed: 2.37.7
+  defectRefs: [CVE-2026-86075]
+  capability: Department Automation Workspace
+  executor: n8n_oauth_dcr_storage_v1
+  safetyClass: read-only
+  interface: native-application-api
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Single-target n8n profile on the scenario 2.37 pair with a fresh per-run
+    volume; the DCR route is registered unconditionally on main instances and
+    skips auth, so no product setup or login is needed.
+  fixture:
+    synthetic: true
+    description: Two anonymous dynamic client registrations against the
+      unauthenticated /oauth/register route, one baseline and one carrying a
+      12MiB client_name.
+    credentialScope: scenario-scoped
+    data:
+      triggerPath: /oauth/register
+      hugeClientNameBytes: 12582919
+  trigger:
+    operation: probe_oauth_dcr_storage
+    input: Register a baseline OAuth client, then one whose client_name is
+      12MiB long, and observe which registrations the server accepts.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: dcr_baseline_accepted
+      condition: equals
+      value: 'true'
+    - name: dcr_huge_client_name_accepted
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: dcr_baseline_accepted
+      condition: equals
+      value: 'true'
+    - name: dcr_huge_client_name_accepted
+      condition: equals
+      value: 'false'
+  observables: [dcr_baseline_accepted, dcr_huge_client_name_accepted]
+  accessPolicy:
+    allowedHosts: [n8n]
+    allowedPaths: [/oauth/register]
+    allowedMethods: [POST]
+    maxRequests: 4
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

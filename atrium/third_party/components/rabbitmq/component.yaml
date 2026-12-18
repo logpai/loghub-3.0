@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: rabbitmq
+  displayName: RabbitMQ
+spec:
+  repository: https://github.com/rabbitmq/rabbitmq-server
+  license: MPL-2.0
+  category: traditional-supporting
+  ratioCount: true
+  compatibilityGroup: messaging
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - rabbitmq
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/rabbitmq/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

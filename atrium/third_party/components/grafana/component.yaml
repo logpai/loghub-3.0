@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: grafana
+  displayName: Grafana
+spec:
+  repository: https://github.com/grafana/grafana
+  license: AGPL-3.0-only
+  category: traditional-supporting
+  ratioCount: true
+  compatibilityGroup: observability
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - grafana
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/grafana/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

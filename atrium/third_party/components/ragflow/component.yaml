@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: ragflow
+  displayName: RAGFlow
+spec:
+  repository: https://github.com/infiniflow/ragflow
+  license: Apache-2.0
+  category: llm-agent-application
+  ratioCount: true
+  compatibilityGroup: llm-rag
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - ragflow
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/ragflow/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: nextcloud-server
+  version: 31.0.1
+spec:
+  source: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-q568-2933-gcjq
+  finalUrl: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-q568-2933-gcjq
+  contentType: text/html; charset=utf-8
+  sha256: sha256:548b27c031f6d8504a5ee32b6e4ebc9f6245bd1207eb8c424eda7cf7adcbc23c
+  size: 200558
+  acquiredAt: '2026-08-18T13:54:39Z'
+  file: third_party/components/nextcloud-server/evidence/31.0.1/upstream-evidence.snapshot

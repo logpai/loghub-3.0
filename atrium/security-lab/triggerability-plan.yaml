@@ -1,0 +1,828 @@
+apiVersion: oa.atrium/v1
+kind: DefectTriggerabilityPlan
+metadata:
+  generatedAt: '2026-10-19T00:00:00Z'
+  specification: docs/ARCHITECTURE.md
+  decision: docs/SCENARIOS.md
+spec:
+  expectedProducts: 27
+  expectedScenarios: 40
+  categoryCounts:
+    traditional-supporting: 14
+    llm-agent-application: 13
+  states:
+    artifact:
+    - candidate
+    - verified
+    - blocked
+    runtime:
+    - not-run
+    - basic-admission-passed
+    - verified
+    - blocked
+    reachability:
+    - planned
+    - verified
+    - blocked
+    differential:
+    - not-run
+    - verified
+    - blocked
+  scenarios:
+  - id: apache-apisix-forward-auth
+    component: apache-apisix
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2024-32638
+    vulnerableVersion: 3.9.0
+    fixedVersion: 3.9.1
+    capability: External Authorization Policy
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: apache-apisix-batch-access-control
+    component: apache-apisix
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2022-24112
+    vulnerableVersion: 2.12.0
+    fixedVersion: 2.12.1
+    capability: Batch Dashboard Aggregation
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+    blocker: "Unblocked via scenario-declared version-pair support in the      \ profiler/runner: the manifest declares versionPair (2.12.0/2.12.1),      \ profilectl render resolves the target's records from the catalog's      \ switchableBuggyVersions (2.12.0) and the latestVerifiedCompatible slot      \ (2.12.1, both fully admitted with evidence/license/runtime-closure      \ locks and materialization proofs), and stackctl renders the 2.12      \ scenario config template (loopback-only admin allowlist,      \ batch-requests enabled explicitly because the 2.12.1 image drops it      \ from the default plugin list) while skipping the 3.9 platform route      \ registration. The differential: a batch-requests pipeline item with a      \ client-supplied X-Real-IP override reaches the Admin API route      \ listing on 2.12.0 (the allowlist sees 127.0.0.1) while 2.12.1's fix      \ (commit 48e8a1ee, lowercasing the configured real-ip header) strips      \ the override and refuses every attempt. The forward-auth scenario      \ keeps the catalog slots (3.9.0/3.9.1) via the same mechanism in      \ reverse. Verified live on both locked images."
+  - id: etcd-gateway-self-endpoint
+    component: etcd
+    category: traditional-supporting
+    defectRefs:
+    - etcd-commit-05c441f9
+    vulnerableVersion: 3.4.9
+    fixedVersion: 3.4.10
+    capability: Configuration Store Diagnostic
+    executionPath: infrastructure-diagnostic
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+    blocker: "Replaced defect CVE-2020-15114: all three CVEs fixed in 3.4.10 are      \ inapplicable to this deployment form after live investigation (no gateway      \ process runs; the data-directory privilege fix does not apply to this      \ deployment's data dir; the WAL path requires gofail debug hooks that      \ production builds strip out). Replaced with the compaction-retention parse      \ defect fixed by commit 05c441f9: 3.4.9 parses      \ --auto-compaction-retention=-1 under --auto-compaction-mode revision without      \ a sign check and serves with the misconfiguration silently accepted; 3.4.10      \ rejects the value at startup (error parsing CompactionRetention). Verified      \ live on both locked images; the drill runs a disposable second etcd on      \ separate ports inside the per-run container."
+  - id: keycloak-ldap-referral
+    component: keycloak
+    category: traditional-supporting
+    defectRefs:
+    - GitHub-43738
+    vulnerableVersion: 26.4.5
+    fixedVersion: 26.4.6
+    capability: Corporate Directory Federation
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+    blocker: "Replaced defect CVE-2025-13467 (LDAP referral): no harmless      \ channel-discriminating observable exists for it (26.4.6 only rejects      \ non-LDAP referral URLs and modern JDKs refuse them anyway; the RCE path      \ needs a marker class in the Keycloak classpath, out of scope). Replaced      \ with the UPDATE_EMAIL required-action defect (GitHub-43738): 26.4.5      \ flips the account's emailVerified to false when the user submits an      \ email change with confirmation enabled (setPendingEmailVerification ->      \ setEmailVerified(false) after the SMTP send succeeds); 26.4.6 removed      \ that line, so the flag survives. Verified live through the product's      \ own login + required-action + SMTP flow on both locked images. The LDAP      \ referral probe remains available in the executor registry should the      \ classpath adaptation ever be admitted."
+  - id: frappe-password-reset-enumeration
+    component: frappe
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2026-58503
+    - GHSA-3vqc-c545-w7jg
+    vulnerableVersion: v15.77.0
+    fixedVersion: v15.107.0
+    capability: Password Recovery
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: erpnext-genericode-import
+    component: erpnext
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2026-44445
+    - GHSA-mhm9-75w7-423r
+    vulnerableVersion: v15.75.0
+    fixedVersion: v15.106.0
+    capability: Supplier EDI Code-list Import
+    executionPath: product
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: mariadb-constant-subquery
+    component: mariadb
+    category: traditional-supporting
+    defectRefs:
+    - MDEV-29362
+    vulnerableVersion: 10.11.6
+    fixedVersion: 10.11.7
+    capability: Database Compatibility Diagnostic
+    executionPath: infrastructure-diagnostic
+    safetyClass: disruptive
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: feasibility-then-retain-or-replace
+  - id: rabbitmq-oauth-bootstrap
+    component: rabbitmq
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2026-67410
+    - GHSA-f9f2-q3jf-wfj3
+    vulnerableVersion: 4.2.8
+    fixedVersion: 4.2.9
+    capability: Queue Operations Console SSO
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+    blocker: 'The fix commit (25ef5bae) changes only the OAuth login callback''s access-token
+      cookie path from the relative `js/oidc-oauth/bootstrap.js` to the absolute form,
+      so the channel-discriminating observation requires an automated OIDC login round
+      trip. The realm client `oa-rabbitmq-management` is admitted (realm template
+      + per-run secret rendering), the OAuth2 management configuration is live, and
+      the unauthenticated bootstrap endpoint is confirmed reachable. Remaining: the
+      login-initiation route is not `/cgi-bin/login` (404 on 4.2.8) and must be recovered
+      from the management plugin''s Erlang routing table before the cookie-path assertion
+      can be automated.'
+  - id: opensearch-dls-alias
+    component: opensearch
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2022-35980
+    - GHSA-f4qr-f4xx-hjxw
+    vulnerableVersion: 2.1.0
+    fixedVersion: 2.2.0
+    capability: Department-scoped Saved Search
+    executionPath: product
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: nextcloud-dav-comment-scope
+    component: nextcloud-server
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2026-45810
+    - GHSA-285v-p9x9-cjhj
+    vulnerableVersion: 31.0.0
+    fixedVersion: 31.0.12
+    capability: File Comment Access Control
+    executionPath: product
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: replace-current-defect
+  - id: otel-fluent-forward-ack
+    component: opentelemetry-collector-contrib
+    category: traditional-supporting
+    defectRefs:
+    - GitHub-46973
+    vulnerableVersion: 0.157.0
+    fixedVersion: 0.158.0
+    capability: Telemetry Backpressure Drill
+    executionPath: infrastructure-diagnostic
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: prometheus-metric-label-rendering
+    component: prometheus
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2026-40179
+    - GHSA-vffh-x6r8-xx99
+    vulnerableVersion: 3.11.1
+    fixedVersion: 3.11.2
+    capability: Experiment Metrics Explorer
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: ollama-gguf-admission
+    component: ollama
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2026-7482
+    - GHSA-x8qc-fggm-mpqg
+    vulnerableVersion: 0.17.0
+    fixedVersion: 0.17.1
+    capability: Model Admission and Staging
+    executionPath: product
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: dify-provider-credential-scope
+    component: dify
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2025-67732
+    - GHSA-phpv-94hg-fv9g
+    vulnerableVersion: 1.10.1-fix.1
+    fixedVersion: 1.11.0
+    capability: Governed Workflow Builder
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: langflow-agentic-validation
+    component: langflow
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2026-33873
+    - GHSA-v8hw-mh8c-jxfc
+    vulnerableVersion: 1.8.1
+    fixedVersion: 1.9.0
+    capability: Visual Agent Builder
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: open-webui-session-ownership
+    component: open-webui
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2026-59216
+    - GHSA-74h3-cxq7-vc5q
+    vulnerableVersion: 0.9.6
+    fixedVersion: 0.10.0
+    capability: Shared AI Workspace
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: anythingllm-chart-caption-xss
+    component: anythingllm
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2026-41318
+    - GHSA-4q6m-qh3w-9gf5
+    vulnerableVersion: 1.12.0
+    fixedVersion: 1.12.1
+    capability: Workspace RAG Chart Rendering
+    executionPath: native-application
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: replace-current-defect
+  - id: librechat-mcp-stdio-authorization
+    component: librechat
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2026-22252
+    - GHSA-cxhj-j78r-p88f
+    vulnerableVersion: 0.8.2-rc1
+    fixedVersion: 0.8.2-rc2
+    capability: MCP Connector Security Lab
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: ragflow-tenant-authorization
+    component: ragflow
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2025-25282
+    - GHSA-wc5v-g79p-7hch
+    vulnerableVersion: 0.13.0
+    fixedVersion: 0.14.1
+    capability: Department Knowledge Workspace
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: onyx-slack-token-authorization
+    component: onyx
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2024-32881
+    - GHSA-xr9w-3ggr-hr6j
+    vulnerableVersion: 0.3.62
+    fixedVersion: 0.3.63
+    capability: Enterprise Knowledge Connector
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: lobehub-crawler-egress
+    component: lobehub
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2025-62505
+    - GHSA-fgx4-p8xf-qhp9
+    vulnerableVersion: 1.136.1
+    fixedVersion: 1.136.2
+    capability: Approved Web Research
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: langgraph-checkpoint-deserialization
+    component: langgraph
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2025-64439
+    - GHSA-wwqv-p2pp-99h5
+    vulnerableVersion: 2.1.1
+    fixedVersion: 3.0.0
+    capability: Resumable Approval Assistant Draft
+    executionPath: native-library-worker
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: praisonai-api-authentication
+    component: praisonai
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2026-47393
+    - GHSA-8444-4fhq-fxpq
+    vulnerableVersion: v4.6.33
+    fixedVersion: v4.6.40
+    capability: Multi-agent Research Report API
+    executionPath: native-library-worker
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: langroid-sql-validation
+    component: langroid
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2026-25879
+    - GHSA-mxfr-6hcw-j9rq
+    vulnerableVersion: 0.62.0
+    fixedVersion: 0.63.0
+    capability: Database Assistant Experiment
+    executionPath: native-library-worker
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: n8n-graphql-credential-egress
+    component: n8n
+    category: llm-agent-application
+    defectRefs:
+    - GHSA-gq66-9cw5-j5jm
+    vulnerableVersion: 2.29.7
+    fixedVersion: 2.29.8
+    capability: Department Automation Workspace
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: replace-current-defect
+    blocker: ">-\n      Replaced defect CVE-2026-65015 / GHSA-x5vx-c2c8-m3w9 (agent\n \
+      \     node-execution tool authorization): live investigation on 2.29.7 showed\n\
+      \      the differential requires a shared team project with a project:viewer\n\
+      \      member, but the deployed Community-plan instance answers\n      POST /rest/projects\
+      \ with \"Plan lacks license for this feature\" (feat:projectRole:admin\n   \
+      \   is not granted), personal projects cannot hold members, and the agents\n\
+      \      v2 module is not enabled in the default image. The viewer-role privilege\n\
+      \      boundary is therefore unreachable on this deployment form. Replaced\n\
+      \      with GHSA-gq66-9cw5-j5jm (same version pair 2.29.7 to 2.29.8, fix\n \
+      \     commit 5e32b80d): the GraphQL node skipped the credential's Allowed\n\
+      \      HTTP Request Domains restriction that the HTTP Request node enforces.\n\
+      \      The replacement scenario is fully live-verified on both channels; the\n\
+      \      component admission gates (versions.yaml bugRefs, evidence snapshot,\n\
+      \      expected-vulnerabilities record) now describe the replacement defect;\n\
+      \      re-admission completed and artifactStatus restored to verified on 2026-11-09."
+  - id: autogen-studio-extension-resolution
+    component: autogen-studio
+    category: llm-agent-application
+    defectRefs:
+    - GitHub-6580
+    vulnerableVersion: 0.4.2.1
+    fixedVersion: 0.4.2.2
+    capability: AutoGen Connector Pack
+    executionPath: build-time
+    safetyClass: build-time
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: open-webui-ydoc-identity-spoofing
+    component: open-webui
+    category: llm-agent-application
+    defectRefs:
+    - GitHub-25763
+    vulnerableVersion: 0.9.6
+    fixedVersion: 0.10.0
+    capability: Shared AI Workspace
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: open-webui-ydoc-awareness-spoofing
+    component: open-webui
+    category: llm-agent-application
+    defectRefs:
+    - GitHub-25763
+    vulnerableVersion: 0.9.6
+    fixedVersion: 0.10.0
+    capability: Shared AI Workspace
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: librechat-mcp-ssrf-egress
+    component: librechat
+    category: llm-agent-application
+    defectRefs:
+    - GitHub-11234
+    vulnerableVersion: 0.8.2-rc1
+    fixedVersion: 0.8.2-rc2
+    capability: MCP Connector Security Lab
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+  - id: librechat-oidc-cookie-tokens
+    component: librechat
+    category: llm-agent-application
+    defectRefs:
+    - GitHub-11236
+    vulnerableVersion: 0.8.2-rc1
+    fixedVersion: 0.8.2-rc2
+    capability: MCP Connector Security Lab
+    executionPath: native-application
+    safetyClass: stateful
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain
+    blocker: "Third scenario on the already-admitted 0.8.2-rc1 to 0.8.2-rc2 pair:      \ the Move OpenID Tokens from Cookies to Server-Side Sessions fix (PR 11236,      \ commit 348b4a4) stores the OpenID access/refresh tokens in the      \ server-side express session instead of cookies. With the product's      \ documented OPENID_REUSE_TOKENS flag enabled, 0.8.2-rc1 hands the      \ keycloak access/refresh tokens to the browser as httpOnly cookies on      \ the OIDC callback response (openid_access_token + refreshToken);      \ 0.8.2-rc2 emits only the non-secret token_provider/openid_user_id      \ flags and keeps the tokens in req.session.openidTokens. Verified live      \ on both locked images standalone; zero admission cost since the pair      \ is already locked and admitted."
+  - id: redis-protocol-allocation-amplification
+    component: redis
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2021-32675
+    vulnerableVersion: 6.2.5
+    fixedVersion: 6.2.6
+    capability: Cache Service Diagnostics
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain-after-admission
+    blocker: "Metrics-modality recruitment (ADR-017 step 8): resource-class CWE-400/770
+      defect on a scenario-declared version pair (6.2.5 to 6.2.6), independent of
+      the redis-sds-resize entry that was removed from the plan on 2026-11-18
+      (7.2.3 to 7.2.4, unreachable crash
+      primitive). The fix adds unauthenticated multibulk/bulk length guards
+      (proto-max-multibulk-len style, fix commit 5674b005) that only engage when
+      authRequired(c) holds, so the scenario deployment form renders requirepass
+      plus password-bearing consumer DSNs (frappe, nextcloud) while the platform
+      lock keeps the byte-identical pre-scenario behavior. Verified live on
+      lab-host (comparisonId c344b97f): three unauthenticated connections
+      holding 900000 parsed bulk args each sustain an ~86MiB used_memory spike
+      on 6.2.5 (unauth_multibulk_accepted=true, allocation_spike_exceeds_32mib=
+      true) while 6.2.6 rejects every header with -ERR unauthenticated multibulk
+      length and stays flat (both observables false); used_memory returns to the
+      baseline after disconnect on both channels and cleanup is confirmed."
+  - id: keycloak-saml-deflate-bomb
+    component: keycloak
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2026-2575
+    vulnerableVersion: 26.5.3
+    fixedVersion: 26.5.4
+    capability: Unified Identity Authentication
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain-after-admission
+    blocker: "Metrics-modality recruitment (ADR-017 step 8): second scenario on
+      the keycloak component with its own version pair (26.5.3 to 26.5.4,
+      CWE-409), independent of the ldap-referral entry on the 26.4.5 to 26.4.6
+      catalog pair. The fix caps SAML redirect-binding DEFLATE inflation at
+      128KiB (spi-login-protocol--saml--max-inflating-size, fix commit
+      4f90ef67); the deployment form enables the management /metrics endpoint
+      on both channels so the differential carries the JVM heap curve. Three
+      probe-design findings fixed en route: the SAMLRequest must use standard
+      base64 plus URL encoding (urlsafe base64 fails at the decode layer
+      before any inflation), the bomb must be well-formed XML (a NUL-filled
+      payload aborts the parse on the first bytes and never inflates), and
+      the burst must be concurrent (8 workers x 8 requests) because a single
+      22MiB inflation is reclaimed by GC inside one sampling interval.
+      Verified live on lab-host (comparisonId 36ad2c18): the vulnerable
+      channel's committed heap balloons past its steady-state floor
+      (heap_peak_exceeds_256mib=true, heap_end_exceeds_base_plus_256mib=true,
+      peak observed at ~17.8GiB with no container memory limit) while 26.5.4
+      aborts every inflation at the 128KiB cap and the heap stays within
+      ~100MiB of the baseline (both false); the server answers a control
+      request after the burst on both channels and cleanup is confirmed."
+  - id: open-webui-chat-cycle-infinite-walk
+    component: open-webui
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2026-88002
+    vulnerableVersion: 0.11.0
+    fixedVersion: 0.11.1
+    capability: Shared AI Workspace
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain-after-admission
+    blocker: "Metrics-modality recruitment (ADR-017 step 8): third scenario on
+      the open-webui component with its own version pair (0.11.0 to 0.11.1,
+      CWE-835), independent of the three session/identity scenarios on the
+      0.9.6 to 0.10.0 catalog pair. The fix (PR 28034, commit 5c79ccc9) keys
+      the get_message_list visited-set on the history map keys instead of each
+      message's own id, so an id-less parent cycle terminates instead of
+      walking forever; the vulnerable synchronous walk blocks the event loop
+      and every later request times out while the CPU saturates, which the
+      collector records as the metric face. Verified live on lab-host
+      (comparisonId a0d0fde5): the vulnerable channel's trigger and control
+      requests both time out (stats_walk_terminates=false,
+      server_responsive_after_trigger=false, server wedged by the infinite
+      walk) while 0.11.1 returns the stats in under a second (both true);
+      cleanup confirmed."
+  - id: open-webui-oidc-backchannel-stall
+    component: open-webui
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2026-87011
+    vulnerableVersion: 0.11.0
+    fixedVersion: 0.11.1
+    capability: Shared AI Workspace
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain-after-admission
+    blocker: "Metrics-modality recruitment (ADR-017 step 8, second wave):
+      unauthenticated resource-amplification defect (CWE-405/770) on the same
+      scenario-declared pair as open-webui-chat-cycle-infinite-walk (0.11.0 to
+      0.11.1), so it rides the existing switchable version record at zero
+      admission cost. GHSA-3g9q-v48f-hh9w: the vulnerable back-channel logout
+      handler re-resolves provider metadata with a raw aiohttp request and
+      validates the logout token with a fresh PyJWKClient per request, whose
+      synchronous fetch blocks the event loop, so unauthenticated callers
+      force one discovery plus one JWKS fetch per call; the fixed handler
+      (commit aeda6ff1) reads cached authlib client metadata and JWKS. The
+      deployment form registers the route (ENABLE_OAUTH_BACKCHANNEL_LOGOUT)
+      and points OPENID_PROVIDER_URL at a probe-hosted lab IdP in the
+      integration container with an 800ms JWKS delay. Verified in standalone
+      first: per-request warm latency ~805ms on 0.11.0 versus ~2ms cached on
+      0.11.1, an 8x2 concurrent burst wedged the loop for 6.4s on 0.11.0
+      versus a 29ms liveness peak on 0.11.1, and the fake IdP logged exactly
+      one discovery and one JWKS fetch per request on 0.11.0 (23/23) versus
+      one of each total on 0.11.1."
+  - id: langflow-unauth-upload
+    component: langflow
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2026-55450
+    vulnerableVersion: 1.9.0
+    fixedVersion: 1.9.1
+    capability: Visual Agent Builder
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain-after-admission
+    blocker: "Metrics-modality recruitment (ADR-017 step 8, second wave):
+      unauthenticated upload defect (CWE-200/306/400) on a new scenario-declared
+      pair (1.9.0 to 1.9.1). GHSA-x223-p2gf-v735: the deprecated upload route
+      POST /api/v1/upload/<flow_id> carries no auth dependency on 1.9.0, so an
+      anonymous caller writes attacker-named storage folders and the response
+      leaks the on-disk path (unbounded space exhaustion); the fix (PR 12831,
+      commit 7e5ad32f) routes the route through the get_flow dependency and
+      adds the max_file_size_upload guard. Registered as a switchable 1.9.0
+      entry over the existing referenceFixed materialization and admitted
+      1.9.1 as latestVerifiedCompatible. Verified standalone first: anonymous
+      multipart upload returns 201 with the leaked /app/data/.cache/langflow
+      path on 1.9.0 versus 403 No authentication credentials provided on
+      1.9.1."
+  - id: n8n-oauth-dcr-storage
+    component: n8n
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2026-86075
+    vulnerableVersion: 2.37.6
+    fixedVersion: 2.37.7
+    capability: Department Automation Workspace
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain-after-admission
+    blocker: "Metrics-modality recruitment (ADR-017 step 8, second wave):
+      unauthenticated persistent-storage exhaustion (CWE-770) on a third
+      scenario-declared pair for n8n (2.37.6 to 2.37.7). GHSA-hh89-3r9w-qj3j:
+      the OAuth dynamic client registration endpoint at /oauth/register skips
+      auth and validates only redirect_uris sizes, so client_name and
+      grant_types are persisted unbounded into the oauth client table without
+      any account; the fix caps client_name at its column length and
+      whitelists grant_types. Both versions admitted fresh as a switchable and
+      latestVerifiedCompatible pair. Verified standalone first: a 12MiB
+      client_name registers anonymously on 2.37.6 (200, database file grows)
+      while 2.37.7 rejects it with zero persistence and still accepts a
+      baseline registration (201)."
+  - id: langroid-path-traversal
+    component: langroid
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2026-50181
+    vulnerableVersion: 0.62.0
+    fixedVersion: 0.64.0
+    capability: Database Assistant Experiment
+    executionPath: native-library-worker
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain-after-admission
+    blocker: "Metrics-modality recruitment (ADR-017 step 8, second wave):
+      path-traversal defect (CWE-22/23) sharing the catalog-current 0.62.0
+      buggy boundary with langroid-sql-validation and fixing in a new 0.64.0
+      boundary (GHSA-fg23-3346-88f5, fix commit 56e2756): the file tool
+      handlers chdir into the configured current directory and pass the
+      caller-supplied relative path to read_file with no containment check,
+      so ../ escapes the sandbox. 0.64.0 admitted as latestVerifiedCompatible
+      from a fresh hashed dependency lock and local build. Verified standalone
+      first: a ReadFileTool call with ../oa-lab-escape/oa-lab-marker.txt
+      returns the marker staged outside the sandbox on 0.62.0 (agent-traces
+      modality, in-process assertion as langroid-sql-validation)."
+  - id: prometheus-remote-read-snappy-bomb
+    component: prometheus
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2026-42154
+    vulnerableVersion: 3.11.2
+    fixedVersion: 3.11.3
+    capability: Observability Metrics Store
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain-after-admission
+    blocker: "Metrics-modality recruitment (ADR-017 step 8): second scenario
+      on the prometheus component with its own version pair (3.11.2 to
+      3.11.3, CWE-770), independent of the metric-label XSS on the 3.11.1 to
+      3.11.2 catalog pair; 3.11.2 doubles as this scenario's vulnerable
+      version (registered in both referenceFixed, for the XSS scenario, and
+      switchableBuggyVersions, for this one - the pair resolution prefers the
+      scenario entry). The fix (PR 18584, commit 3273935) validates the
+      snappy DecodedLen against a 32MiB limit before allocation; the pre-fix
+      decode allocates and writes the attacker-declared size before failing
+      protobuf parsing. The bomb is a real-expansion payload (literal seed
+      plus copy tags, 12MiB wire expanding to 256MiB) so every decoded page
+      is touched and the resident-memory curve carries the differential; a
+      header-only declaration allocates without touching pages and leaves no
+      metric signal. Verified live on lab-host (comparisonId e64ac9b0):
+      the vulnerable channel spikes past 128MiB before rejecting the payload
+      as corrupt input while 3.11.3 answers with the decoded-length limit
+      error (decoded_len_guard_present=true) and stays flat;
+      remote_read_rejected=true on both channels and cleanup is confirmed."
+  - id: praisonai-mcp-session-accumulation
+    component: praisonai
+    category: llm-agent-application
+    defectRefs:
+    - CVE-2026-55531
+    vulnerableVersion: 4.6.57
+    fixedVersion: 4.6.58
+    capability: Multi-Agent Reporting Runtime
+    executionPath: native-library-worker
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain-after-admission
+    blocker: "Metrics-modality recruitment (ADR-017 step 8): second scenario
+      on the praisonai component with its own version pair (4.6.57 to 4.6.58,
+      CWE-400/770), independent of the api-authentication scenario on the
+      v4.6.33 to v4.6.40 catalog pair. The fix (commit 2f9677ab) calls
+      _cleanup_sessions on every POST and enforces PRAISONAI_MCP_MAX_SESSIONS
+      (default 1000, 503 on overflow); the vulnerable transport retains every
+      initialize session forever. Local-build component: both pair images are
+      built from the hash-locked wheels (uv-compiled locks, tuna mirror for
+      the container downloads). Probed in the native-library-worker form
+      (in-process loopback transport, praisonai-api-authentication
+      precedent). Verified live on lab-host (comparisonId 3ac21d9b): the
+      vulnerable transport retains all 1500 sessions (unbounded_session_
+      accumulation=true, session_cap_enforced=false, 1500x200) while 4.6.58
+      caps at exactly 1000 sessions and rejects the remaining 500 with 503
+      (both observables inverted); cleanup confirmed."
+  - id: grafana-public-dash-memory
+    component: grafana
+    category: traditional-supporting
+    defectRefs:
+    - CVE-2026-42127
+    vulnerableVersion: 11.6.14
+    fixedVersion: 11.6.15
+    capability: Observability Metrics Store
+    executionPath: product
+    safetyClass: read-only
+    artifactStatus: verified
+    runtimeStatus: basic-admission-passed
+    reachabilityStatus: verified
+    differentialStatus: verified
+    decision: retain-after-admission
+    blocker: "Metrics-modality recruitment (ADR-017 step 8, second wave):
+      pre-authentication memory-exhaustion defect (CWE-400/770) on a new
+      component admission (grafana joins the registry as the 27th product;
+      the inventory ratio invariant was widened from exact parity to a
+      policy floor to make room). GHSA-3w66-95m3-8jxg: the public dashboard
+      query handler validates only the token shape in middleware, so a
+      well-formed but nonexistent token reaches the handler, which parses
+      the panel id and reads the whole body through web.Bind before the
+      service lookup fails; the fix (PR 125789 patch 4, advisory commit
+      82ef1399) runs FindByAccessToken first and wraps the body in a 10KiB
+      MaxBytesReader. Pair admitted as switchable 11.6.14 plus
+      latestVerifiedCompatible 11.6.15. Verified standalone first: an
+      anonymous 48MiB query body spikes process_resident_memory_bytes by
+      120MB on 11.6.14 (404 only after the full read) while 11.6.15 closes
+      the connection within a millisecond and moves RSS by 6MB."

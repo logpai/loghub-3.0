@@ -1,0 +1,18 @@
+apiVersion: oa.atrium/v1
+kind: Scenario
+metadata:
+  id: performance-smoke
+spec:
+  profile: k8s-lab-llm-vulnerable-all
+  componentLock: third_party/versions.lock.yaml
+  componentLockSha256: ea088d3b97305939d2fcf4cccc098f39d63c681cce818f9846c2f82d85466e22
+  seed: 20260808
+  steps:
+    - action: health
+    - action: performance_smoke
+    - action: queue_empty
+  assertions:
+    - search.p95_ms < 1000
+    - upload.bytes == 52428800
+    - upload.rss_growth_mib < 25
+    - rabbitmq.pending == 0

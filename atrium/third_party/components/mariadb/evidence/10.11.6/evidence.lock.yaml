@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: mariadb
+  version: 10.11.6
+spec:
+  source: https://jira.mariadb.org/browse/MDEV-29362
+  finalUrl: https://jira.mariadb.org/browse/MDEV-29362
+  contentType: text/html;charset=UTF-8
+  sha256: sha256:b2689ce70fca2617d762c4ae10c28906e6a11f2a649d3c5e33edbee23b4ebe4a
+  size: 280273
+  acquiredAt: '2026-08-18T13:54:31Z'
+  file: third_party/components/mariadb/evidence/10.11.6/upstream-evidence.snapshot

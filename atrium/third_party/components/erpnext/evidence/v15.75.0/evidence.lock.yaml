@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: erpnext
+  version: v15.75.0
+spec:
+  source: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+  finalUrl: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+  contentType: text/html; charset=utf-8
+  sha256: sha256:9dba0f32c3ac77b7b26fc877e11bce7aec0b4feea227093bce458062479b5d57
+  size: 195387
+  acquiredAt: '2026-08-18T13:19:22Z'
+  file: third_party/components/erpnext/evidence/v15.75.0/upstream-evidence.snapshot

@@ -1,0 +1,29 @@
+# Rendered by stackctl prepare into the per-run runtime directory and
+# bind-mounted over /ragflow/docker/service_conf.yaml (the target of the
+# /ragflow/conf/service_conf.yaml symlink inside the ragflow image).
+# Hosts point at the llm-app-ragflow profile dependency services in
+# deploy/compose/stack.yaml; credentials are the synthetic lab defaults
+# from the ragflow 0.13.0 reference deployment.
+ragflow:
+  host: 0.0.0.0
+  http_port: 9380
+mysql:
+  name: 'rag_flow'
+  user: 'root'
+  password: 'infini_rag_flow'
+  host: 'ragflow-mysql'
+  port: 3306
+  max_connections: 100
+  stale_timeout: 30
+minio:
+  user: 'rag_flow'
+  password: 'infini_rag_flow'
+  host: 'ragflow-minio:9000'
+es:
+  hosts: 'http://ragflow-es01:9200'
+  username: 'elastic'
+  password: 'infini_rag_flow'
+redis:
+  db: 1
+  password: ''
+  host: 'redis:6379'

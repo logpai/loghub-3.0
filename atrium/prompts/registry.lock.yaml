@@ -1,0 +1,10 @@
+apiVersion: oa.atrium/v1
+kind: PromptBundleLock
+metadata:
+  specification: OA_LLM_Application_Platform_Specification_v1.0.md
+spec:
+  registry: prompts/registry.yaml
+  digest: sha256:aadd87430e66843ddea0e40fdf47f7fdc540c9252a5508686661392db1160069
+  locale: en-US
+  approval: approved
+  rollbackRevision: 1.0.0

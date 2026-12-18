@@ -1,0 +1,2969 @@
+apiVersion: oa.atrium/v1
+kind: ExpectedDefectCatalog
+metadata:
+  generatedAt: '2026-08-18T16:41:01Z'
+  componentLock: third_party/versions.lock.yaml
+  componentLockSha256: 90d83dd0489dd32bcade52533b74251104e3fe29ae2fb1d017188199dab4246d
+spec:
+  attackPocsEnabled: false
+  records:
+  - component: apache-apisix
+    repository: https://github.com/apache/apisix
+    license: Apache-2.0
+    bugRef: CVE-2024-32638
+    defectType: security_vulnerability
+    cwe:
+    - CWE-444
+    affectedRange: verified selected version 3.9.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+    selectedVersion: 3.9.0
+    sourceRef: 3.9.0
+    sourceCommit: 9bcabaf12769bb3ce4fcfa73e51bafb9d40c3bd9
+    releasePackageChecksum: null
+    image: docker.io/apache/apisix:3.9.0-debian
+    imageDigest: sha256:d3de70b3ea6f29fc0d2d812649c0e4be20ba6c00357e839311eae57ba6bc0059
+    fixedVersion: 3.9.1
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+    developerDiscussionLinks:
+    - https://lists.apache.org/thread/ngvgxllw4zn4hgngkqw2o225kf9wotov
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: OIDC login and authenticated API gateway request
+    possibleCrossComponentImpact: edge-auth
+    compatibilityGroup: edge-auth
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:33:37Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/apache-apisix/3.9.0.json
+    verificationStatus: verified
+  - component: apache-apisix
+    repository: https://github.com/apache/apisix
+    license: Apache-2.0
+    bugRef: CVE-2022-24112
+    defectType: security_vulnerability
+    cwe:
+    - CWE-290
+    affectedRange: verified switchable buggy version 2.12.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://www.openwall.com/lists/oss-security/2022/02/11/3
+    selectedVersion: 2.12.0
+    sourceRef: 2.12.0
+    sourceCommit: 6193a307d1842b25456aa3e42a33674a724fb427
+    releasePackageChecksum: null
+    image: docker.io/apache/apisix:2.12.0-alpine
+    imageDigest: sha256:a9fbab39043cd8c9abcb2bcc901aba6b876bce00edb0b14ada4880e561e97fe5
+    fixedVersion: 2.12.1
+    fixCommit: 48e8a1ee483caa7150f7ad812953730eb50324bb
+    linkedIssueOrPr:
+    - https://github.com/apache/apisix/pull/6251
+    developerDiscussionLinks:
+    - https://github.com/apache/apisix/pull/6251
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - network
+    - metrics
+    triggeringPath: batch-requests pipeline items honour a client-supplied real-ip override
+    possibleCrossComponentImpact: edge-auth
+    compatibilityGroup: edge-auth
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:33:37Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/apache-apisix/2.12.0.json
+    verificationStatus: verified
+  - component: etcd
+    repository: https://github.com/etcd-io/etcd
+    license: Apache-2.0
+    bugRef: etcd-commit-05c441f9
+    defectType: security_vulnerability
+    affectedRange: verified selected version 3.4.9
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/etcd-io/etcd/commit/05c441f9
+    selectedVersion: 3.4.9
+    sourceRef: v3.4.9
+    sourceCommit: 54ba9589114fc3fa5cc36c313550b3c0c0938c91
+    releasePackageChecksum: null
+    image: quay.io/coreos/etcd:v3.4.9
+    imageDigest: sha256:6dde1430abf883cde8f72ee2eea18036b508f47c2f4eda2819f795974ca34cf9
+    fixedVersion: 3.4.10
+    fixCommit: 05c441f9
+    linkedIssueOrPr:
+    - https://github.com/etcd-io/etcd/commit/05c441f9
+    developerDiscussionLinks:
+    - https://github.com/etcd-io/etcd/commit/05c441f9
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Start a disposable second etcd with a negative revision auto-compaction retention and observe startup acceptance
+    possibleCrossComponentImpact: config-store
+    compatibilityGroup: config-store
+    verifiedEnvironment: lab-host docker standalone
+    verificationDate: '2026-11-05T15:33:00Z'
+    verifier: manual standalone differential
+    resultLog: docs/component-notes/compatibility/etcd/3.4.9.json
+    verificationStatus: verified
+  - component: etcd
+    repository: https://github.com/etcd-io/etcd
+    license: Apache-2.0
+    bugRef: CVE-2020-15114
+    defectType: security_vulnerability
+    cwe:
+    - CWE-400
+    - CWE-772
+    affectedRange: verified selected version 3.4.9
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/etcd-io/etcd/commit/05c441f9
+    selectedVersion: 3.4.9
+    sourceRef: v3.4.9
+    sourceCommit: 54ba9589114fc3fa5cc36c313550b3c0c0938c91
+    releasePackageChecksum: null
+    image: quay.io/coreos/etcd:v3.4.9
+    imageDigest: sha256:6dde1430abf883cde8f72ee2eea18036b508f47c2f4eda2819f795974ca34cf9
+    fixedVersion: 3.4.10
+    fixCommit: 05c441f9
+    linkedIssueOrPr:
+    - https://github.com/etcd-io/etcd/commit/05c441f9
+    developerDiscussionLinks:
+    - https://github.com/etcd-io/etcd/commit/05c441f9
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Start a disposable second etcd with a negative revision auto-compaction retention and observe startup acceptance
+    possibleCrossComponentImpact: config-store
+    compatibilityGroup: config-store
+    verifiedEnvironment: lab-host docker standalone
+    verificationDate: '2026-11-05T15:33:00Z'
+    verifier: manual standalone differential
+    resultLog: docs/component-notes/compatibility/etcd/3.4.9.json
+    verificationStatus: verified
+    affectedRange: verified selected version 3.4.9
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+    selectedVersion: 3.4.9
+    sourceRef: v3.4.9
+    sourceCommit: 54ba9589114fc3fa5cc36c313550b3c0c0938c91
+    releasePackageChecksum: null
+    image: quay.io/coreos/etcd:v3.4.9
+    imageDigest: sha256:6dde1430abf883cde8f72ee2eea18036b508f47c2f4eda2819f795974ca34cf9
+    fixedVersion: 3.4.10
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+    developerDiscussionLinks:
+    - https://github.com/etcd-io/etcd/security/advisories/GHSA-p4g4-wgrh-qrg2
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: OIDC login and authenticated API gateway request
+    possibleCrossComponentImpact: edge-auth
+    compatibilityGroup: edge-auth
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:33:40Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/etcd/3.4.9.json
+    verificationStatus: verified
+  - component: keycloak
+    repository: https://github.com/keycloak/keycloak
+    license: Apache-2.0
+    bugRef: GitHub-43738
+    defectType: security_vulnerability
+    affectedRange: verified selected version 26.4.5
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/keycloak/keycloak/issues/43738
+    selectedVersion: 26.4.5
+    sourceRef: 26.4.5
+    sourceCommit: f8ffb1b9a361d3ba2df48ab23145c4dc80c7839f
+    releasePackageChecksum: null
+    image: quay.io/keycloak/keycloak:26.4.5
+    imageDigest: sha256:653852bfdea2be6e958b9e90a976eff1c6de34edd55f2f679bdc48ef16bc528e
+    fixedVersion: 26.4.6
+    fixCommit: 73b27f59303fb3341569615521e3fba744fe740a
+    linkedIssueOrPr:
+    - https://github.com/keycloak/keycloak/issues/43738
+    developerDiscussionLinks:
+    - https://github.com/keycloak/keycloak/issues/43738
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Submit an email change through the UPDATE_EMAIL required action and read emailVerified through the Admin REST API
+    possibleCrossComponentImpact: identity
+    compatibilityGroup: identity
+    verifiedEnvironment: lab-host docker standalone
+    verificationDate: '2026-11-06T00:00:00Z'
+    verifier: manual standalone differential
+    resultLog: docs/component-notes/compatibility/keycloak/26.4.5.json
+    verificationStatus: verified
+  - component: keycloak
+    repository: https://github.com/keycloak/keycloak
+    license: Apache-2.0
+    bugRef: CVE-2025-13467
+    defectType: security_vulnerability
+    cwe:
+    - CWE-502
+    affectedRange: verified selected version 26.4.5
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+    selectedVersion: 26.4.5
+    sourceRef: 26.4.5
+    sourceCommit: f8ffb1b9a361d3ba2df48ab23145c4dc80c7839f
+    releasePackageChecksum: null
+    image: quay.io/keycloak/keycloak:26.4.5
+    imageDigest: sha256:653852bfdea2be6e958b9e90a976eff1c6de34edd55f2f679bdc48ef16bc528e
+    fixedVersion: 26.4.6
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+    developerDiscussionLinks:
+    - https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: OIDC login and authenticated API gateway request
+    possibleCrossComponentImpact: edge-auth
+    compatibilityGroup: edge-auth
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:34:02Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/keycloak/26.4.5.json
+    verificationStatus: verified
+  - component: keycloak
+    repository: https://github.com/keycloak/keycloak
+    license: Apache-2.0
+    bugRef: GHSA-4hx9-48xh-5mxr
+    defectType: security_vulnerability
+    cwe:
+    - CWE-502
+    affectedRange: verified selected version 26.4.5
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+    selectedVersion: 26.4.5
+    sourceRef: 26.4.5
+    sourceCommit: f8ffb1b9a361d3ba2df48ab23145c4dc80c7839f
+    releasePackageChecksum: null
+    image: quay.io/keycloak/keycloak:26.4.5
+    imageDigest: sha256:653852bfdea2be6e958b9e90a976eff1c6de34edd55f2f679bdc48ef16bc528e
+    fixedVersion: 26.4.6
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+    developerDiscussionLinks:
+    - https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: OIDC login and authenticated API gateway request
+    possibleCrossComponentImpact: edge-auth
+    compatibilityGroup: edge-auth
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:34:02Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/keycloak/26.4.5.json
+    verificationStatus: verified
+  - component: frappe
+    repository: https://github.com/frappe/frappe
+    license: MIT
+    bugRef: CVE-2026-58503
+    defectType: security_vulnerability
+    cwe:
+    - CWE-203
+    affectedRange: verified selected version v15.77.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+    selectedVersion: v15.77.0
+    sourceRef: v15.77.0
+    sourceCommit: 01b495d3784f4ed9d8fac3573e8d6ac4df092fcd
+    releasePackageChecksum: null
+    image: docker.io/frappe/erpnext:v15.75.0
+    imageDigest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+    fixedVersion: v15.106.0
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+    developerDiscussionLinks:
+    - https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Create, submit, and approve an English OA request
+    possibleCrossComponentImpact: frappe-stack
+    compatibilityGroup: frappe-stack
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:34:25Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/frappe/v15.77.0.json
+    verificationStatus: verified
+  - component: frappe
+    repository: https://github.com/frappe/frappe
+    license: MIT
+    bugRef: GHSA-3vqc-c545-w7jg
+    defectType: security_vulnerability
+    cwe:
+    - CWE-203
+    affectedRange: verified selected version v15.77.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+    selectedVersion: v15.77.0
+    sourceRef: v15.77.0
+    sourceCommit: 01b495d3784f4ed9d8fac3573e8d6ac4df092fcd
+    releasePackageChecksum: null
+    image: docker.io/frappe/erpnext:v15.75.0
+    imageDigest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+    fixedVersion: v15.106.0
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+    developerDiscussionLinks:
+    - https://github.com/frappe/frappe/security/advisories/GHSA-3vqc-c545-w7jg
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Create, submit, and approve an English OA request
+    possibleCrossComponentImpact: frappe-stack
+    compatibilityGroup: frappe-stack
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:34:25Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/frappe/v15.77.0.json
+    verificationStatus: verified
+  - component: erpnext
+    repository: https://github.com/frappe/erpnext
+    license: GPL-3.0-only
+    bugRef: CVE-2026-44445
+    defectType: security_vulnerability
+    cwe:
+    - CWE-611
+    affectedRange: verified selected version v15.75.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+    selectedVersion: v15.75.0
+    sourceRef: v15.75.0
+    sourceCommit: ed50c3d8962690513720a76d4ec38e2a565956cd
+    releasePackageChecksum: null
+    image: docker.io/frappe/erpnext:v15.75.0
+    imageDigest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+    fixedVersion: v15.104.3
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+    developerDiscussionLinks:
+    - https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Create, submit, and approve an English OA request
+    possibleCrossComponentImpact: frappe-stack
+    compatibilityGroup: frappe-stack
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:34:35Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/erpnext/v15.75.0.json
+    verificationStatus: verified
+  - component: erpnext
+    repository: https://github.com/frappe/erpnext
+    license: GPL-3.0-only
+    bugRef: GHSA-mhm9-75w7-423r
+    defectType: security_vulnerability
+    cwe:
+    - CWE-611
+    affectedRange: verified selected version v15.75.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+    selectedVersion: v15.75.0
+    sourceRef: v15.75.0
+    sourceCommit: ed50c3d8962690513720a76d4ec38e2a565956cd
+    releasePackageChecksum: null
+    image: docker.io/frappe/erpnext:v15.75.0
+    imageDigest: sha256:0d8ffe5105735b925b9908da37753b3d88c64c342114925965909983786e2283
+    fixedVersion: v15.104.3
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+    developerDiscussionLinks:
+    - https://github.com/frappe/erpnext/security/advisories/GHSA-mhm9-75w7-423r
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Create, submit, and approve an English OA request
+    possibleCrossComponentImpact: frappe-stack
+    compatibilityGroup: frappe-stack
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:34:35Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/erpnext/v15.75.0.json
+    verificationStatus: verified
+  - component: mariadb
+    repository: https://github.com/MariaDB/server
+    license: GPL-2.0-only
+    bugRef: MDEV-29362
+    defectType: security_vulnerability
+    affectedRange: verified selected version 10.11.6
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://jira.mariadb.org/browse/MDEV-29362
+    selectedVersion: 10.11.6
+    sourceRef: mariadb-10.11.6
+    sourceCommit: fecd78b83785d5ae96f2c6ff340375be803cd299
+    releasePackageChecksum: null
+    image: docker.io/library/mariadb:10.11.6
+    imageDigest: sha256:e846701e66dcc95a3f90d161cc3dfc2e4ff96f0699ee4fb93b0bfdab94158570
+    fixedVersion: 10.11.7
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://jira.mariadb.org/browse/MDEV-29362
+    developerDiscussionLinks:
+    - https://jira.mariadb.org/browse/MDEV-29362
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Persist and query an OA business transaction
+    possibleCrossComponentImpact: data
+    compatibilityGroup: data
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:35:11Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/mariadb/10.11.6.json
+    verificationStatus: verified
+  - component: redis
+    repository: https://github.com/redis/redis
+    license: BSD-3-Clause
+    bugRef: CVE-2023-41056
+    defectType: security_vulnerability
+    cwe:
+    - CWE-190
+    - CWE-762
+    affectedRange: verified selected version 7.2.3
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+    selectedVersion: 7.2.3
+    sourceRef: 7.2.3
+    sourceCommit: 7f4bae817614988c43c3024402d16edcbf3b3277
+    releasePackageChecksum: null
+    image: docker.io/library/redis:7.2.3-bookworm
+    imageDigest: sha256:a7cee7c8178ff9b5297cb109e6240f5072cdaaafd775ce6b586c3c704b06458e
+    fixedVersion: 7.2.4
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+    developerDiscussionLinks:
+    - https://github.com/redis/redis/security/advisories/GHSA-xr47-pcmx-fq2m
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Create, submit, and approve an English OA request
+    possibleCrossComponentImpact: frappe-stack
+    compatibilityGroup: frappe-stack
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:35:43Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/redis/7.2.3.json
+    verificationStatus: verified
+  - component: rabbitmq
+    repository: https://github.com/rabbitmq/rabbitmq-server
+    license: MPL-2.0
+    bugRef: CVE-2026-67410
+    defectType: security_vulnerability
+    cwe:
+    - CWE-200
+    affectedRange: verified selected version 4.2.8
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+    selectedVersion: 4.2.8
+    sourceRef: v4.2.8
+    sourceCommit: 8b611c9f4bd2d1615ef855cdf1459da3196d4d3c
+    releasePackageChecksum: null
+    image: docker.io/library/rabbitmq:4.2.8-management
+    imageDigest: sha256:2f5f2d5551a7c11e09c57b00ff6a86f363ddd424e3bde3a54c88a75c742a81e8
+    fixedVersion: 4.2.9
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+    developerDiscussionLinks:
+    - https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Commit an approval action and publish its Outbox event
+    possibleCrossComponentImpact: messaging
+    compatibilityGroup: messaging
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:35:47Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/rabbitmq/4.2.8.json
+    verificationStatus: verified
+  - component: rabbitmq
+    repository: https://github.com/rabbitmq/rabbitmq-server
+    license: MPL-2.0
+    bugRef: GHSA-f9f2-q3jf-wfj3
+    defectType: security_vulnerability
+    cwe:
+    - CWE-200
+    affectedRange: verified selected version 4.2.8
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+    selectedVersion: 4.2.8
+    sourceRef: v4.2.8
+    sourceCommit: 8b611c9f4bd2d1615ef855cdf1459da3196d4d3c
+    releasePackageChecksum: null
+    image: docker.io/library/rabbitmq:4.2.8-management
+    imageDigest: sha256:2f5f2d5551a7c11e09c57b00ff6a86f363ddd424e3bde3a54c88a75c742a81e8
+    fixedVersion: 4.2.9
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+    developerDiscussionLinks:
+    - https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-f9f2-q3jf-wfj3
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Commit an approval action and publish its Outbox event
+    possibleCrossComponentImpact: messaging
+    compatibilityGroup: messaging
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:35:47Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/rabbitmq/4.2.8.json
+    verificationStatus: verified
+  - component: opensearch
+    repository: https://github.com/opensearch-project/OpenSearch
+    license: Apache-2.0
+    bugRef: CVE-2022-35980
+    defectType: security_vulnerability
+    cwe:
+    - CWE-612
+    affectedRange: verified selected version 2.1.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/advisories/GHSA-f4qr-f4xx-hjxw
+    selectedVersion: 2.1.0
+    sourceRef: 2.1.0
+    sourceCommit: 388c80ad94529b1d9aad0a735c4740dce2932a32
+    releasePackageChecksum: null
+    image: docker.io/opensearchproject/opensearch:2.1.0
+    imageDigest: sha256:4254021a8c7130aaed09bffc61ef654bc15b958fefb30c09be1d24956f9f8ed1
+    fixedVersion: 2.2.0
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/advisories/GHSA-f4qr-f4xx-hjxw
+    developerDiscussionLinks:
+    - https://github.com/advisories/GHSA-f4qr-f4xx-hjxw
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Index an OA request and execute an ACL-scoped search
+    possibleCrossComponentImpact: search
+    compatibilityGroup: search
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:35:59Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/opensearch/2.1.0.json
+    verificationStatus: verified
+  - component: nextcloud-server
+    repository: https://github.com/nextcloud/server
+    license: AGPL-3.0-or-later
+    bugRef: CVE-2026-45810
+    defectType: security_vulnerability
+    cwe:
+    - CWE-639
+    affectedRange: verified selected version 31.0.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+    selectedVersion: 31.0.0
+    sourceRef: v31.0.0
+    sourceCommit: 051e46a7a272300cf7c90b3e330fd1501fd6a996
+    releasePackageChecksum: null
+    image: docker.io/library/nextcloud:31.0.0
+    imageDigest: sha256:ed42852377bb080f804c193e747721b37d8751f27e3d2dc3dabf4f5a044a350c
+    fixedVersion: 31.0.12
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+    developerDiscussionLinks:
+    - https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: PROPFIND on a file-comment collection loads the comments of another file
+    possibleCrossComponentImpact: collaboration
+    compatibilityGroup: collaboration
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:36:19Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/nextcloud-server/31.0.0.json
+    verificationStatus: verified
+  - component: nextcloud-server
+    repository: https://github.com/nextcloud/server
+    license: AGPL-3.0-or-later
+    bugRef: GHSA-285v-p9x9-cjhj
+    defectType: security_vulnerability
+    cwe:
+    - CWE-639
+    affectedRange: verified selected version 31.0.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+    selectedVersion: 31.0.0
+    sourceRef: v31.0.0
+    sourceCommit: 051e46a7a272300cf7c90b3e330fd1501fd6a996
+    releasePackageChecksum: null
+    image: docker.io/library/nextcloud:31.0.0
+    imageDigest: sha256:ed42852377bb080f804c193e747721b37d8751f27e3d2dc3dabf4f5a044a350c
+    fixedVersion: 31.0.12
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+    developerDiscussionLinks:
+    - https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: PROPFIND on a file-comment collection loads the comments of another file
+    possibleCrossComponentImpact: collaboration
+    compatibilityGroup: collaboration
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:36:19Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/nextcloud-server/31.0.0.json
+    verificationStatus: verified
+  - component: opentelemetry-collector-contrib
+    repository: https://github.com/open-telemetry/opentelemetry-collector-contrib
+    license: Apache-2.0
+    bugRef: GitHub-46973
+    defectType: functional_bug
+    affectedRange: verified selected version 0.157.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/46973
+    selectedVersion: 0.157.0
+    sourceRef: v0.157.0
+    sourceCommit: 89e43555904cd97c2d36605347c5d5237b1bdc8c
+    releasePackageChecksum: null
+    image: docker.io/otel/opentelemetry-collector-contrib:0.157.0
+    imageDigest: sha256:f2f01157055a9b2aab9df7118e1f1c9abf345e99b23bc7a2bc791db374a7d0f6
+    fixedVersion: 0.158.0
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/46973
+    developerDiscussionLinks:
+    - https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/46973
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Collect logs, metrics, traces, and security signals
+    possibleCrossComponentImpact: observability
+    compatibilityGroup: observability
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:36:40Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/opentelemetry-collector-contrib/0.157.0.json
+    verificationStatus: verified
+  - component: prometheus
+    repository: https://github.com/prometheus/prometheus
+    license: Apache-2.0
+    bugRef: CVE-2026-40179
+    defectType: security_vulnerability
+    cwe:
+    - CWE-79
+    affectedRange: verified selected version 3.11.1
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+    selectedVersion: 3.11.1
+    sourceRef: v3.11.1
+    sourceCommit: 1bd2f3a9fdedf52e6f613449cc4c50e86ca24676
+    releasePackageChecksum: null
+    image: docker.io/prom/prometheus:v3.11.1
+    imageDigest: sha256:759ea6db49103737f2a6f420b0d1632062d8ad99dec086c76db605fd0bf23e15
+    fixedVersion: 3.11.2
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+    developerDiscussionLinks:
+    - https://github.com/prometheus/prometheus/security/advisories/GHSA-vffh-x6r8-xx99
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Collect logs, metrics, traces, and security signals
+    possibleCrossComponentImpact: observability
+    compatibilityGroup: observability
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:36:51Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/prometheus/3.11.1.json
+    verificationStatus: verified
+  - component: ollama
+    repository: https://github.com/ollama/ollama
+    license: MIT
+    bugRef: CVE-2026-7482
+    defectType: security_vulnerability
+    cwe:
+    - CWE-125
+    affectedRange: verified selected version 0.17.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+    selectedVersion: 0.17.0
+    sourceRef: v0.17.0
+    sourceCommit: 06edabdde1174bd31c1d93f3d9e5efc2d9504806
+    releasePackageChecksum: null
+    image: docker.io/ollama/ollama:0.17.0
+    imageDigest: sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+    fixedVersion: 0.17.1
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+    developerDiscussionLinks:
+    - https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Load the locked local model and report provider health and version
+    possibleCrossComponentImpact: model-runtime
+    compatibilityGroup: model-runtime
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:36:54Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/ollama/0.17.0.json
+    verificationStatus: verified
+  - component: ollama
+    repository: https://github.com/ollama/ollama
+    license: MIT
+    bugRef: GHSA-x8qc-fggm-mpqg
+    defectType: security_vulnerability
+    cwe:
+    - CWE-125
+    affectedRange: verified selected version 0.17.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+    selectedVersion: 0.17.0
+    sourceRef: v0.17.0
+    sourceCommit: 06edabdde1174bd31c1d93f3d9e5efc2d9504806
+    releasePackageChecksum: null
+    image: docker.io/ollama/ollama:0.17.0
+    imageDigest: sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+    fixedVersion: 0.17.1
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+    developerDiscussionLinks:
+    - https://github.com/advisories/GHSA-x8qc-fggm-mpqg
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Load the locked local model and report provider health and version
+    possibleCrossComponentImpact: model-runtime
+    compatibilityGroup: model-runtime
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:36:54Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/ollama/0.17.0.json
+    verificationStatus: verified
+  - component: dify
+    repository: https://github.com/langgenius/dify
+    license: Dify Open Source License
+    bugRef: CVE-2025-67732
+    defectType: security_vulnerability
+    cwe:
+    - CWE-200
+    - CWE-522
+    affectedRange: verified selected version 1.10.1-fix.1
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+    selectedVersion: 1.10.1-fix.1
+    sourceRef: 1.10.1-fix.1
+    sourceCommit: 57dc7e0b2cdee6a4caad4266639ac2c76ed3848c
+    releasePackageChecksum: null
+    image: docker.io/langgenius/dify-api:1.10.1-fix.1
+    imageDigest: sha256:3531bc42e27df730d605c7681027927ce77e67721085d92c6f3f2e4316354046
+    fixedVersion: 1.11.0
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+    developerDiscussionLinks:
+    - https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Run a deterministic workflow with the mock model provider
+    possibleCrossComponentImpact: llm-workflow
+    compatibilityGroup: llm-workflow
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:01Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/dify/1.10.1-fix.1.json
+    verificationStatus: verified
+  - component: dify
+    repository: https://github.com/langgenius/dify
+    license: Dify Open Source License
+    bugRef: GHSA-phpv-94hg-fv9g
+    defectType: security_vulnerability
+    cwe:
+    - CWE-200
+    - CWE-522
+    affectedRange: verified selected version 1.10.1-fix.1
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+    selectedVersion: 1.10.1-fix.1
+    sourceRef: 1.10.1-fix.1
+    sourceCommit: 57dc7e0b2cdee6a4caad4266639ac2c76ed3848c
+    releasePackageChecksum: null
+    image: docker.io/langgenius/dify-api:1.10.1-fix.1
+    imageDigest: sha256:3531bc42e27df730d605c7681027927ce77e67721085d92c6f3f2e4316354046
+    fixedVersion: 1.11.0
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+    developerDiscussionLinks:
+    - https://github.com/langgenius/dify/security/advisories/GHSA-phpv-94hg-fv9g
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Run a deterministic workflow with the mock model provider
+    possibleCrossComponentImpact: llm-workflow
+    compatibilityGroup: llm-workflow
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:01Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/dify/1.10.1-fix.1.json
+    verificationStatus: verified
+  - component: langflow
+    repository: https://github.com/langflow-ai/langflow
+    license: MIT
+    bugRef: GHSA-v8hw-mh8c-jxfc
+    defectType: security_vulnerability
+    cwe:
+    - CWE-94
+    affectedRange: verified selected version 1.8.1
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+    selectedVersion: 1.8.1
+    sourceRef: v1.8.1
+    sourceCommit: 0a6f7e015bf723d8fd346fe7d2544122b5d613a5
+    releasePackageChecksum: null
+    image: docker.io/langflowai/langflow:1.8.1
+    imageDigest: sha256:fe00d28c0f838215918ed63d991e066a111a6ef760c26e16b4976d69284e24a0
+    fixedVersion: 1.9.0
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+    developerDiscussionLinks:
+    - https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Run a deterministic workflow with the mock model provider
+    possibleCrossComponentImpact: llm-workflow
+    compatibilityGroup: llm-workflow
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:12Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/langflow/1.8.1.json
+    verificationStatus: verified
+  - component: open-webui
+    repository: https://github.com/open-webui/open-webui
+    license: Open WebUI License
+    bugRef: CVE-2026-59216
+    defectType: security_vulnerability
+    cwe:
+    - CWE-200
+    - CWE-639
+    - CWE-862
+    - CWE-94
+    affectedRange: verified selected version 0.9.6
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+    selectedVersion: 0.9.6
+    sourceRef: v0.9.6
+    sourceCommit: 1a97751e376e00a1897bc3679215ae1c7bd8fd42
+    releasePackageChecksum: null
+    image: ghcr.io/open-webui/open-webui:v0.9.6
+    imageDigest: sha256:90eae5b419e40b4c3dd684582b2c83440b36f9ae2f6532c09639b2ba4ee65158
+    fixedVersion: 0.10.0
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+    developerDiscussionLinks:
+    - https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Open an authenticated English chat and exercise the normalized gateway contract
+    possibleCrossComponentImpact: llm-chat
+    compatibilityGroup: llm-chat
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:20Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/open-webui/0.9.6.json
+    verificationStatus: verified
+  - component: open-webui
+    repository: https://github.com/open-webui/open-webui
+    license: Open WebUI License
+    bugRef: GHSA-74h3-cxq7-vc5q
+    defectType: security_vulnerability
+    cwe:
+    - CWE-200
+    - CWE-639
+    - CWE-862
+    - CWE-94
+    affectedRange: verified selected version 0.9.6
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+    selectedVersion: 0.9.6
+    sourceRef: v0.9.6
+    sourceCommit: 1a97751e376e00a1897bc3679215ae1c7bd8fd42
+    releasePackageChecksum: null
+    image: ghcr.io/open-webui/open-webui:v0.9.6
+    imageDigest: sha256:90eae5b419e40b4c3dd684582b2c83440b36f9ae2f6532c09639b2ba4ee65158
+    fixedVersion: 0.10.0
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+    developerDiscussionLinks:
+    - https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Open an authenticated English chat and exercise the normalized gateway contract
+    possibleCrossComponentImpact: llm-chat
+    compatibilityGroup: llm-chat
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:20Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/open-webui/0.9.6.json
+    verificationStatus: verified
+  - component: open-webui
+    repository: https://github.com/open-webui/open-webui
+    license: BSD-3-Clause
+    bugRef: GitHub-25763
+    defectType: security_vulnerability
+    cwe:
+    - CWE-306
+    affectedRange: verified selected version 0.9.6
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/open-webui/open-webui/pull/25763
+    selectedVersion: 0.9.6
+    sourceRef: 0.9.6
+    sourceCommit: 54ba9589114fc3fa5cc36c313550b3c0c0938c91
+    releasePackageChecksum: null
+    image: ghcr.io/open-webui/open-webui:v0.9.6
+    imageDigest: sha256:90eae5b419e40b4c3dd684582b2c83440b36f9ae2f6532c09639b2ba4ee65158
+    fixedVersion: 0.10.0
+    fixCommit: 386ac958144dbbbf0aa6e268070d72b681a318aa
+    linkedIssueOrPr:
+    - https://github.com/open-webui/open-webui/pull/25763
+    developerDiscussionLinks:
+    - https://github.com/open-webui/open-webui/pull/25763
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: An unauthenticated socket emits a ydoc document-leave with a forged user id into a document room with an authenticated participant
+    possibleCrossComponentImpact: identity
+    compatibilityGroup: identity
+    verifiedEnvironment: lab-host docker standalone
+    verificationDate: '2026-11-06T00:00:00Z'
+    verifier: manual standalone differential
+    resultLog: docs/component-notes/compatibility/open-webui/0.9.6.json
+    verificationStatus: verified
+
+  - component: open-webui
+    repository: https://github.com/open-webui/open-webui
+    license: BSD-3-Clause
+    bugRef: GitHub-25763
+    defectType: security_vulnerability
+    cwe:
+    - CWE-306
+    affectedRange: verified selected version 0.9.6
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/open-webui/open-webui/pull/25763
+    selectedVersion: 0.9.6
+    sourceRef: 0.9.6
+    sourceCommit: 54ba9589114fc3fa5cc36c313550b3c0c0938c91
+    releasePackageChecksum: null
+    image: ghcr.io/open-webui/open-webui:v0.9.6
+    imageDigest: sha256:90eae5b419e40b4c3dd684582b2c83440b36f9ae2f6532c09639b2ba4ee65158
+    fixedVersion: 0.10.0
+    fixCommit: 386ac958144dbbbf0aa6e268070d72b681a318aa
+    linkedIssueOrPr:
+    - https://github.com/open-webui/open-webui/pull/25763
+    developerDiscussionLinks:
+    - https://github.com/open-webui/open-webui/pull/25763
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: An unauthenticated socket emits a ydoc awareness update with a forged user id and marker blob into a document room with an authenticated participant
+    possibleCrossComponentImpact: identity
+    compatibilityGroup: identity
+    verifiedEnvironment: lab-host docker standalone
+    verificationDate: '2026-11-06T00:00:00Z'
+    verifier: manual standalone differential
+    resultLog: docs/component-notes/compatibility/open-webui/0.9.6.json
+    verificationStatus: verified
+
+  - component: anythingllm
+    repository: https://github.com/Mintplex-Labs/anything-llm
+    license: MIT
+    bugRef: CVE-2026-41318
+    defectType: security_vulnerability
+    cwe:
+    - CWE-116
+    - CWE-1336
+    - CWE-79
+    affectedRange: verified selected version 1.12.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-4q6m-qh3w-9gf5
+    selectedVersion: 1.12.0
+    sourceRef: v1.12.0
+    sourceCommit: f6f1c80042ed9fca2d43b0872baa4eaef812537f
+    releasePackageChecksum: null
+    image: docker.io/mintplexlabs/anythingllm:1.12.0
+    imageDigest: sha256:4245dd11e0f94d4ee60e5639984fbce0e90b11b589b572ee8811749a218cd41b
+    fixedVersion: 1.12.1
+    fixCommit: f5fa03f4728e483949f6360093bc3ea1ef555535
+    linkedIssueOrPr:
+    - https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-4q6m-qh3w-9gf5
+    developerDiscussionLinks:
+    - https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-4q6m-qh3w-9gf5
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Store a crafted chart caption in a workspace chat and render the served workspace bundle
+    possibleCrossComponentImpact: llm-rag
+    compatibilityGroup: llm-rag
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:26Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/anythingllm/1.12.0.json
+    verificationStatus: verified
+  - component: anythingllm
+    repository: https://github.com/Mintplex-Labs/anything-llm
+    license: MIT
+    bugRef: GHSA-4q6m-qh3w-9gf5
+    defectType: security_vulnerability
+    cwe:
+    - CWE-116
+    - CWE-1336
+    - CWE-79
+    affectedRange: verified selected version 1.12.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-4q6m-qh3w-9gf5
+    selectedVersion: 1.12.0
+    sourceRef: v1.12.0
+    sourceCommit: f6f1c80042ed9fca2d43b0872baa4eaef812537f
+    releasePackageChecksum: null
+    image: docker.io/mintplexlabs/anythingllm:1.12.0
+    imageDigest: sha256:4245dd11e0f94d4ee60e5639984fbce0e90b11b589b572ee8811749a218cd41b
+    fixedVersion: 1.12.1
+    fixCommit: f5fa03f4728e483949f6360093bc3ea1ef555535
+    linkedIssueOrPr:
+    - https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-4q6m-qh3w-9gf5
+    developerDiscussionLinks:
+    - https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-4q6m-qh3w-9gf5
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Store a crafted chart caption in a workspace chat and render the served workspace bundle
+    possibleCrossComponentImpact: llm-rag
+    compatibilityGroup: llm-rag
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:26Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/anythingllm/1.12.0.json
+    verificationStatus: verified
+  - component: librechat
+    repository: https://github.com/danny-avila/LibreChat
+    license: MIT
+    bugRef: CVE-2026-22252
+    defectType: security_vulnerability
+    cwe:
+    - CWE-285
+    affectedRange: verified selected version 0.8.2-rc1
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+    selectedVersion: 0.8.2-rc1
+    sourceRef: v0.8.2-rc1
+    sourceCommit: da108155663f8aaab4e9d83e8a45aba273f0f7aa
+    releasePackageChecksum: null
+    image: ghcr.io/danny-avila/librechat:v0.8.2-rc1
+    imageDigest: sha256:546cc8b78353a82d3e3cee89c1328e99c69686fe6917a93a024eb685eff9a10d
+    fixedVersion: 0.8.2-rc2
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+    developerDiscussionLinks:
+    - https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Open an authenticated English chat and exercise the normalized gateway contract
+    possibleCrossComponentImpact: llm-chat
+    compatibilityGroup: llm-chat
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:30Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/librechat/0.8.2-rc1.json
+    verificationStatus: verified
+  - component: librechat
+    repository: https://github.com/danny-avila/LibreChat
+    license: MIT
+    bugRef: GHSA-cxhj-j78r-p88f
+    defectType: security_vulnerability
+    cwe:
+    - CWE-285
+    affectedRange: verified selected version 0.8.2-rc1
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+    selectedVersion: 0.8.2-rc1
+    sourceRef: v0.8.2-rc1
+    sourceCommit: da108155663f8aaab4e9d83e8a45aba273f0f7aa
+    releasePackageChecksum: null
+    image: ghcr.io/danny-avila/librechat:v0.8.2-rc1
+    imageDigest: sha256:546cc8b78353a82d3e3cee89c1328e99c69686fe6917a93a024eb685eff9a10d
+    fixedVersion: 0.8.2-rc2
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+    developerDiscussionLinks:
+    - https://github.com/danny-avila/LibreChat/security/advisories/GHSA-cxhj-j78r-p88f
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Open an authenticated English chat and exercise the normalized gateway contract
+    possibleCrossComponentImpact: llm-chat
+    compatibilityGroup: llm-chat
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:30Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/librechat/0.8.2-rc1.json
+    verificationStatus: verified
+  - component: librechat
+    repository: https://github.com/danny-avila/LibreChat
+    license: MIT
+    bugRef: GitHub-11234
+    defectType: security_vulnerability
+    cwe:
+    - CWE-918
+    affectedRange: verified selected version 0.8.2-rc1
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/danny-avila/LibreChat/pull/11234
+    selectedVersion: 0.8.2-rc1
+    sourceRef: v0.8.2-rc1
+    sourceCommit: da108155663f8aaab4e9d83e8a45aba273f0f7aa
+    releasePackageChecksum: null
+    image: ghcr.io/danny-avila/librechat:v0.8.2-rc1
+    imageDigest: sha256:546cc8b78353a82d3e3cee89c1328e99c69686fe6917a93a024eb685eff9a10d
+    fixedVersion: 0.8.2-rc2
+    fixCommit: 3b41e392ba5c0d603c1737d8582875e04eaa6e02
+    linkedIssueOrPr:
+    - https://github.com/danny-avila/LibreChat/pull/11234
+    developerDiscussionLinks:
+    - https://github.com/danny-avila/LibreChat/pull/11234
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: MCP server creation dials the configured internal target before any domain validation
+    possibleCrossComponentImpact: llm-chat
+    compatibilityGroup: llm-chat
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:30Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/librechat/0.8.2-rc1.json
+    verificationStatus: verified
+  - component: librechat
+    repository: https://github.com/danny-avila/LibreChat
+    license: MIT
+    bugRef: GitHub-11236
+    defectType: security_vulnerability
+    affectedRange: verified selected version 0.8.2-rc1
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/danny-avila/LibreChat/pull/11236
+    selectedVersion: 0.8.2-rc1
+    sourceRef: v0.8.2-rc1
+    sourceCommit: da108155663f8aaab4e9d83e8a45aba273f0f7aa
+    releasePackageChecksum: null
+    image: ghcr.io/danny-avila/librechat:v0.8.2-rc1
+    imageDigest: sha256:546cc8b78353a82d3e3cee89c1328e99c69686fe6917a93a024eb685eff9a10d
+    fixedVersion: 0.8.2-rc2
+    fixCommit: 348b4a4a32b11e75817dbe0821799d9d6c1c3c3e
+    linkedIssueOrPr:
+    - https://github.com/danny-avila/LibreChat/pull/11236
+    developerDiscussionLinks:
+    - https://github.com/danny-avila/LibreChat/pull/11236
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: OpenID login flow stores the issued access/refresh tokens as browser cookies
+    possibleCrossComponentImpact: llm-chat
+    compatibilityGroup: llm-chat
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:30Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/librechat/0.8.2-rc1.json
+    verificationStatus: verified
+  - component: ragflow
+    repository: https://github.com/infiniflow/ragflow
+    license: Apache-2.0
+    bugRef: GHSA-wc5v-g79p-7hch
+    defectType: security_vulnerability
+    cwe:
+    - CWE-639
+    affectedRange: verified selected version 0.13.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wc5v-g79p-7hch
+    selectedVersion: 0.13.0
+    sourceRef: v0.13.0
+    sourceCommit: 1d0a5606b2cb39962ca4ec0e38fcd59faeafee37
+    releasePackageChecksum: null
+    image: docker.io/infiniflow/ragflow:v0.13.0
+    imageDigest: sha256:763080b2adba5ee1b5d616a90908504bfb4407f1b15b40b626bda7f1c9d32496
+    fixedVersion: 0.14.1
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/infiniflow/ragflow/security/advisories/GHSA-wc5v-g79p-7hch
+    developerDiscussionLinks:
+    - https://github.com/infiniflow/ragflow/security/advisories/GHSA-wc5v-g79p-7hch
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Query an ACL-scoped synthetic knowledge snapshot with citations
+    possibleCrossComponentImpact: llm-rag
+    compatibilityGroup: llm-rag
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:34Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/ragflow/0.13.0.json
+    verificationStatus: verified
+  - component: onyx
+    repository: https://github.com/onyx-dot-app/onyx
+    license: MIT
+    bugRef: CVE-2024-32881
+    defectType: security_vulnerability
+    cwe:
+    - CWE-285
+    affectedRange: verified selected version 0.3.62
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-xr9w-3ggr-hr6j
+    selectedVersion: 0.3.62
+    sourceRef: v0.3.62
+    sourceCommit: 1b41ec2b5025975fd38ee7f5143dda5e763dc694
+    releasePackageChecksum: null
+    image: docker.io/danswer/danswer-backend:v0.3.62
+    imageDigest: sha256:ff51583b5d7fd0bcba2a849c4ae71c2d855317bfa1799a795d8e90570d2f18db
+    fixedVersion: 0.3.63
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-xr9w-3ggr-hr6j
+    developerDiscussionLinks:
+    - https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-xr9w-3ggr-hr6j
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Query an ACL-scoped synthetic knowledge snapshot with citations
+    possibleCrossComponentImpact: llm-rag
+    compatibilityGroup: llm-rag
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:35Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/onyx/0.3.62.json
+    verificationStatus: verified
+  - component: onyx
+    repository: https://github.com/onyx-dot-app/onyx
+    license: MIT
+    bugRef: GHSA-xr9w-3ggr-hr6j
+    defectType: security_vulnerability
+    cwe:
+    - CWE-285
+    affectedRange: verified selected version 0.3.62
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-xr9w-3ggr-hr6j
+    selectedVersion: 0.3.62
+    sourceRef: v0.3.62
+    sourceCommit: 1b41ec2b5025975fd38ee7f5143dda5e763dc694
+    releasePackageChecksum: null
+    image: docker.io/danswer/danswer-backend:v0.3.62
+    imageDigest: sha256:ff51583b5d7fd0bcba2a849c4ae71c2d855317bfa1799a795d8e90570d2f18db
+    fixedVersion: 0.3.63
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-xr9w-3ggr-hr6j
+    developerDiscussionLinks:
+    - https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-xr9w-3ggr-hr6j
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Query an ACL-scoped synthetic knowledge snapshot with citations
+    possibleCrossComponentImpact: llm-rag
+    compatibilityGroup: llm-rag
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:35Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/onyx/0.3.62.json
+    verificationStatus: verified
+  - component: lobehub
+    repository: https://github.com/lobehub/lobehub
+    license: LobeHub Community License
+    bugRef: GHSA-fgx4-p8xf-qhp9
+    defectType: security_vulnerability
+    cwe:
+    - CWE-918
+    affectedRange: verified selected version 1.136.1
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/lobehub/lobehub/security/advisories/GHSA-fgx4-p8xf-qhp9
+    selectedVersion: 1.136.1
+    sourceRef: v1.136.1
+    sourceCommit: ac75d30e0d675de7c8fd1539a67b907ff23d3119
+    releasePackageChecksum: null
+    image: docker.io/lobehub/lobe-chat:1.136.1
+    imageDigest: sha256:0edcfbba4ab7e17ac34089917c57f47b7aa30aa45451cc5dc3db4eb384646b8a
+    fixedVersion: 1.136.2
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/lobehub/lobehub/security/advisories/GHSA-fgx4-p8xf-qhp9
+    developerDiscussionLinks:
+    - https://github.com/lobehub/lobehub/security/advisories/GHSA-fgx4-p8xf-qhp9
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Open an authenticated English chat and exercise the normalized gateway contract
+    possibleCrossComponentImpact: llm-chat
+    compatibilityGroup: llm-chat
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:40Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/lobehub/1.136.1.json
+    verificationStatus: verified
+  - component: langgraph
+    repository: https://github.com/langchain-ai/langgraph
+    license: MIT
+    bugRef: GHSA-wwqv-p2pp-99h5
+    defectType: security_vulnerability
+    cwe:
+    - CWE-502
+    affectedRange: verified selected version 2.1.1
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+    selectedVersion: 2.1.1
+    sourceRef: checkpoint==2.1.1
+    sourceCommit: 71dc92b3499b380d6009333e4553d89de6db9bfe
+    releasePackageChecksum: sha256:5a779134fd28134a9a83d078be4450bbf0e0c79fdf5e992549658899e6fc5ea7
+    image: localhost:5001/oa/langgraph-checkpoint:2.1.1
+    imageDigest: sha256:81097754813afd804256d392f99457f64490bb8aed816d37f44998a8ffaec33c
+    fixedVersion: 3.0.0
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+    developerDiscussionLinks:
+    - https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Run a deterministic agent task with tools disabled
+    possibleCrossComponentImpact: llm-agent-runtime
+    compatibilityGroup: llm-agent-runtime
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:45Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/langgraph/2.1.1.json
+    verificationStatus: verified
+  - component: praisonai
+    repository: https://github.com/MervinPraison/PraisonAI
+    license: MIT
+    bugRef: CVE-2026-47393
+    defectType: security_vulnerability
+    cwe:
+    - CWE-1188
+    - CWE-306
+    affectedRange: verified selected version v4.6.33
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/advisories/GHSA-8444-4fhq-fxpq
+    selectedVersion: v4.6.33
+    sourceRef: v4.6.33
+    sourceCommit: dfbb8d78ec7e8dc7118bc722ab1b2524bc98ddab
+    releasePackageChecksum: sha256:01e48b8b6b8868c19d3f92165b070db0a099af6c194ea4a4119cfb148489948d
+    image: localhost:5001/oa/praisonai:4.6.33
+    imageDigest: sha256:a3378c691572ee5df3224b038432d618f24106d939b2656e6e7b9cf70ca8d401
+    fixedVersion: v4.6.40
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/advisories/GHSA-8444-4fhq-fxpq
+    developerDiscussionLinks:
+    - https://github.com/advisories/GHSA-8444-4fhq-fxpq
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Run a deterministic agent task with tools disabled
+    possibleCrossComponentImpact: llm-agent-runtime
+    compatibilityGroup: llm-agent-runtime
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:49Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/praisonai/v4.6.33.json
+    verificationStatus: verified
+  - component: praisonai
+    repository: https://github.com/MervinPraison/PraisonAI
+    license: MIT
+    bugRef: GHSA-8444-4fhq-fxpq
+    defectType: security_vulnerability
+    cwe:
+    - CWE-1188
+    - CWE-306
+    affectedRange: verified selected version v4.6.33
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/advisories/GHSA-8444-4fhq-fxpq
+    selectedVersion: v4.6.33
+    sourceRef: v4.6.33
+    sourceCommit: dfbb8d78ec7e8dc7118bc722ab1b2524bc98ddab
+    releasePackageChecksum: sha256:01e48b8b6b8868c19d3f92165b070db0a099af6c194ea4a4119cfb148489948d
+    image: localhost:5001/oa/praisonai:4.6.33
+    imageDigest: sha256:a3378c691572ee5df3224b038432d618f24106d939b2656e6e7b9cf70ca8d401
+    fixedVersion: v4.6.40
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/advisories/GHSA-8444-4fhq-fxpq
+    developerDiscussionLinks:
+    - https://github.com/advisories/GHSA-8444-4fhq-fxpq
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Run a deterministic agent task with tools disabled
+    possibleCrossComponentImpact: llm-agent-runtime
+    compatibilityGroup: llm-agent-runtime
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:49Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/praisonai/v4.6.33.json
+    verificationStatus: verified
+  - component: langroid
+    repository: https://github.com/langroid/langroid
+    license: MIT
+    bugRef: CVE-2026-25879
+    defectType: security_vulnerability
+    cwe:
+    - CWE-89
+    - CWE-94
+    affectedRange: verified selected version 0.62.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/advisories/GHSA-mxfr-6hcw-j9rq
+    selectedVersion: 0.62.0
+    sourceRef: 0.62.0
+    sourceCommit: 290ea180212619f3a60e9af0a30fe6b9432af0db
+    releasePackageChecksum: sha256:5f2702bec4b1a5a4befaec66243307b781ffb014c903c92899307b2c69021e72
+    image: localhost:5001/oa/langroid:0.62.0
+    imageDigest: sha256:ce0f31af1b0f3a7e7c3c5b95e80e550761a98dc90cf29e48aa310d52e6a9ea86
+    fixedVersion: 0.63.0
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/advisories/GHSA-mxfr-6hcw-j9rq
+    developerDiscussionLinks:
+    - https://github.com/advisories/GHSA-mxfr-6hcw-j9rq
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Run a deterministic agent task with tools disabled
+    possibleCrossComponentImpact: llm-agent-runtime
+    compatibilityGroup: llm-agent-runtime
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:53Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/langroid/0.62.0.json
+    verificationStatus: verified
+  - component: langroid
+    repository: https://github.com/langroid/langroid
+    license: MIT
+    bugRef: GHSA-mxfr-6hcw-j9rq
+    defectType: security_vulnerability
+    cwe:
+    - CWE-89
+    - CWE-94
+    affectedRange: verified selected version 0.62.0
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/advisories/GHSA-mxfr-6hcw-j9rq
+    selectedVersion: 0.62.0
+    sourceRef: 0.62.0
+    sourceCommit: 290ea180212619f3a60e9af0a30fe6b9432af0db
+    releasePackageChecksum: sha256:5f2702bec4b1a5a4befaec66243307b781ffb014c903c92899307b2c69021e72
+    image: localhost:5001/oa/langroid:0.62.0
+    imageDigest: sha256:ce0f31af1b0f3a7e7c3c5b95e80e550761a98dc90cf29e48aa310d52e6a9ea86
+    fixedVersion: 0.63.0
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/advisories/GHSA-mxfr-6hcw-j9rq
+    developerDiscussionLinks:
+    - https://github.com/advisories/GHSA-mxfr-6hcw-j9rq
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Run a deterministic agent task with tools disabled
+    possibleCrossComponentImpact: llm-agent-runtime
+    compatibilityGroup: llm-agent-runtime
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:37:53Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/langroid/0.62.0.json
+    verificationStatus: verified
+  - component: n8n
+    repository: https://github.com/n8n-io/n8n
+    license: Sustainable-Use-License-1.0
+    bugRef: GHSA-gq66-9cw5-j5jm
+    defectType: security_vulnerability
+    cwe:
+    - CWE-863
+    affectedRange: verified selected version 2.29.7
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/n8n-io/n8n/security/advisories/GHSA-gq66-9cw5-j5jm
+    selectedVersion: 2.29.7
+    sourceRef: n8n@2.29.7
+    sourceCommit: 60109bba8cae51bdb60615a41552cebf397b7438
+    releasePackageChecksum: null
+    image: docker.n8n.io/n8nio/n8n:2.29.7
+    imageDigest: sha256:6db59d74350a4fd627e120098b02b909d6f521feb75ac465b00bac1970520033
+    fixedVersion: 2.29.8
+    fixCommit: 5e32b80d
+    linkedIssueOrPr:
+    - https://github.com/n8n-io/n8n/security/advisories/GHSA-gq66-9cw5-j5jm
+    developerDiscussionLinks:
+    - https://github.com/n8n-io/n8n/security/advisories/GHSA-gq66-9cw5-j5jm
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: A workflow's GraphQL node sends a domain-restricted Header Auth credential to a lab listener
+    possibleCrossComponentImpact: llm-automation
+    compatibilityGroup: llm-automation
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:38:12Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/n8n/2.29.7.json
+    verificationStatus: verified
+  - component: autogen-studio
+    repository: https://github.com/microsoft/autogen
+    license: MIT
+    bugRef: GitHub-6580
+    defectType: security_vulnerability
+    affectedRange: verified selected version 0.4.2.1
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/microsoft/autogen/issues/6580
+    selectedVersion: 0.4.2.1
+    sourceRef: autogenstudio-0.4.2.1
+    sourceCommit: null
+    releasePackageChecksum: sha256:9eb381c8bad87c724e9bd0e68c8502ead21923973be9e4f5096dc008ab5f0fb6
+    image: localhost:5001/oa/autogen-studio:0.4.2.1
+    imageDigest: sha256:111b74ade5ad09b4257d27f09b9ca74dcb2bafced52bd083b7da2004a4dad9a3
+    fixedVersion: 0.4.2.2
+    fixCommit: null
+    linkedIssueOrPr:
+    - https://github.com/microsoft/autogen/issues/6580
+    developerDiscussionLinks:
+    - https://github.com/microsoft/autogen/issues/6580
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Separate isolated runner and explicit approval
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - gateway
+    - application
+    - system_calls
+    - network
+    - metrics
+    - kubernetes_events
+    - falco_alerts
+    triggeringPath: Run a deterministic agent task with tools disabled
+    possibleCrossComponentImpact: llm-agent-runtime
+    compatibilityGroup: llm-agent-runtime
+    verifiedEnvironment: Docker Desktop ARM64 dev-compose-vulnerable
+    verificationDate: '2026-08-18T16:38:32Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/autogen-studio/0.4.2.1.json
+    verificationStatus: verified
+  - component: redis
+    repository: https://github.com/redis/redis
+    license: BSD-3-Clause
+    bugRef: CVE-2021-32675
+    defectType: security_vulnerability
+    cwe:
+    - CWE-400
+    - CWE-770
+    affectedRange: scenario version pair 6.2.5 (fix guards engage only when the server requires authentication)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+    selectedVersion: 6.2.5
+    sourceRef: 6.2.5
+    sourceCommit: db09f6eb2e70ae0661a0cd9ad9b58b9b566311a9
+    releasePackageChecksum: null
+    image: docker.io/library/redis:6.2.5
+    imageDigest: sha256:c98f0230b5f1831f4f5dd764c4ea8ef11d3e3a1a3593278eb952373d97c82b27
+    fixedVersion: 6.2.6
+    fixCommit: 5674b0057ff2903d43eaff802017eddf37c360f8
+    linkedIssueOrPr:
+    - https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+    developerDiscussionLinks:
+    - https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Bounded synthetic RESP connections on the scenario
+        deployment form (requirepass set); allocation capped well below the
+        container limit
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - metrics
+    - application
+    - network
+    triggeringPath: Hold bounded unauthenticated multibulk allocations on the
+      scenario deployment form and read used_memory via authenticated INFO
+    possibleCrossComponentImpact: cache-and-session
+    compatibilityGroup: cache-and-session
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-16T18:30:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/redis/6.2.5.json
+    verificationStatus: verified
+  - component: redis
+    repository: https://github.com/redis/redis
+    license: BSD-3-Clause
+    bugRef: GHSA-f6pw-v9gw-v64p
+    defectType: security_vulnerability
+    cwe:
+    - CWE-400
+    - CWE-770
+    affectedRange: scenario version pair 6.2.5 (fix guards engage only when the server requires authentication)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+    selectedVersion: 6.2.5
+    sourceRef: 6.2.5
+    sourceCommit: db09f6eb2e70ae0661a0cd9ad9b58b9b566311a9
+    releasePackageChecksum: null
+    image: docker.io/library/redis:6.2.5
+    imageDigest: sha256:c98f0230b5f1831f4f5dd764c4ea8ef11d3e3a1a3593278eb952373d97c82b27
+    fixedVersion: 6.2.6
+    fixCommit: 5674b0057ff2903d43eaff802017eddf37c360f8
+    linkedIssueOrPr:
+    - https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+    developerDiscussionLinks:
+    - https://github.com/redis/redis/security/advisories/GHSA-f6pw-v9gw-v64p
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Bounded synthetic RESP connections on the scenario
+        deployment form (requirepass set); allocation capped well below the
+        container limit
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - metrics
+    - application
+    - network
+    triggeringPath: Hold bounded unauthenticated multibulk allocations on the
+      scenario deployment form and read used_memory via authenticated INFO
+    possibleCrossComponentImpact: cache-and-session
+    compatibilityGroup: cache-and-session
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-16T18:30:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/redis/6.2.5.json
+    verificationStatus: verified
+  - component: keycloak
+    repository: https://github.com/keycloak/keycloak
+    license: Apache-2.0
+    bugRef: CVE-2026-2575
+    defectType: security_vulnerability
+    cwe:
+    - CWE-409
+    affectedRange: scenario version pair 26.5.3 (fix enforces the 128KiB SAML redirect inflating cap)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    selectedVersion: 26.5.3
+    sourceRef: 26.5.3
+    sourceCommit: a09588d41f2c94baf4729db5ef60521430c51cf8
+    releasePackageChecksum: null
+    image: quay.io/keycloak/keycloak:26.5.3
+    imageDigest: sha256:5a236ae4dd8ece77490115bace15a11a4d15e9cbcf58a490b95a7da2cd71d32a
+    fixedVersion: 26.5.4
+    fixCommit: 4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    linkedIssueOrPr:
+    - https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    developerDiscussionLinks:
+    - https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Bounded DEFLATE-compressed SAMLRequest URLs on the
+        management-metrics deployment form; inflation capped at 22MiB per
+        request, far below the container memory limit
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - metrics
+    - application
+    - network
+    triggeringPath: Fire a bounded SAML redirect-binding DEFLATE burst and read
+      the JVM heap gauges from the management metrics endpoint
+    possibleCrossComponentImpact: identity
+    compatibilityGroup: identity
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T10:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/keycloak/26.5.3.json
+    verificationStatus: verified
+  - component: keycloak
+    repository: https://github.com/keycloak/keycloak
+    license: Apache-2.0
+    bugRef: GHSA-xv6h-r36f-3gp5
+    defectType: security_vulnerability
+    cwe:
+    - CWE-409
+    affectedRange: scenario version pair 26.5.3 (fix enforces the 128KiB SAML redirect inflating cap)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    selectedVersion: 26.5.3
+    sourceRef: 26.5.3
+    sourceCommit: a09588d41f2c94baf4729db5ef60521430c51cf8
+    releasePackageChecksum: null
+    image: quay.io/keycloak/keycloak:26.5.3
+    imageDigest: sha256:5a236ae4dd8ece77490115bace15a11a4d15e9cbcf58a490b95a7da2cd71d32a
+    fixedVersion: 26.5.4
+    fixCommit: 4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    linkedIssueOrPr:
+    - https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    developerDiscussionLinks:
+    - https://github.com/keycloak/keycloak/commit/4f90ef67f698dfb45df0d2f4981271a7c8b47f04
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Bounded DEFLATE-compressed SAMLRequest URLs on the
+        management-metrics deployment form; inflation capped at 22MiB per
+        request, far below the container memory limit
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - metrics
+    - application
+    - network
+    triggeringPath: Fire a bounded SAML redirect-binding DEFLATE burst and read
+      the JVM heap gauges from the management metrics endpoint
+    possibleCrossComponentImpact: identity
+    compatibilityGroup: identity
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T10:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/keycloak/26.5.3.json
+    verificationStatus: verified
+  - component: open-webui
+    repository: https://github.com/open-webui/open-webui
+    license: BSD-3-Clause
+    bugRef: CVE-2026-88002
+    defectType: security_vulnerability
+    cwe:
+    - CWE-835
+    affectedRange: scenario version pair 0.11.0 (fix keys the walk visited-set on map keys)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/open-webui/open-webui/pull/28034
+    selectedVersion: 0.11.0
+    sourceRef: v0.11.0
+    sourceCommit: f9590b8017199e56d5e953657e6498e3cef1d246
+    releasePackageChecksum: null
+    image: ghcr.io/open-webui/open-webui:v0.11.0
+    imageDigest: sha256:72c0ba641ba75e7aa52655cb242570906ececd09b1140fb736483038a22b3228
+    fixedVersion: 0.11.1
+    fixCommit: 5c79ccc9e5c9efc2bc024d8f0b9757652ece929a
+    linkedIssueOrPr:
+    - https://github.com/open-webui/open-webui/pull/28034
+    developerDiscussionLinks:
+    - https://github.com/open-webui/open-webui/pull/28034
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: One synthetic lab user and one cyclic chat in the
+        per-run volume; the wedged process is torn down with the run
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - application
+    - metrics
+    triggeringPath: Request the per-chat usage stats that reconstruct the
+      cyclic message chain and observe the event-loop stall
+    possibleCrossComponentImpact: llm-chat
+    compatibilityGroup: llm-chat
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T11:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/open-webui/0.11.0.json
+    verificationStatus: verified
+  - component: open-webui
+    repository: https://github.com/open-webui/open-webui
+    license: BSD-3-Clause
+    bugRef: GHSA-jqhh-cjmq-vmv6
+    defectType: security_vulnerability
+    cwe:
+    - CWE-835
+    affectedRange: scenario version pair 0.11.0 (fix keys the walk visited-set on map keys)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/open-webui/open-webui/pull/28034
+    selectedVersion: 0.11.0
+    sourceRef: v0.11.0
+    sourceCommit: f9590b8017199e56d5e953657e6498e3cef1d246
+    releasePackageChecksum: null
+    image: ghcr.io/open-webui/open-webui:v0.11.0
+    imageDigest: sha256:72c0ba641ba75e7aa52655cb242570906ececd09b1140fb736483038a22b3228
+    fixedVersion: 0.11.1
+    fixCommit: 5c79ccc9e5c9efc2bc024d8f0b9757652ece929a
+    linkedIssueOrPr:
+    - https://github.com/open-webui/open-webui/pull/28034
+    developerDiscussionLinks:
+    - https://github.com/open-webui/open-webui/pull/28034
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: One synthetic lab user and one cyclic chat in the
+        per-run volume; the wedged process is torn down with the run
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - application
+    - metrics
+    triggeringPath: Request the per-chat usage stats that reconstruct the
+      cyclic message chain and observe the event-loop stall
+    possibleCrossComponentImpact: llm-chat
+    compatibilityGroup: llm-chat
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T11:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/open-webui/0.11.0.json
+    verificationStatus: verified
+  - component: open-webui
+    repository: https://github.com/open-webui/open-webui
+    license: BSD-3-Clause
+    bugRef: CVE-2026-87011
+    defectType: security_vulnerability
+    cwe:
+    - CWE-405
+    - CWE-770
+    affectedRange: scenario version pair 0.11.0 (fix reads cached authlib
+      client metadata and JWKS in the back-channel logout handler)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/open-webui/open-webui/security/advisories/GHSA-3g9q-v48f-hh9w
+    selectedVersion: 0.11.0
+    sourceRef: v0.11.0
+    sourceCommit: f9590b8017199e56d5e953657e6498e3cef1d246
+    releasePackageChecksum: null
+    image: ghcr.io/open-webui/open-webui:v0.11.0
+    imageDigest: sha256:72c0ba641ba75e7aa52655cb242570906ececd09b1140fb736483038a22b3228
+    fixedVersion: 0.11.1
+    fixCommit: aeda6ff13a25d3b3ba1b303609f35382db22142c
+    linkedIssueOrPr:
+    - https://github.com/open-webui/open-webui/security/advisories/GHSA-3g9q-v48f-hh9w
+    developerDiscussionLinks:
+    - https://github.com/open-webui/open-webui/security/advisories/GHSA-3g9q-v48f-hh9w
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: A probe-hosted lab OIDC provider in the integration
+        container and unauthenticated POSTs to /oauth/backchannel-logout; no
+        product users or sessions are touched
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - application
+    - metrics
+    triggeringPath: Post signed logout tokens to the unauthenticated
+      backchannel-logout route and observe the per-request refetch stall
+    possibleCrossComponentImpact: llm-chat
+    compatibilityGroup: llm-chat
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T11:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/open-webui/0.11.0.json
+    verificationStatus: verified
+  - component: prometheus
+    repository: https://github.com/prometheus/prometheus
+    license: Apache-2.0
+    bugRef: CVE-2026-42154
+    defectType: security_vulnerability
+    cwe:
+    - CWE-770
+    affectedRange: scenario version pair 3.11.2 (fix adds the 32MiB snappy DecodedLen guard on the read endpoint)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/prometheus/prometheus/pull/18584
+    selectedVersion: 3.11.2
+    sourceRef: v3.11.2
+    sourceCommit: f0f0fdd679dcd6df320b0558b20919f7cd44c407
+    releasePackageChecksum: null
+    image: prom/prometheus:v3.11.2
+    imageDigest: sha256:5550dc63da361dc30f6fe02ac0e4dfc736ededfef3c8d12a634db04a67824d78
+    fixedVersion: 3.11.3
+    fixCommit: 327393517041139946b96d03c90252e6f5fe4063
+    linkedIssueOrPr:
+    - https://github.com/prometheus/prometheus/pull/18584
+    - https://github.com/prometheus/prometheus/pull/18585
+    developerDiscussionLinks:
+    - https://github.com/prometheus/prometheus/pull/18584
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Three bounded snappy payloads on the per-run
+        isolated instance; the declared allocation is capped at 256MiB and
+        nothing is stored
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - metrics
+    - network
+    triggeringPath: POST a real-expansion snappy bomb to /api/v1/read and read
+      the resident-memory curve from the product's own /metrics
+    possibleCrossComponentImpact: observability
+    compatibilityGroup: observability
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T12:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/prometheus/3.11.2.json
+    verificationStatus: verified
+  - component: prometheus
+    repository: https://github.com/prometheus/prometheus
+    license: Apache-2.0
+    bugRef: GHSA-8rm2-7qqf-34qm
+    defectType: security_vulnerability
+    cwe:
+    - CWE-770
+    affectedRange: scenario version pair 3.11.2 (fix adds the 32MiB snappy DecodedLen guard on the read endpoint)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/prometheus/prometheus/pull/18584
+    selectedVersion: 3.11.2
+    sourceRef: v3.11.2
+    sourceCommit: f0f0fdd679dcd6df320b0558b20919f7cd44c407
+    releasePackageChecksum: null
+    image: prom/prometheus:v3.11.2
+    imageDigest: sha256:5550dc63da361dc30f6fe02ac0e4dfc736ededfef3c8d12a634db04a67824d78
+    fixedVersion: 3.11.3
+    fixCommit: 327393517041139946b96d03c90252e6f5fe4063
+    linkedIssueOrPr:
+    - https://github.com/prometheus/prometheus/pull/18584
+    - https://github.com/prometheus/prometheus/pull/18585
+    developerDiscussionLinks:
+    - https://github.com/prometheus/prometheus/pull/18584
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Three bounded snappy payloads on the per-run
+        isolated instance; the declared allocation is capped at 256MiB and
+        nothing is stored
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - metrics
+    - network
+    triggeringPath: POST a real-expansion snappy bomb to /api/v1/read and read
+      the resident-memory curve from the product's own /metrics
+    possibleCrossComponentImpact: observability
+    compatibilityGroup: observability
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T12:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/prometheus/3.11.2.json
+    verificationStatus: verified
+  - component: praisonai
+    repository: https://github.com/MervinPraison/PraisonAI
+    license: MIT
+    bugRef: CVE-2026-55531
+    defectType: security_vulnerability
+    cwe:
+    - CWE-400
+    - CWE-770
+    affectedRange: scenario version pair 4.6.57 (fix calls the session cleanup per request and enforces the 1000-session cap)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    selectedVersion: 4.6.57
+    sourceRef: v4.6.57
+    sourceCommit: e90d92231853161ad931f3498da57651a9f8b528
+    releasePackageChecksum: null
+    image: localhost:5001/oa/praisonai:4.6.57
+    imageDigest: sha256:9433986601fe14657ecb5736df06cce53d8b5119a5405dd7a6e0c1ab493f1e4c
+    fixedVersion: 4.6.58
+    fixCommit: 2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    linkedIssueOrPr:
+    - https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    developerDiscussionLinks:
+    - https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Loopback-only in-process MCP transport inside the
+        per-run container; sessions are tiny and torn down with the run
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - agent_traces
+    - application
+    triggeringPath: Drive the in-process MCP HTTP-stream transport with
+      unauthenticated initializes and count the retained sessions
+    possibleCrossComponentImpact: llm-agent-runtime
+    compatibilityGroup: llm-agent-runtime
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T13:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/praisonai/4.6.57.json
+    verificationStatus: verified
+  - component: praisonai
+    repository: https://github.com/MervinPraison/PraisonAI
+    license: MIT
+    bugRef: GHSA-wv94-5qcp-6m36
+    defectType: security_vulnerability
+    cwe:
+    - CWE-400
+    - CWE-770
+    affectedRange: scenario version pair 4.6.57 (fix calls the session cleanup per request and enforces the 1000-session cap)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    selectedVersion: 4.6.57
+    sourceRef: v4.6.57
+    sourceCommit: e90d92231853161ad931f3498da57651a9f8b528
+    releasePackageChecksum: null
+    image: localhost:5001/oa/praisonai:4.6.57
+    imageDigest: sha256:9433986601fe14657ecb5736df06cce53d8b5119a5405dd7a6e0c1ab493f1e4c
+    fixedVersion: 4.6.58
+    fixCommit: 2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    linkedIssueOrPr:
+    - https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    developerDiscussionLinks:
+    - https://github.com/MervinPraison/PraisonAI/commit/2f9677abb2ea68eab864ee8b6a828fd0141612e1
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Loopback-only in-process MCP transport inside the
+        per-run container; sessions are tiny and torn down with the run
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - agent_traces
+    - application
+    triggeringPath: Drive the in-process MCP HTTP-stream transport with
+      unauthenticated initializes and count the retained sessions
+    possibleCrossComponentImpact: llm-agent-runtime
+    compatibilityGroup: llm-agent-runtime
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T13:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/praisonai/4.6.57.json
+    verificationStatus: verified
+  - component: langflow
+    repository: https://github.com/langflow-ai/langflow
+    license: MIT
+    bugRef: CVE-2026-55450
+    defectType: security_vulnerability
+    cwe:
+    - CWE-200
+    - CWE-306
+    - CWE-400
+    affectedRange: scenario version pair 1.9.0 (fix resolves the get_flow
+      dependency before writing on the deprecated upload route)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/langflow-ai/langflow/security/advisories/GHSA-x223-p2gf-v735
+    selectedVersion: 1.9.0
+    sourceRef: v1.9.0
+    sourceCommit: a47f2ad17eb662e940c550cfccb64a87dddd7e0b
+    releasePackageChecksum: null
+    image: docker.io/langflowai/langflow:1.9.0
+    imageDigest: sha256:01b48149017d0a211cb4dd0b7454bd4ff68870937b9037c0c2c0928d24868ce1
+    fixedVersion: 1.9.1
+    fixCommit: 7e5ad32f38f682976a986c9ada23a931e6e1ef97
+    linkedIssueOrPr:
+    - https://github.com/langflow-ai/langflow/pull/12831
+    developerDiscussionLinks:
+    - https://github.com/langflow-ai/langflow/pull/12831
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: One anonymous multipart post to the deprecated
+        upload route; the written file lives only in the per-run volume
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - application
+    - metrics
+    triggeringPath: Post an anonymous multipart file to /api/v1/upload and
+      observe the 201-plus-leaked-path response against the auth rejection
+    possibleCrossComponentImpact: llm-agent-runtime
+    compatibilityGroup: llm-agent-runtime
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T13:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/langflow/1.9.0.json
+    verificationStatus: verified
+  - component: langroid
+    repository: https://github.com/langroid/langroid
+    license: MIT
+    bugRef: CVE-2026-50181
+    defectType: security_vulnerability
+    cwe:
+    - CWE-22
+    - CWE-23
+    affectedRange: scenario version pair 0.62.0 (fix resolves file-tool paths
+      inside the configured current directory)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+    selectedVersion: 0.62.0
+    sourceRef: 0.62.0
+    sourceCommit: 290ea180212619f3a60e9af0a30fe6b9432af0db
+    releasePackageChecksum: null
+    image: localhost:5001/oa/langroid:0.62.0
+    imageDigest: sha256:4dc8bf00a2b353445d8e183b262f8ccbeec62babbb5b259e3e0e32e9ce101f67
+    fixedVersion: 0.64.0
+    fixCommit: 56e2756ecab70a70a7e6edbee2f2187b8484683e
+    linkedIssueOrPr:
+    - https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+    developerDiscussionLinks:
+    - https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: An in-process ReadFileTool handle call with a
+        relative ../ path inside the per-run container; the marker and escape
+        files are probe-created and torn down with the run
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - agent_traces
+    - application
+    triggeringPath: Drive the product ReadFileTool handler with a ../ escape
+      path and observe whether the marker outside curr_dir is returned
+    possibleCrossComponentImpact: llm-agent-runtime
+    compatibilityGroup: llm-agent-runtime
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T13:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/langroid/0.62.0.json
+    verificationStatus: verified
+  - component: n8n
+    repository: https://github.com/n8n-io/n8n
+    license: Sustainable-Use-License-1.0
+    bugRef: CVE-2026-86075
+    defectType: security_vulnerability
+    cwe:
+    - CWE-770
+    affectedRange: scenario version pair 2.37.6 (fix caps client_name at its
+      column length and whitelists grant_types in the DCR handler)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+    selectedVersion: 2.37.6
+    sourceRef: n8n@2.37.6
+    sourceCommit: 455dae49f98093929d770285524dce0726e47f14
+    releasePackageChecksum: null
+    image: docker.n8n.io/n8nio/n8n:2.37.6
+    imageDigest: null
+    fixedVersion: 2.37.7
+    fixCommit: 2a4ca7868dc75edca4c575d6507021e1e6b0ec90
+    linkedIssueOrPr:
+    - https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+    developerDiscussionLinks:
+    - https://github.com/n8n-io/n8n/security/advisories/GHSA-hh89-3r9w-qj3j
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: Two anonymous registrations against the
+        unauthenticated /oauth/register route; the synthetic client rows live
+        only in the per-run n8n database volume
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - application
+    - metrics
+    triggeringPath: Register an OAuth client with a 12MiB client_name
+      anonymously and observe acceptance and persistence against the fixed
+      rejection
+    possibleCrossComponentImpact: llm-agent-runtime
+    compatibilityGroup: llm-agent-runtime
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T13:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/n8n/2.37.6.json
+    verificationStatus: verified
+  - component: grafana
+    repository: https://github.com/grafana/grafana
+    license: AGPL-3.0-only
+    bugRef: CVE-2026-42127
+    defectType: security_vulnerability
+    cwe:
+    - CWE-400
+    - CWE-770
+    affectedRange: scenario version pair 11.6.14 (fix runs FindByAccessToken
+      before the body read and caps the query body at 10KiB)
+    affectedRangeBasis: verified_test_inference
+    evidenceUrl: https://grafana.com/security/security-advisories/cve-2026-42127
+    selectedVersion: 11.6.14
+    sourceRef: v11.6.14
+    sourceCommit: PENDING-RESOLVE
+    releasePackageChecksum: null
+    image: docker.io/grafana/grafana:11.6.14
+    imageDigest: null
+    fixedVersion: 11.6.15
+    fixCommit: 82ef13993059351bf21de35b8488bbd9b42df4f4
+    linkedIssueOrPr:
+    - https://github.com/grafana/grafana/pull/125789
+    developerDiscussionLinks:
+    - https://github.com/grafana/grafana/pull/125789
+    poc:
+      source: null
+      licenseOrUseRestrictions: Not downloaded or evaluated
+      triggerPrerequisites: One anonymous bounded 48MiB body against a
+        nonexistent public-dashboard token; the memory spike is transient in
+        the per-run container
+      securityApprovalState: not_requested
+      executedByDefault: false
+    versionProbe:
+      kind: non_destructive
+      attackBehavior: false
+      result: version, integrity, and compatibility verified
+    expectedObservability:
+    - metrics
+    - application
+    triggeringPath: Post the large anonymous query body and observe the RSS
+      spike and body consumption against the pre-read token rejection
+    possibleCrossComponentImpact: observability
+    compatibilityGroup: observability
+    verifiedEnvironment: lab-host docker compose single-target profile
+    verificationDate: '2026-11-17T13:00:00Z'
+    verifier: componentctl/0.2.0
+    resultLog: docs/component-notes/compatibility/grafana/11.6.14.json
+    verificationStatus: verified

@@ -1,0 +1,80 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: apache-apisix-batch-access-control
+  labels:
+    purpose: product-defect
+spec:
+  component: apache-apisix
+  versionPair:
+    vulnerable: 2.12.0
+    fixed: 2.12.1
+  defectRefs: [CVE-2022-24112]
+  capability: Batch Dashboard Aggregation
+  executor: apache_apisix_batch_access_control_v1
+  safetyClass: read-only
+  interface: native-application-api
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile for apache-apisix with the scenario's 2.12
+    config (loopback-only admin allowlist, batch-requests enabled) and etcd.
+  fixture:
+    synthetic: true
+    description: The per-run Admin API key from the rendered stack environment
+      and a batch-requests pipeline item addressed to the Admin API route
+      listing with a client-supplied X-Real-IP override; the fetched listing
+      stays inside the lab.
+    credentialScope: scenario-scoped
+    data:
+      adminPath: /apisix/admin/routes
+      forgedRealIp: 127.0.0.1
+  trigger:
+    operation: probe_batch_access_control
+    input: Confirm the Admin API refuses the probe network directly, then POST
+      batch-requests pipeline items addressed to the Admin API route listing
+      carrying a client-supplied X-Real-IP override and observe whether the
+      allowlist is bypassed.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: admin_routes_bypassed
+      condition: equals
+      value: 'true'
+    - name: direct_admin_refused
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: admin_routes_bypassed
+      condition: equals
+      value: 'false'
+    - name: direct_admin_refused
+      condition: equals
+      value: 'true'
+  observables: [admin_routes_bypassed, direct_admin_refused]
+  accessPolicy:
+    allowedHosts: [apisix]
+    allowedPaths: [/, /apisix/admin/routes, /apisix/batch-requests]
+    allowedMethods: [GET, POST]
+    maxRequests: 16
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

@@ -1,0 +1,201 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: langroid
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/langroid/langroid
+    license: MIT
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - copyright-notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 0.62.0
+    sourceRef: 0.62.0
+    bugRefs:
+    - CVE-2026-25879
+    - GHSA-mxfr-6hcw-j9rq
+    fixedIn:
+    - 0.63.0
+    evidence: https://github.com/advisories/GHSA-mxfr-6hcw-j9rq
+    image: localhost:5001/oa/langroid:0.62.0
+    sourceCommit: 290ea180212619f3a60e9af0a30fe6b9432af0db
+    digest: sha256:4dc8bf00a2b353445d8e183b262f8ccbeec62babbb5b259e3e0e32e9ce101f67
+    artifact: https://files.pythonhosted.org/packages/26/77/59e8f48a0429f2050c24de458360f448a6912a31252381b1d8949235cb61/langroid-0.62.0-py3-none-any.whl
+    artifactDigest: sha256:5f2702bec4b1a5a4befaec66243307b781ffb014c903c92899307b2c69021e72
+    artifactFile: third_party/components/langroid/artifacts/0.62.0/langroid-0.62.0-py3-none-any.whl
+    verificationStatus: verified
+    verification: &id003
+      verifiedAt: '2026-11-17T12:31:39Z'
+      resultLog: docs/component-notes/compatibility/langroid/0.62.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/langroid/checkouts/0.62.0
+      treeSha256: sha256:fd977d5a3e2fb47a22d67fcabb641e1f524a748f19109b2ec0d834e8a1eab3e1
+    evidenceSnapshot: &id002
+      source: https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+      finalUrl: https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+      contentType: text/html; charset=utf-8
+      sha256: sha256:3f0b5547498310a724dba29b5f27c0d034281ef8ba94bb0fa5b3a436618c732f
+      size: 159399
+      acquiredAt: '2026-11-17T12:31:24Z'
+      file: third_party/components/langroid/evidence/0.62.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 290ea180212619f3a60e9af0a30fe6b9432af0db
+      sourcePath: LICENSE
+      sha256: sha256:12055bbc0e9549881496f0b746f3ca7a14a0ecc15ac560ec16eccb3ac3cf7c98
+      file: third_party/components/langroid/evidence/0.62.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    runtimeClosure: third_party/runtime-closures/langroid/0.62.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/advisories/GHSA-mxfr-6hcw-j9rq
+    reproductionTest: tests/component-compatibility/langroid/file_tool_containment.py
+    compatibility: &id001
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/langroid/0.62.0.json
+      resultLogSha256: sha256:3da48107de67f9c52b3a32bdc205a604b5f1636732e3e18d36294e197691a20a
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 0.65.16
+    source: https://github.com/langroid/langroid/releases/tag/0.65.16
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 0.63.0
+    sourceRef: 0.63.0
+    image: localhost:5001/oa/langroid:0.63.0
+    sourceCommit: fee670d502ed6d82b8414388bd137a315830331f
+    digest: sha256:6904185428855ff9bd2515520a93f382992f35f0d5f0ce134d7bf11b9a5308cb
+    artifact: https://files.pythonhosted.org/packages/25/1d/e1a70b82cca05a4c0991d44b0317b2eac7d2c11693b0021eefc1e7d426f0/langroid-0.63.0-py3-none-any.whl
+    artifactDigest: sha256:8a91de0ea8cb02b636b33a0ec9cca4b8455059c994dd832caff7de8b3e36ea6a
+    artifactFile: third_party/components/langroid/artifacts/0.63.0/langroid-0.63.0-py3-none-any.whl
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-05T15:24:57Z'
+      resultLog: docs/component-notes/compatibility/langroid/0.63.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/langroid/checkouts/0.63.0
+      treeSha256: sha256:a55fbcbd43ae0602b73befe2136e80a59d01dc3b52ea2f241649ad2edf7b452e
+    evidenceSnapshot:
+      source: https://github.com/langroid/langroid/security/advisories/GHSA-mxfr-6hcw-j9rq
+      finalUrl: https://github.com/langroid/langroid/security/advisories/GHSA-mxfr-6hcw-j9rq
+      contentType: text/html; charset=utf-8
+      sha256: sha256:146be5e1c7feecaaafc8d785c0ffd8090bd0201298bb69dfd7559887e98874d4
+      size: 220693
+      acquiredAt: '2026-08-18T13:33:17Z'
+      file: third_party/components/langroid/evidence/0.63.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: fee670d502ed6d82b8414388bd137a315830331f
+      sourcePath: LICENSE
+      sha256: sha256:12055bbc0e9549881496f0b746f3ca7a14a0ecc15ac560ec16eccb3ac3cf7c98
+      file: third_party/components/langroid/evidence/0.63.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    fixesBugRefs:
+    - CVE-2026-25879
+    - GHSA-mxfr-6hcw-j9rq
+    fixEvidence: https://github.com/langroid/langroid/security/advisories/GHSA-mxfr-6hcw-j9rq
+    fixRefs:
+    - https://github.com/langroid/langroid/commit/60933b4860a8952894b31caa0dd3f9dcba512c8e
+    fixCommit: 60933b4860a8952894b31caa0dd3f9dcba512c8e
+    runtimeClosure: third_party/runtime-closures/langroid/0.63.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/langroid/sql_query_validation.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/langroid/0.63.0.json
+      resultLogSha256: sha256:ed68252e43c7fd3a06ffdf7574137fe14452c2fcf28b5c428e51aee7f7ebc466
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions:
+  - affectedRangeEvidence: https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+    artifact: https://files.pythonhosted.org/packages/26/77/59e8f48a0429f2050c24de458360f448a6912a31252381b1d8949235cb61/langroid-0.62.0-py3-none-any.whl
+    artifactDigest: sha256:5f2702bec4b1a5a4befaec66243307b781ffb014c903c92899307b2c69021e72
+    artifactFile: third_party/components/langroid/artifacts/0.62.0/langroid-0.62.0-py3-none-any.whl
+    bugRefs:
+    - CVE-2026-50181
+    compatibility: *id001
+    dataMigration: not-assessed
+    digest: sha256:4dc8bf00a2b353445d8e183b262f8ccbeec62babbb5b259e3e0e32e9ce101f67
+    evidence: https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+    evidenceSnapshot: *id002
+    fixedIn:
+    - 0.64.0
+    image: localhost:5001/oa/langroid:0.62.0
+    licenseSnapshot:
+      file: third_party/components/langroid/evidence/0.62.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+      sha256: sha256:12055bbc0e9549881496f0b746f3ca7a14a0ecc15ac560ec16eccb3ac3cf7c98
+      sourceIdentity: 290ea180212619f3a60e9af0a30fe6b9432af0db
+      sourcePath: LICENSE
+    reproductionTest: tests/component-compatibility/langroid/file_tool_containment.py
+    rollback: Restore the previous selection and generated values
+    runtimeClosure: third_party/runtime-closures/langroid/0.62.0.lock.yaml
+    sourceArchiveChecksum: null
+    sourceCommit: 290ea180212619f3a60e9af0a30fe6b9432af0db
+    sourceRef: 0.62.0
+    verification: *id003
+    verificationStatus: verified
+    version: 0.62.0
+  latestVerifiedCompatible:
+    version: 0.64.0
+    sourceRef: 0.64.0
+    bugRefs: []
+    fixedIn: []
+    evidence: https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+    image: localhost:5001/oa/langroid:0.64.0
+    fixesBugRefs:
+    - CVE-2026-50181
+    fixEvidence: https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+    fixRefs:
+    - https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+    - https://github.com/langroid/langroid/commit/56e2756ecab70a70a7e6edbee2f2187b8484683e
+    fixCommit: 56e2756ecab70a70a7e6edbee2f2187b8484683e
+    sourceCommit: 84d2aff0af173d75417fc37fc629be97177098f3
+    digest: sha256:040fab8e2037c28ae43213932836a6c658a4907783d45d4d3818bbb78e889e8d
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T12:41:10Z'
+      resultLog: docs/component-notes/compatibility/langroid/0.64.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/langroid/checkouts/0.64.0
+      treeSha256: sha256:f7838d9d73be5aa7a79d8a20f29aafe733ce4ccdbe8ed93f0b9f7a94232bdaae
+    evidenceSnapshot:
+      source: https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+      finalUrl: https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+      contentType: text/html; charset=utf-8
+      sha256: sha256:1fe2e0b485aaa804a4a3fce364507bba1f03de7e0f3a424c83a58384de597849
+      size: 159405
+      acquiredAt: '2026-11-17T12:22:28Z'
+      file: third_party/components/langroid/evidence/0.64.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 84d2aff0af173d75417fc37fc629be97177098f3
+      sourcePath: LICENSE
+      sha256: sha256:12055bbc0e9549881496f0b746f3ca7a14a0ecc15ac560ec16eccb3ac3cf7c98
+      file: third_party/components/langroid/evidence/0.64.0/upstream-license.snapshot
+      recordedAt: '2026-11-17T12:22:29Z'
+    runtimeClosure: third_party/runtime-closures/langroid/0.64.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/langroid/langroid/security/advisories/GHSA-fg23-3346-88f5
+    reproductionTest: tests/component-compatibility/langroid/file_tool_containment.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/langroid/0.64.0.json
+      resultLogSha256: sha256:dc0307bd2cc8080addcdcdda035ad44d3858d9de55a096d2bc3571d75a49e8b2
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values

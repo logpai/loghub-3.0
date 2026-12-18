@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: grafana
+  version: 11.6.14
+spec:
+  source: https://grafana.com/security/security-advisories/cve-2026-42127
+  finalUrl: https://grafana.com/security/security-advisories/cve-2026-42127/
+  contentType: text/html; charset=utf-8
+  sha256: sha256:2160e672b9fccf4324d09de0e95d53e023bc14cdb194016a0d7252dc6bc2b460
+  size: 253203
+  acquiredAt: '2026-11-17T11:57:25Z'
+  file: third_party/components/grafana/evidence/11.6.14/upstream-evidence.snapshot

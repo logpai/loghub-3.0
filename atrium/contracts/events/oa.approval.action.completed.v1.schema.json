@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/oa.approval.action.completed.v1.schema.json",
+  "title": "OA approval action completed v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["specversion", "id", "type", "source", "subject", "time", "trace_id", "data"],
+  "properties": {
+    "specversion": {"const": "1.0"},
+    "id": {"type": "string", "format": "uuid"},
+    "type": {"const": "oa.approval.action.completed.v1"},
+    "source": {"const": "oa_hub"},
+    "subject": {"type": "string", "minLength": 1},
+    "time": {"type": "string", "format": "date-time"},
+    "trace_id": {"type": "string", "minLength": 16},
+    "run_id": {"type": ["string", "null"]},
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_id", "request_type", "action", "from_state", "to_state", "actor_sub", "version"],
+      "properties": {
+        "request_id": {"type": "string", "format": "uuid"},
+        "request_type": {"type": "string"},
+        "action": {"type": "string"},
+        "from_state": {"type": "string"},
+        "to_state": {"type": "string"},
+        "actor_sub": {"type": "string"},
+        "delegate_sub": {"type": ["string", "null"]},
+        "version": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+apisix:
+  node_listen: 9080
+  enable_admin: true
+  enable_control: false
+  admin_listen:
+    ip: 127.0.0.1
+    port: 9180
+  enable_ipv6: false
+  extra_lua_path: ""
+
+deployment:
+  role: traditional
+  role_traditional:
+    config_provider: etcd
+  admin:
+    allow_admin:
+      - 127.0.0.0/24
+    admin_key:
+      - name: admin
+        key: __APISIX_ADMIN_KEY__
+        role: admin
+  etcd:
+    host:
+      - http://oa-verify-edge-etcd:2379
+    prefix: /apisix
+    timeout: 30

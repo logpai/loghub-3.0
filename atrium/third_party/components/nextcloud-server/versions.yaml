@@ -1,0 +1,123 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: nextcloud-server
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/nextcloud/server
+    license: AGPL-3.0-or-later
+  governance:
+    licenseClass: osi-approved
+    licenseObligations:
+    - network-source-offer
+    - copyright-notice
+    - license-text
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 31.0.0
+    sourceRef: v31.0.0
+    bugRefs:
+    - CVE-2026-45810
+    - GHSA-285v-p9x9-cjhj
+    fixedIn:
+    - 31.0.12
+    evidence: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+    image: docker.io/library/nextcloud:31.0.0
+    sourceCommit: 051e46a7a272300cf7c90b3e330fd1501fd6a996
+    digest: sha256:ed42852377bb080f804c193e747721b37d8751f27e3d2dc3dabf4f5a044a350c
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:36:19Z'
+      resultLog: docs/component-notes/compatibility/nextcloud-server/31.0.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/nextcloud-server/checkouts/31.0.0
+      treeSha256: sha256:ab167dec62f95c575c10035ad5e00a9c3ed984cdf6056122e2f698f05c9e474c
+    evidenceSnapshot:
+      source: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+      finalUrl: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+      contentType: text/html; charset=utf-8
+      sha256: sha256:2614b0212a05b656fc1dd6215143cfe7cbe3fcc33b27e226a7fd22d2b249e275
+      size: 187973
+      acquiredAt: '2026-10-19T19:48:08Z'
+      file: third_party/components/nextcloud-server/evidence/31.0.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 051e46a7a272300cf7c90b3e330fd1501fd6a996
+      sourcePath: COPYING
+      sha256: sha256:57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6
+      file: third_party/components/nextcloud-server/evidence/31.0.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:28Z'
+    runtimeClosure: third_party/runtime-closures/nextcloud-server/31.0.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-q568-2933-gcjq
+    reproductionTest: tests/component-compatibility/nextcloud-server/dav_comment_scope.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/nextcloud-server/31.0.0.json
+      resultLogSha256: sha256:2a26015e6a4771669fd15a74489e70843ea480ec31538520b3e410982f1eca8f
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 34.0.2
+    source: https://github.com/nextcloud/server/releases
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 31.0.12
+    sourceRef: v31.0.12
+    image: docker.io/library/nextcloud:31.0.12
+    fixesBugRefs:
+    - CVE-2026-45810
+    - GHSA-285v-p9x9-cjhj
+    fixEvidence: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+    fixRefs:
+    - https://github.com/nextcloud/server/pull/56982
+    fixCommit: 69e6b6a483a04644948790c6fcc3e673924fdd44
+    sourceArchive: null
+    sourceArchiveChecksum: null
+    artifact: null
+    artifactDigest: null
+    sourceCommit: 6b72bb307e91390c6efe4072b2829bbd1028651c
+    digest: sha256:3070c44b1a2e17296a0fbc18d5bf473529df7a3dac904caea2b5faa75336e554
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-10-19T19:53:16.711291Z'
+      resultLog: docs/component-notes/compatibility/nextcloud-server/31.0.12.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/nextcloud-server/checkouts/31.0.12
+      treeSha256: sha256:d750e6022955ff69c16a6cf65fc130a1aa87289ed68d8a5206c50e9e99c82f28
+    evidenceSnapshot:
+      source: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+      finalUrl: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-285v-p9x9-cjhj
+      contentType: text/html; charset=utf-8
+      sha256: sha256:2614b0212a05b656fc1dd6215143cfe7cbe3fcc33b27e226a7fd22d2b249e275
+      size: 187973
+      acquiredAt: '2026-10-19T19:48:08Z'
+      file: third_party/components/nextcloud-server/evidence/31.0.12/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 6b72bb307e91390c6efe4072b2829bbd1028651c
+      sourcePath: COPYING
+      sha256: sha256:57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6
+      file: third_party/components/nextcloud-server/evidence/31.0.12/upstream-license.snapshot
+      recordedAt: '2026-10-19T19:47:53Z'
+    runtimeClosure: third_party/runtime-closures/nextcloud-server/31.0.12.lock.yaml
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/nextcloud-server/dav_comment_scope.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/nextcloud-server/31.0.12.json
+      resultLogSha256: sha256:6de2be78e93ea46b56c59e6d52ca87ab32a2188b45c4306f9eb987b3fd7bbf30
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions: []

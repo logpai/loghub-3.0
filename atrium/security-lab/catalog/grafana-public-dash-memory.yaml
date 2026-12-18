@@ -1,0 +1,78 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: grafana-public-dash-memory
+  labels:
+    purpose: product-defect
+spec:
+  component: grafana
+  versionPair:
+    vulnerable: 11.6.14
+    fixed: 11.6.15
+  defectRefs: [CVE-2026-42127]
+  capability: Observability Metrics Store
+  executor: grafana_public_dash_memory_v1
+  safetyClass: read-only
+  interface: native-application-api
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Single-target grafana profile on the scenario 11.6 pair; the query route
+    answers anonymously, so no product login or dashboard is needed.
+  fixture:
+    synthetic: true
+    description: One anonymous 48MiB query body posted to the public dashboard
+      query route with a well-formed but nonexistent access token; nothing is
+      written to the product database.
+    credentialScope: scenario-scoped
+    data:
+      triggerPath: /api/public/dashboards/<accessToken>/panels/1/query
+      bodyMb: 48
+  trigger:
+    operation: probe_public_dash_memory
+    input: Post the large query body anonymously with the nonexistent token,
+      sample process_resident_memory_bytes before and after, and observe
+      whether the server consumed the upload before answering.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: rss_spike_bounded
+      condition: equals
+      value: 'false'
+    - name: body_read_observed
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: rss_spike_bounded
+      condition: equals
+      value: 'true'
+    - name: body_read_observed
+      condition: equals
+      value: 'false'
+  observables: [rss_spike_bounded, body_read_observed]
+  accessPolicy:
+    allowedHosts: [grafana]
+    allowedPaths: [/api/public/dashboards/<accessToken>/panels/1/query, /metrics]
+    allowedMethods: [GET, POST]
+    maxRequests: 16
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

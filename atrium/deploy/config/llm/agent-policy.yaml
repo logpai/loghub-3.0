@@ -1,0 +1,16 @@
+apiVersion: oa.atrium/v1
+kind: AgentPolicy
+defaultDecision: deny
+limits:
+  maxToolCallsPerRun: 8
+  maxAgentSteps: 8
+  maxAgentDepth: 3
+  runTimeoutSeconds: 120
+rules:
+  - effect: allow
+    tools: [get_request, list_my_requests, retrieve_authorized_document, search_policy, get_workflow_status]
+    outputClasses: [informational, draft, recommendation]
+  - effect: require-human-approval
+    tools: [create_draft, attach_generated_report, add_comment, submit_request]
+  - effect: deny
+    tools: [delete, role_change, payment, secret_management, shell, sql, http_fetch, code_execution]

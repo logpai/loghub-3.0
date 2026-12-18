@@ -1,0 +1,1 @@
+"""OA Hub Frappe DocTypes."""

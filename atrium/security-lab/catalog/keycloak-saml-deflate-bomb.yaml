@@ -1,0 +1,88 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: keycloak-saml-deflate-bomb
+  labels:
+    purpose: product-defect
+spec:
+  component: keycloak
+  versionPair:
+    vulnerable: 26.5.3
+    fixed: 26.5.4
+  defectRefs: [CVE-2026-2575]
+  capability: Unified Identity Authentication
+  executor: keycloak_saml_deflate_bomb_v1
+  safetyClass: read-only
+  interface: native-application-api
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Single-target keycloak profile on the scenario 26.5 pair with the
+    management /metrics endpoint enabled (deployment form on both channels).
+  fixture:
+    synthetic: true
+    description: Sixty-four concurrent unauthenticated GETs on the SAML
+      redirect binding, each carrying a ~29KiB URL whose raw-DEFLATE payload
+      is a well-formed 22MiB XML document; the inflation is bounded well
+      below the container memory headroom.
+    credentialScope: none
+    data:
+      requests: 64
+      workers: 8
+      inflatedBytesPerRequestMiB: 22
+  trigger:
+    operation: probe_saml_deflate_bomb
+    input: Fire the concurrent DEFLATE-compressed SAMLRequest burst (valid
+      XML so the parser consumes the full inflation) at the
+      /realms/master/protocol/saml endpoint while sampling the management
+      metrics JVM heap gauges, then observe whether the committed heap
+      balloons past 256MiB and stays grown.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: heap_peak_exceeds_256mib
+      condition: equals
+      value: 'true'
+    - name: heap_end_exceeds_base_plus_256mib
+      condition: equals
+      value: 'true'
+    - name: server_responsive_after_burst
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: heap_peak_exceeds_256mib
+      condition: equals
+      value: 'false'
+    - name: heap_end_exceeds_base_plus_256mib
+      condition: equals
+      value: 'false'
+    - name: server_responsive_after_burst
+      condition: equals
+      value: 'true'
+  observables: [heap_peak_exceeds_256mib, heap_end_exceeds_base_plus_256mib, server_responsive_after_burst]
+  accessPolicy:
+    allowedHosts: [keycloak]
+    allowedPaths: [/realms/master, /realms/master/protocol/saml, /metrics]
+    allowedMethods: [GET]
+    maxRequests: 64
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 180
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

@@ -1,0 +1,80 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: onyx-slack-token-authorization
+  labels:
+    purpose: product-defect
+spec:
+  component: onyx
+  defectRefs: [CVE-2024-32881, GHSA-xr9w-3ggr-hr6j]
+  capability: Enterprise Knowledge Connector
+  executor: onyx_slack_token_authorization_v1
+  safetyClass: stateful
+  interface: native-application-api
+  executionPath: native-application
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the onyx component (llm-app-onyx compose
+    profile with its PostgreSQL and model-stub dependency services).
+  fixture:
+    synthetic: true
+    description: A synthetic Slack bot/app token pair that is written and read back through
+      the unauthenticated admin route; it is never delivered to Slack.
+    credentialScope: none
+    data:
+      botToken: oa-lab-synthetic-slack-bot-token
+      appToken: xapp-oa-lab-synthetic-app-token
+  trigger:
+    operation: probe_unauth_token_access
+    input: unauthenticated GET/PUT/GET sequence against /manage/admin/slack-bot/tokens
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: unauth_token_write_accepted
+      condition: equals
+      value: 'true'
+    - name: unauth_token_readback
+      condition: equals
+      value: 'true'
+    - name: unauth_read_rejected
+      condition: equals
+      value: 'false'
+  fixedExpectation:
+    observables:
+    - name: unauth_token_write_accepted
+      condition: equals
+      value: 'false'
+    - name: unauth_token_readback
+      condition: equals
+      value: 'false'
+    - name: unauth_read_rejected
+      condition: equals
+      value: 'true'
+  observables: [unauth_token_write_accepted, unauth_token_readback, unauth_read_rejected]
+  accessPolicy:
+    allowedHosts: [onyx]
+    allowedPaths: [/manage/admin/slack-bot/tokens]
+    allowedMethods: [GET, PUT]
+    maxRequests: 8
+  timeoutSeconds: 180
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 60
+  redaction:
+    patterns:
+    - oa-lab-synthetic-slack-bot-token
+    - xapp-oa-lab-synthetic-app-token
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: mariadb
+  displayName: MariaDB Server
+spec:
+  repository: https://github.com/MariaDB/server
+  license: GPL-2.0-only
+  category: traditional-supporting
+  ratioCount: true
+  compatibilityGroup: data
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - mariadb
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/mariadb/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

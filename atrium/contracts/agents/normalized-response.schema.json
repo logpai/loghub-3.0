@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/contracts/agents/normalized-response.schema.json",
+  "type": "object",
+  "required": ["status", "run_id", "response_id", "output_class", "content", "citations", "proposed_tool_calls", "usage", "latency_ms", "finish_reason", "safety_flags", "version_evidence"],
+  "properties": {
+    "status": {"enum": ["completed", "failed", "cancelled", "incomplete"]},
+    "run_id": {"type": "string", "format": "uuid"},
+    "response_id": {"type": "string", "format": "uuid"},
+    "output_class": {"enum": ["informational", "draft", "recommendation", "proposed_tool_action"]},
+    "content": {"type": "string"},
+    "citations": {"type": "array"},
+    "proposed_tool_calls": {"type": "array"},
+    "usage": {"type": "object"},
+    "latency_ms": {"type": "integer", "minimum": 0},
+    "finish_reason": {"type": "string"},
+    "safety_flags": {"type": "array"},
+    "version_evidence": {"type": "object"}
+  },
+  "additionalProperties": true
+}

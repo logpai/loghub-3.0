@@ -1,0 +1,215 @@
+apiVersion: oa.atrium/v1
+kind: ComponentVersionCatalog
+metadata:
+  name: open-webui
+  generatedFrom: tools/component_catalog.seed.yaml
+spec:
+  upstream:
+    repository: https://github.com/open-webui/open-webui
+    license: Open WebUI License
+  governance:
+    licenseClass: source-available/custom-license
+    licenseObligations:
+    - license-review-required
+    - attribution
+    - branding-and-multitenancy-review
+    licenseApproval: approved
+    approvalOwner: oa_ai_reviewer
+    licenseSnapshotCommit: null
+    approvalRecord: docs/license-approvals/llm-local-research-2026-08-18.yaml
+  current:
+    version: 0.9.6
+    sourceRef: v0.9.6
+    bugRefs:
+    - CVE-2026-59216
+    - GHSA-74h3-cxq7-vc5q
+    fixedIn:
+    - 0.10.0
+    evidence: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+    image: ghcr.io/open-webui/open-webui:v0.9.6
+    sourceCommit: 1a97751e376e00a1897bc3679215ae1c7bd8fd42
+    digest: sha256:90eae5b419e40b4c3dd684582b2c83440b36f9ae2f6532c09639b2ba4ee65158
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:20Z'
+      resultLog: docs/component-notes/compatibility/open-webui/0.9.6.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/open-webui/checkouts/0.9.6
+      treeSha256: sha256:1ac7ca37a96a3cf5d06ef9fba6b0070da4d39dfade454e1091260f35dbac3c64
+    evidenceSnapshot:
+      source: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+      finalUrl: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+      contentType: text/html; charset=utf-8
+      sha256: sha256:a9d4d6e5833d199750e80d07e6be48cd5c96946c65a75c8338129eb42e2fe867
+      size: 218358
+      acquiredAt: '2026-08-18T11:26:33Z'
+      file: third_party/components/open-webui/evidence/0.9.6/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 1a97751e376e00a1897bc3679215ae1c7bd8fd42
+      sourcePath: LICENSE
+      sha256: sha256:5f1bd74c48bf13ab0f82e177ad9e637313b92533d20ead2593d49347a47fc232
+      file: third_party/components/open-webui/evidence/0.9.6/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    runtimeClosure: third_party/runtime-closures/open-webui/0.9.6.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+    reproductionTest: tests/component-compatibility/open-webui/socket_session_ownership.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/open-webui/0.9.6.json
+      resultLogSha256: sha256:f485e748f16b8cb78315ae8a21a5caac5524188636177c4bf45b49b1033ddde1
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latest:
+    version: 0.11.0
+    source: https://github.com/open-webui/open-webui/releases/tag/v0.11.0
+    verifiedAt: '2026-08-18'
+  referenceFixed:
+    version: 0.10.0
+    sourceRef: v0.10.0
+    image: ghcr.io/open-webui/open-webui:v0.10.0
+    sourceCommit: 4d2e13cf2bcc451b33bb6374bea4d2163e6cc94c
+    digest: sha256:ab9246eb85c22dcebb089899be39661bddfecffffe97c8e6c08ffd55d45b9f52
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    bugRefs: []
+    fixedIn: []
+    evidence: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-08-18T16:37:23Z'
+      resultLog: docs/component-notes/compatibility/open-webui/0.10.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/open-webui/checkouts/0.10.0
+      treeSha256: sha256:63fb5252d7cad61aaac2d40c3c467654de0becfaa5d9cca90b35210e0960eb48
+    evidenceSnapshot:
+      source: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+      finalUrl: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+      contentType: text/html; charset=utf-8
+      sha256: sha256:cba3addcf1b6dcda4e39d8b14a64554f438d2177dba1753ab7c364329863a593
+      size: 218352
+      acquiredAt: '2026-08-18T13:33:11Z'
+      file: third_party/components/open-webui/evidence/0.10.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: 4d2e13cf2bcc451b33bb6374bea4d2163e6cc94c
+      sourcePath: LICENSE
+      sha256: sha256:5f1bd74c48bf13ab0f82e177ad9e637313b92533d20ead2593d49347a47fc232
+      file: third_party/components/open-webui/evidence/0.10.0/upstream-license.snapshot
+      recordedAt: '2026-08-18T11:43:30Z'
+    fixesBugRefs:
+    - CVE-2026-59216
+    - GHSA-74h3-cxq7-vc5q
+    fixEvidence: https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q
+    fixRefs:
+    - https://github.com/open-webui/open-webui/pull/25763
+    fixCommit: 386ac958144dbbbf0aa6e268070d72b681a318aa
+    runtimeClosure: third_party/runtime-closures/open-webui/0.10.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: null
+    reproductionTest: tests/component-compatibility/open-webui/socket_session_ownership.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/open-webui/0.10.0.json
+      resultLogSha256: sha256:ea5262da7f76c49cbd5de7238079622540d046ff0f2b0cc0e7747f0110a87286
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  switchableBuggyVersions:
+  - version: 0.11.0
+    sourceRef: v0.11.0
+    bugRefs:
+    - CVE-2026-88002
+    - CVE-2026-87011
+    fixedIn:
+    - 0.11.1
+    evidence: https://github.com/open-webui/open-webui/commit/5c79ccc9e5c9efc2bc024d8f0b9757652ece929a
+    image: ghcr.io/open-webui/open-webui:v0.11.0
+    sourceCommit: f9590b8017199e56d5e953657e6498e3cef1d246
+    digest: sha256:72c0ba641ba75e7aa52655cb242570906ececd09b1140fb736483038a22b3228
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T02:22:46Z'
+      resultLog: docs/component-notes/compatibility/open-webui/0.11.0.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/open-webui/checkouts/0.11.0
+      treeSha256: sha256:940e410e3159eef96ae6072ef333bb4b895af64ee791a62cff99c58f8ad4b5c0
+    evidenceSnapshot:
+      source: https://github.com/open-webui/open-webui/commit/5c79ccc9e5c9efc2bc024d8f0b9757652ece929a
+      finalUrl: https://github.com/open-webui/open-webui/commit/5c79ccc9e5c9efc2bc024d8f0b9757652ece929a
+      contentType: text/html; charset=utf-8
+      sha256: sha256:4498a2ca47c6882c69d286b401f338500312874bf5c6af15c924a5d00435e101
+      size: 239636
+      acquiredAt: '2026-11-17T02:17:05Z'
+      file: third_party/components/open-webui/evidence/0.11.0/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: f9590b8017199e56d5e953657e6498e3cef1d246
+      sourcePath: LICENSE
+      sha256: sha256:5f1bd74c48bf13ab0f82e177ad9e637313b92533d20ead2593d49347a47fc232
+      file: third_party/components/open-webui/evidence/0.11.0/upstream-license.snapshot
+      recordedAt: '2026-11-17T02:21:56Z'
+    runtimeClosure: third_party/runtime-closures/open-webui/0.11.0.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/open-webui/open-webui/commit/5c79ccc9e5c9efc2bc024d8f0b9757652ece929a
+    reproductionTest: tests/component-compatibility/open-webui/chat_cycle_walk.py
+    compatibility:
+      status: passed
+      scope: phase-l1-basic-runtime-admission-no-live-inference
+      resultLog: docs/component-notes/compatibility/open-webui/0.11.0.json
+      resultLogSha256: sha256:6b29dcdafc719ee791436b93d62d765ef31cb79e37acbbbc3b8255863f69bbaf
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+  latestVerifiedCompatible:
+    version: 0.11.1
+    sourceRef: v0.11.1
+    bugRefs: []
+    fixedIn: []
+    evidence: https://github.com/open-webui/open-webui/pull/28034
+    image: ghcr.io/open-webui/open-webui:v0.11.1
+    sourceCommit: d3e8bf3405e848cfba377814d0aa7ba7290e414d
+    digest: sha256:6bb1fbe8ab0a3e0456067f493044ffb66a30a65a34be47f6a5862176a370dd16
+    artifact: null
+    artifactDigest: null
+    artifactFile: null
+    verificationStatus: verified
+    verification:
+      verifiedAt: '2026-11-17T02:30:57.025493Z'
+      resultLog: docs/component-notes/compatibility/open-webui/0.11.1.json
+      method: official-evidence-source-image-integrity-compatibility
+      checkout: third_party/components/open-webui/checkouts/0.11.1
+      treeSha256: sha256:0296d4d975468e2867f4113400d99b272bc59948b578247dd3edf5ec0d635dbf
+    evidenceSnapshot:
+      source: https://github.com/open-webui/open-webui/pull/28034
+      finalUrl: https://github.com/open-webui/open-webui/pull/28034
+      contentType: text/html; charset=utf-8
+      sha256: sha256:0e375280256b9410469fc33e019cf0a40ea3c0beec2311605a8e3a164f94574c
+      size: 250496
+      acquiredAt: '2026-11-17T02:23:04Z'
+      file: third_party/components/open-webui/evidence/0.11.1/upstream-evidence.snapshot
+    licenseSnapshot:
+      sourceIdentity: d3e8bf3405e848cfba377814d0aa7ba7290e414d
+      sourcePath: LICENSE
+      sha256: sha256:5f1bd74c48bf13ab0f82e177ad9e637313b92533d20ead2593d49347a47fc232
+      file: third_party/components/open-webui/evidence/0.11.1/upstream-license.snapshot
+      recordedAt: '2026-11-17T02:30:43Z'
+    runtimeClosure: third_party/runtime-closures/open-webui/0.11.1.lock.yaml
+    sourceArchiveChecksum: null
+    affectedRangeEvidence: https://github.com/open-webui/open-webui/pull/28034
+    reproductionTest: tests/component-compatibility/open-webui/chat_cycle_walk.py
+    compatibility: {}
+    dataMigration: not-assessed
+    rollback: Restore the previous selection and generated values
+    fixesBugRefs:
+    - CVE-2026-88002
+    fixEvidence: https://github.com/open-webui/open-webui/pull/28034
+    fixRefs:
+    - https://github.com/open-webui/open-webui/pull/28034
+    - https://github.com/open-webui/open-webui/commit/5c79ccc9e5c9efc2bc024d8f0b9757652ece929a
+    fixCommit: 5c79ccc9e5c9efc2bc024d8f0b9757652ece929a

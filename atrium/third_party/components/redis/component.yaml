@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: redis
+  displayName: Redis
+spec:
+  repository: https://github.com/redis/redis
+  license: BSD-3-Clause
+  category: traditional-supporting
+  ratioCount: true
+  compatibilityGroup: frappe-stack
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - redis
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/redis/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image

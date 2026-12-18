@@ -1,0 +1,88 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: redis-protocol-allocation-amplification
+  labels:
+    purpose: product-defect
+spec:
+  component: redis
+  versionPair:
+    vulnerable: 6.2.5
+    fixed: 6.2.6
+  defectRefs: [CVE-2021-32675]
+  capability: Cache Service Diagnostics
+  executor: redis_protocol_allocation_amplification_v1
+  safetyClass: read-only
+  interface: native-application-api
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Single-target redis profile on the scenario 6.2 pair with requirepass
+    rendered (the fix gates the unauth allocation guards on authRequired).
+  fixture:
+    synthetic: true
+    description: Three unauthenticated RESP connections claiming a
+      1000000-element multibulk header each and streaming 900000 one-byte bulk
+      args; the claimed allocation is bounded (~86MiB total) and every
+      connection is closed before the probe returns.
+    credentialScope: scenario-scoped
+    data:
+      claimElements: 1000000
+      partialBulkArgs: 900000
+      connections: 3
+  trigger:
+    operation: probe_protocol_allocation
+    input: Open three unauthenticated RESP connections, send a 1000000-element
+      multibulk header followed by 900000 one-byte bulk args on each so the
+      parser holds the argv and per-arg allocations while the command stays
+      incomplete, then read used_memory via an authenticated INFO memory round
+      trip before and during the hold.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: unauth_multibulk_accepted
+      condition: equals
+      value: 'true'
+    - name: allocation_spike_exceeds_32mib
+      condition: equals
+      value: 'true'
+    - name: memory_returns_after_disconnect
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: unauth_multibulk_accepted
+      condition: equals
+      value: 'false'
+    - name: allocation_spike_exceeds_32mib
+      condition: equals
+      value: 'false'
+    - name: memory_returns_after_disconnect
+      condition: equals
+      value: 'true'
+  observables: [unauth_multibulk_accepted, allocation_spike_exceeds_32mib, memory_returns_after_disconnect]
+  accessPolicy:
+    allowedHosts: [redis]
+    allowedPaths: []
+    allowedMethods: []
+    maxRequests: 16
+  timeoutSeconds: 300
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

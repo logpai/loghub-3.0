@@ -1,0 +1,13 @@
+apiVersion: oa.atrium/v1
+kind: UpstreamEvidenceSnapshotLock
+metadata:
+  component: langroid
+  version: 0.63.0
+spec:
+  source: https://github.com/langroid/langroid/security/advisories/GHSA-mxfr-6hcw-j9rq
+  finalUrl: https://github.com/langroid/langroid/security/advisories/GHSA-mxfr-6hcw-j9rq
+  contentType: text/html; charset=utf-8
+  sha256: sha256:146be5e1c7feecaaafc8d785c0ffd8090bd0201298bb69dfd7559887e98874d4
+  size: 220693
+  acquiredAt: '2026-08-18T13:33:17Z'
+  file: third_party/components/langroid/evidence/0.63.0/upstream-evidence.snapshot

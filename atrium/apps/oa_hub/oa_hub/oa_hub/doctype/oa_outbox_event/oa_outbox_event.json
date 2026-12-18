@@ -1,0 +1,21 @@
+{
+ "actions": [], "autoname": "field:event_id", "doctype": "DocType", "engine": "InnoDB",
+ "field_order": ["event_id", "event_type", "aggregate_type", "aggregate_id", "aggregate_version", "payload_json", "trace_id", "status", "attempt_count", "next_attempt_at", "published_at", "last_error"],
+ "fields": [
+  {"fieldname": "event_id", "fieldtype": "Data", "label": "Event ID", "read_only": 1, "reqd": 1, "unique": 1},
+  {"fieldname": "event_type", "fieldtype": "Data", "in_list_view": 1, "label": "Event Type", "read_only": 1, "reqd": 1},
+  {"fieldname": "aggregate_type", "fieldtype": "Data", "label": "Aggregate Type", "read_only": 1, "reqd": 1},
+  {"fieldname": "aggregate_id", "fieldtype": "Data", "label": "Aggregate ID", "read_only": 1, "reqd": 1},
+  {"fieldname": "aggregate_version", "fieldtype": "Int", "label": "Aggregate Version", "read_only": 1, "reqd": 1},
+  {"fieldname": "payload_json", "fieldtype": "Long Text", "label": "Payload JSON", "read_only": 1, "reqd": 1},
+  {"fieldname": "trace_id", "fieldtype": "Data", "label": "Trace ID", "read_only": 1, "reqd": 1},
+  {"default": "PENDING", "fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "label": "Status", "options": "PENDING\nPUBLISHING\nPUBLISHED\nRETRY\nDEAD", "read_only": 1, "reqd": 1},
+  {"default": "0", "fieldname": "attempt_count", "fieldtype": "Int", "label": "Attempt Count", "read_only": 1},
+  {"fieldname": "next_attempt_at", "fieldtype": "Datetime", "label": "Next Attempt At", "read_only": 1},
+  {"fieldname": "published_at", "fieldtype": "Datetime", "label": "Published At", "read_only": 1},
+  {"fieldname": "last_error", "fieldtype": "Small Text", "label": "Last Error", "read_only": 1}
+ ],
+ "module": "OA Hub", "name": "OA Outbox Event",
+ "permissions": [{"read": 1, "report": 1, "role": "OA Auditor"}, {"read": 1, "report": 1, "role": "OA Business Admin"}],
+ "sort_field": "creation", "sort_order": "ASC", "track_changes": 0
+}

@@ -1,0 +1,80 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: open-webui-ydoc-identity-spoofing
+  labels:
+    purpose: product-defect
+spec:
+  component: open-webui
+  defectRefs: [GitHub-25763]
+  capability: Shared AI Workspace
+  executor: open_webui_ydoc_identity_spoofing_v1
+  safetyClass: stateful
+  interface: native-application-api
+  executionPath: native-application
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the open-webui component with
+    its redis dependency (WEBSOCKET_MANAGER=redis deployment form).
+  fixture:
+    synthetic: true
+    description: The first-signed-up user (admin) joins a document room and
+      listens; an unauthenticated socket emits a leave carrying a forged user
+      id. Both sockets are the probe's own connections and disconnect after the
+      observation.
+    credentialScope: none
+    data:
+      adminEmail: oa-lab-admin@example.invalid
+      adminPassword: oa-lab-synthetic-password
+      documentId: oalab-doc
+      forgedUserId: oa-lab-forged-identity
+  trigger:
+    operation: probe_forged_identity_broadcast
+    input: Join the document room with an authenticated socket and listen for
+      ydoc:user:left, then emit ydoc:document:leave from an unauthenticated
+      socket carrying a forged user_id and observe whether the forged identity
+      is broadcast to the room.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: forged_identity_broadcast
+      condition: equals
+      value: 'true'
+    - name: broadcast_reached_document_room
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: forged_identity_broadcast
+      condition: equals
+      value: 'false'
+    - name: broadcast_reached_document_room
+      condition: equals
+      value: 'false'
+  observables: [forged_identity_broadcast, broadcast_reached_document_room]
+  accessPolicy:
+    allowedHosts: [open-webui]
+    allowedPaths: [/api/v1/auths/signup, /api/v1/auths/signin, /ws/socket.io]
+    allowedMethods: [GET, POST]
+    maxRequests: 8
+  timeoutSeconds: 240
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 120
+  redaction:
+    patterns:
+    - oa-lab-synthetic-password
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

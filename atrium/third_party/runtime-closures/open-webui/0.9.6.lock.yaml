@@ -1,0 +1,19 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: open-webui
+  version: 0.9.6
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: ghcr.io/open-webui/open-webui:v0.9.6
+    digest: sha256:90eae5b419e40b4c3dd684582b2c83440b36f9ae2f6532c09639b2ba4ee65158
+    status: verified
+  - id: ollama-provider
+    type: oci-image
+    reference: docker.io/ollama/ollama:0.17.0
+    digest: sha256:006ad593108a705eafc8ea8496a30765222bdab17b1a1b0bbe3d50ff2e70fbf4
+    status: verified
+  dynamicInstallAllowed: false

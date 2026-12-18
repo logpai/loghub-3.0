@@ -1,0 +1,14 @@
+apiVersion: oa.atrium/v1
+kind: RuntimeClosureLock
+metadata:
+  component: anythingllm
+  version: 1.11.2
+spec:
+  status: verified
+  artifacts:
+  - id: primary-runtime
+    type: oci-image
+    reference: docker.io/mintplexlabs/anythingllm:1.11.2
+    digest: sha256:88c21c90ae946d696c84232b0e2044955d71dbbee71c20b170d35b6c8f9f0471
+    status: verified
+  dynamicInstallAllowed: false

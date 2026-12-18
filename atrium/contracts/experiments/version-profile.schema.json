@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/experiments/version-profile.schema.json",
+  "title": "OA experiment version profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": {"const": "oa.atrium/v1"},
+    "kind": {"const": "ExperimentProfile"},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {"name": {"type": "string"}}
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "selectionPolicy", "isolation"],
+      "properties": {
+        "profile": {"enum": ["k8s-lab-vulnerable-all", "k8s-lab-vulnerable-single", "k8s-lab-vulnerable-fault", "k8s-lab-reference"]},
+        "selectionPolicy": {"enum": ["locked-vulnerable-all", "single-vulnerable-reference-controls", "locked-vulnerable-all-with-fault", "reference-fixed"]},
+        "requiresTarget": {"type": "boolean"},
+        "requiresFault": {"type": "boolean"},
+        "isolation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["projectPerRun", "volumesPerRun", "secretsPerRun", "syntheticDataOnly", "denyPublicIngress"],
+          "properties": {
+            "projectPerRun": {"const": true},
+            "volumesPerRun": {"const": true},
+            "secretsPerRun": {"const": true},
+            "syntheticDataOnly": {"const": true},
+            "denyPublicIngress": {"const": true}
+          }
+        }
+      }
+    }
+  }
+}

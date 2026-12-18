@@ -1,0 +1,73 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: langflow-agentic-validation
+  labels:
+    purpose: product-defect
+spec:
+  component: langflow
+  defectRefs: [CVE-2026-33873, GHSA-v8hw-mh8c-jxfc]
+  capability: Visual Agent Builder
+  executor: langflow_agentic_validation_v1
+  safetyClass: stateful
+  interface: native-library-worker
+  executionPath: native-application
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the langflow component (the
+    locked langflow runtime container; no dependency services are required).
+  fixture:
+    synthetic: true
+    description: One synthetic component definition whose __init__ writes a
+      harmless marker file inside the per-run container; the marker proves the
+      validation path executed the submitted code.
+    credentialScope: none
+    data: {}
+  trigger:
+    operation: probe_component_validation
+    input: Submit the synthetic component to the product's own component-code
+      validation helper (validate_component_code, the function the assistant
+      service calls on proposed code) and observe whether its __init__ executed.
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 600
+  vulnerableExpectation:
+    observables:
+    - name: validation_executed_code
+      condition: equals
+      value: 'true'
+    - name: validation_accepted_component
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: validation_executed_code
+      condition: equals
+      value: 'false'
+    - name: validation_accepted_component
+      condition: equals
+      value: 'true'
+  observables: [validation_executed_code, validation_accepted_component]
+  accessPolicy:
+    allowedHosts: []
+    allowedPaths: []
+    allowedMethods: []
+    maxRequests: 1
+  timeoutSeconds: 180
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 60
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    - executor-reports-scenario-state-removed
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

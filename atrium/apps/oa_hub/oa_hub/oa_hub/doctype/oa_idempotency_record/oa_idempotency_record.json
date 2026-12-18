@@ -1,0 +1,16 @@
+{
+ "actions": [], "autoname": "field:scope_key", "doctype": "DocType", "engine": "InnoDB",
+ "field_order": ["scope_key", "scope", "idempotency_key", "actor_sub", "request_hash", "response_status", "response_body", "expires_at"],
+ "fields": [
+  {"fieldname": "scope_key", "fieldtype": "Data", "hidden": 1, "label": "Scope Key", "read_only": 1, "reqd": 1, "unique": 1},
+  {"fieldname": "scope", "fieldtype": "Data", "label": "Scope", "read_only": 1, "reqd": 1},
+  {"fieldname": "idempotency_key", "fieldtype": "Data", "label": "Idempotency Key", "read_only": 1, "reqd": 1},
+  {"fieldname": "actor_sub", "fieldtype": "Data", "label": "Actor Subject", "read_only": 1, "reqd": 1},
+  {"fieldname": "request_hash", "fieldtype": "Data", "label": "Request Hash", "read_only": 1, "reqd": 1},
+  {"fieldname": "response_status", "fieldtype": "Int", "label": "Response Status", "read_only": 1, "reqd": 1},
+  {"fieldname": "response_body", "fieldtype": "Long Text", "label": "Response Body", "read_only": 1, "reqd": 1},
+  {"fieldname": "expires_at", "fieldtype": "Datetime", "label": "Expires At", "read_only": 1, "reqd": 1}
+ ],
+ "module": "OA Hub", "name": "OA Idempotency Record", "permissions": [],
+ "sort_field": "creation", "sort_order": "DESC", "track_changes": 0
+}

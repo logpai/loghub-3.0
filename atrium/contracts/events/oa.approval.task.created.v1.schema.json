@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oa.example.test/schemas/oa.approval.task.created.v1.schema.json",
+  "title": "OA approval task created v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["specversion", "id", "type", "source", "subject", "time", "trace_id", "data"],
+  "properties": {
+    "specversion": {"const": "1.0"},
+    "id": {"type": "string", "format": "uuid"},
+    "type": {"const": "oa.approval.task.created.v1"},
+    "source": {"const": "oa_hub"},
+    "subject": {"type": "string"},
+    "time": {"type": "string", "format": "date-time"},
+    "trace_id": {"type": "string", "minLength": 16},
+    "run_id": {"type": ["string", "null"]},
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "request_id", "step_code", "sequence", "version"],
+      "properties": {
+        "task_id": {"type": "string"},
+        "request_id": {"type": "string", "format": "uuid"},
+        "step_code": {"type": "string"},
+        "sequence": {"type": "integer", "minimum": 1},
+        "approver_sub": {"type": ["string", "null"]},
+        "candidate_role": {"type": ["string", "null"]},
+        "candidate_group": {"type": ["string", "null"]},
+        "due_at": {"type": ["string", "null"]},
+        "version": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+apiVersion: oa.atrium/v1
+kind: DefectScenario
+metadata:
+  id: prometheus-metric-label-rendering
+spec:
+  component: prometheus
+  defectRefs: [CVE-2026-40179, GHSA-vffh-x6r8-xx99]
+  capability: Experiment Metrics Explorer
+  executor: prometheus_metric_label_rendering_v1
+  safetyClass: read-only
+  interface: product-route
+  executionPath: product
+  affectedChannels: [current]
+  controlChannel: referenceFixed
+  requiredRole: oa_ai_security
+  approvalPolicy: automatic-local
+  preconditions:
+  - Isolated single-target profile is started for the prometheus component.
+  fixture:
+    synthetic: true
+    description: Read-only fetch of the UI bundle served by the locked Prometheus runtime.
+    credentialScope: none
+    data:
+      maxAssets: 8
+      maxAssetBytes: 4194304
+  trigger:
+    operation: render_metric_label
+    input: fetch the served metrics explorer bundle and inspect the label rendering expression
+  runtime:
+    mode: single-target-profile
+    readinessTimeoutSeconds: 900
+  vulnerableExpectation:
+    observables:
+    - name: unescaped_label_rendering
+      condition: equals
+      value: 'true'
+  fixedExpectation:
+    observables:
+    - name: unescaped_label_rendering
+      condition: equals
+      value: 'false'
+  observables: [unescaped_label_rendering, served_asset_count, served_asset_bytes]
+  accessPolicy:
+    allowedHosts: [prometheus]
+    allowedPaths: [/graph/, /static/*]
+    allowedMethods: [GET]
+    maxRequests: 9
+  timeoutSeconds: 120
+  resourceQuota:
+    maxOutputBytes: 65536
+    maxCpuSeconds: 60
+  redaction:
+    patterns: []
+  evidenceRetention: run-scoped
+  cleanup:
+    removeState: true
+    assertions:
+    - state-directory-removed
+    - run-directory-contains-only-evidence
+    failureRecovery: Run tools/profilectl cleanup --run-id <runId> and remove .runtime/defect-runs/<runId>.
+  noUpstreamSourceModification: true

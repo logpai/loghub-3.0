@@ -1,0 +1,21 @@
+apiVersion: oa.atrium/v1
+kind: Component
+metadata:
+  name: praisonai
+  displayName: PraisonAI
+spec:
+  repository: https://github.com/MervinPraison/PraisonAI
+  license: MIT
+  category: llm-agent-application
+  ratioCount: true
+  compatibilityGroup: llm-agent-runtime
+  compatibilityTest:
+  - tests/compatibility/verify_phase_l1_component.py
+  - praisonai
+  immutableCheckouts: true
+  checkoutRoot: third_party/components/praisonai/checkouts
+  invocationMethods:
+  - network-api
+  - external-configuration
+  - read-only-source
+  - oci-image
