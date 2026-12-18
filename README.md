@@ -3,12 +3,12 @@
 </h1>
 
 <p align="center">
-  <a href="https://github.com/logpai/loghub-3.0/releases/latest"><img src="https://img.shields.io/github/v/release/logpai/loghub-3.0?logo=github&amp;logoColor=white&amp;color=2563eb&amp;style=for-the-badge&amp;labelColor=1e293b" alt="Latest release"></a>
-  <a href="data/README.md#download-one-recording-condition"><img src="https://img.shields.io/badge/Data-2.11%20GB-0f766e?style=for-the-badge&amp;labelColor=1e293b" alt="Download the dataset by archive (2.11 GB total)"></a>
-  <a href="#quick-start"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&amp;logoColor=FFD43B&amp;style=for-the-badge&amp;labelColor=1e293b" alt="Python 3.11+"></a>
-  <a href="https://github.com/logpai/loghub-3.0/actions/workflows/ci.yaml"><img src="https://img.shields.io/github/actions/workflow/status/logpai/loghub-3.0/ci.yaml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=1e293b" alt="CI status"></a>
-  <!-- Add the arXiv badge here once the preprint has a public identifier. -->
-  <a href="#citation"><img src="https://img.shields.io/badge/Cite-BibTeX-b31b1b?style=for-the-badge&amp;labelColor=1e293b" alt="Cite Loghub-3.0 with BibTeX"></a>
+  <a href="https://github.com/logpai/loghub-3.0/releases/latest"><img height="24" src="https://img.shields.io/github/v/release/logpai/loghub-3.0?logo=github&amp;logoColor=white&amp;color=2563eb&amp;style=for-the-badge&amp;labelColor=1e293b" alt="Latest release"></a>
+  <a href="data/README.md#download-one-recording-condition"><img height="24" src="https://img.shields.io/badge/Data-2.11%20GB-0f766e?style=for-the-badge&amp;labelColor=1e293b" alt="Download the dataset by archive (2.11 GB total)"></a>
+  <a href="#quick-start"><img height="24" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&amp;logoColor=FFD43B&amp;style=for-the-badge&amp;labelColor=1e293b" alt="Python 3.11+"></a>
+  <a href="https://github.com/logpai/loghub-3.0/actions/workflows/ci.yaml"><img height="24" src="https://img.shields.io/github/actions/workflow/status/logpai/loghub-3.0/ci.yaml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=1e293b" alt="CI status"></a>
+  <a href="https://arxiv.org/abs/2612.27806"><img height="24" src="https://img.shields.io/badge/arXiv-2612.27806-b31b1b?logo=arxiv&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=1e293b" alt="arXiv:2612.27806"></a>
+  <a href="#citation"><img height="24" src="https://img.shields.io/badge/Cite-BibTeX-6d28d9?style=for-the-badge&amp;labelColor=1e293b" alt="Cite Loghub-3.0 with BibTeX"></a>
 </p>
 
 **Loghub-3.0** builds on [LogPAI](https://logpai.com/)’s
@@ -255,9 +255,10 @@ See [the development commands](atrium/dev) for stack management and
 <details>
 <summary><strong>Reproduce the paper’s analyses</strong></summary>
 
-The paper’s 410 main-study runs and 288 fault-study runs make up the 698
-recordings in this release. The first row of the evaluation report uses the 240 runs
-and scoring rules from Table 4.
+[Table 3](https://arxiv.org/pdf/2612.27806v1#page=5) groups the 698 recordings
+into 410 runs for the main study and 288 for the fault controls. The first row
+of the evaluation report uses the same 240 base runs and scoring rules as
+[Table 4](https://arxiv.org/pdf/2612.27806v1#page=7).
 
 See the [datasheet](docs/DATASHEET.md) for collection methods and limitations.
 The [offline analysis guide](data/README.md#compare-all-349-pairs) shows how
@@ -280,17 +281,18 @@ the 698-run dataset.
 
 ## Citation
 
-If you use Loghub-3.0 in your research, please cite the dataset. See the
-[license](#license) for terms of use and redistribution.
+If you use Loghub-3.0 in your research, please cite [our paper](https://arxiv.org/abs/2612.27806).
 
 ```bibtex
 @misc{weng2026loghub3,
-  author = {Weng, Shihao and Yu, Jiongchi and Feng, Yang and Liu, Jinyang and
-            Jiang, Zhihan and Li, Xinfeng and Liu, Yang and Lyu, Michael R.},
-  title  = {{Loghub-3.0}: A Large-Scale {SWE}-Aligned Observability Benchmark for Agentic Cloud Systems},
-  year   = {2026},
-  url    = {https://github.com/logpai/loghub-3.0},
-  note   = {Dataset and software, version 3.0.0}
+  title         = {{Loghub-3.0}: A Large-Scale {SWE}-Aligned Observability Benchmark for Agentic Cloud Systems},
+  author        = {Shihao Weng and Jiongchi Yu and Yang Feng and Jinyang Liu and
+                   Zhihan Jiang and Xinfeng Li and Yang Liu and Michael R. Lyu},
+  year          = {2026},
+  eprint        = {2612.27806},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2612.27806}
 }
 ```
 
